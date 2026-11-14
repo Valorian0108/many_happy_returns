@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# secrets, never commit
+.env
+.env.local
+.env*.local
+
+# hardhat
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+
+# next.js
+frontend/.next/
+frontend/out/
+frontend/build/
+
+# misc
+.DS_Store
+*.log
+coverage/
