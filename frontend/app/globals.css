@@ -1,12 +1,14 @@
 /* Hallmark · macrostructure: toy gift shop shelf · palette: apricot field +
    warm white surface + cocoa ink + teal + amber + cherry · fonts: Fredoka
    (display) + Nunito (body) · contrast: pass (40-41) · honest: pass (46) ·
-   tokens: pass (48) · mobile: pass (34, 49, 50-57) · nav: shop sign, no link
-   nav · footer: single-line disclosure · slop: pass (42-45) · intentional:
+   tokens: pass (48) · mobile: pass (34, 49, 50-57) · nav: shop sign plus three
+   lowercase page links, the inbox one wearing a waiting-count sticker ·
+   footer: single-line disclosure · slop: pass (42-45) · intentional:
    the toy-key press pairs transform with shadow as one physical metaphor;
    the fixed confetti is the shop-sign motif, not random ornament; the medal
    nudge is a one-shot fixed-value keyframe on hover and focus-within,
-   zeroed by the reduced-motion block */
+   zeroed by the reduced-motion block; the doorbell is a user-requested
+   incoming notice, a one-shot sticker pop, muted on the inbox itself */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -176,6 +178,81 @@
     cursor: not-allowed;
   }
 
+  /* page links in the shop voice: lowercase, quiet until marked or touched */
+  .shop-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .shop-nav a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .shop-nav a:hover {
+    color: var(--ink);
+  }
+  .shop-nav a[aria-current="page"] {
+    color: var(--teal);
+    font-weight: 800;
+  }
+  .count-sticker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    background: var(--amber);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+    transform: rotate(8deg);
+  }
+
+  /* the doorbell: an arriving gift rings once at the top of the screen and
+     links to the inbox. One-shot pop, fades on its own timer in the
+     component, zeroed by the reduced-motion block. */
+  .doorbell {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 60;
+    display: block;
+    max-width: min(320px, calc(100vw - 32px));
+    background: var(--amber);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: var(--edge-xs);
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transform: rotate(-2deg);
+    animation: doorbell-pop 320ms ease-out 1;
+  }
+  .doorbell:hover {
+    transform: rotate(-1deg);
+  }
+  @keyframes doorbell-pop {
+    0% {
+      transform: rotate(-8deg) scale(0.9);
+      opacity: 0;
+    }
+    100% {
+      transform: rotate(-2deg) scale(1);
+      opacity: 1;
+    }
+  }
+
   /* fixed confetti in the sign area, never animated */
   .confetti {
     position: absolute;
@@ -199,8 +276,8 @@
     height: 16px;
     border-radius: 50%;
     border: 3px solid var(--teal);
-    right: 38%;
-    top: 30px;
+    left: 41%;
+    top: 10px;
   }
   .c3 {
     width: 16px;
@@ -216,8 +293,8 @@
     height: 10px;
     border-radius: 50%;
     background: var(--teal);
-    left: 52%;
-    top: 58px;
+    left: 57%;
+    top: 26px;
   }
 
   /* shop awning: solid teal bar with a scalloped bottom edge. The scallops are

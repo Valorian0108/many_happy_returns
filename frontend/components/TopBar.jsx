@@ -1,17 +1,31 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useAccount, useDisconnect } from "wagmi";
 import { useConnectModal } from "@rainbow-me/rainbowkit";
 import { Button } from "@/components/ui/button";
+import Doorbell from "@/components/Doorbell";
+import useIncomingGifts from "@/lib/useIncomingGifts";
 import { shortAddress } from "@/lib/format";
 
-// The top bar: wordmark, a few fixed confetti marks, and the wallet chip.
-// When no wallet is connected it is a plain connect key.
+// The top bar: shop sign, the page links in the shop voice, a few fixed
+// confetti marks, and the wallet chip. The inbox link wears a tilted count
+// sticker while gifts wait, and the doorbell lives here so every page hears
+// it. When no wallet is connected the chip is a plain connect key.
+const LINKS = [
+  { href: "/", label: "home" },
+  { href: "/send", label: "send a gift" },
+  { href: "/inbox", label: "inbox" },
+];
+
 export default function TopBar({ devView }) {
   const { address, isConnected } = useAccount();
   const { disconnect } = useDisconnect();
   const { openConnectModal } = useConnectModal();
+  const pathname = usePathname();
   const shown = devView || address;
+  const { ids, incoming } = useIncomingGifts(shown);
 
   return (
     <header className="shop-header">
@@ -26,6 +40,27 @@ export default function TopBar({ devView }) {
           Stocks Maxxing
           <span className="logo-star" aria-hidden="true" />
         </div>
+        <nav className="shop-nav" aria-label="Shop pages">
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={pathname === l.href ? "page" : undefined}
+            >
+              {l.label}
+              {l.href === "/inbox" &&
+              incoming.length > 0 &&
+              pathname !== "/inbox" ? (
+                <span
+                  className="count-sticker"
+                  aria-label={`${incoming.length} gifts waiting`}
+                >
+                  {incoming.length}
+                </span>
+              ) : null}
+            </Link>
+          ))}
+        </nav>
         {shown ? (
           <div className="wallet-chip">
             <span>{shortAddress(shown)}</span>
@@ -41,6 +76,7 @@ export default function TopBar({ devView }) {
           </Button>
         )}
       </div>
+      <Doorbell ids={ids} muted={pathname === "/inbox"} />
     </header>
   );
 }

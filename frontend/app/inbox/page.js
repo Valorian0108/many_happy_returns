@@ -1,0 +1,256 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+  useAccount,
+  useReadContract,
+  useReadContracts,
+  useWriteContract,
+  useWaitForTransactionReceipt,
+} from "wagmi";
+import { decodeEventLog } from "viem";
+
+import TopBar from "@/components/TopBar";
+import NetworkNote from "@/components/NetworkNote";
+import GiftRow from "@/components/GiftRow";
+import { Button } from "@/components/ui/button";
+import { stockByAddress } from "@/lib/tokens";
+import { giftEscrowAbi, eligibilityGateAbi } from "@/lib/abi";
+import { escrowAddress, gateAddress } from "@/lib/chain";
+import useDevView from "@/lib/useDevView";
+import useStockBalances from "@/lib/useStockBalances";
+import useIncomingGifts, { POLL_MS } from "@/lib/useIncomingGifts";
+import {
+  shortAddress,
+  formatDate,
+  formatAmount,
+  statusBadge,
+  claimSentence,
+} from "@/lib/format";
+
+function toastDot(type) {
+  if (type === "ok") return "var(--teal)";
+  if (type === "error") return "var(--cherry-dark)";
+  return "var(--amber)";
+}
+
+function friendlyError() {
+  return "That didn't go through. Please try again.";
+}
+
+export default function Inbox() {
+  const { address, isConnected } = useAccount();
+  const devView = useDevView();
+  const [toast, setToast] = useState(null);
+  const [txHash, setTxHash] = useState(null);
+  const [lastAction, setLastAction] = useState(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 3800);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  const viewAddress = devView || address;
+  const actionsEnabled = isConnected && !devView;
+
+  const balances = useStockBalances(viewAddress);
+  const { incoming, settled, loading, refetchIds, refetchGifts } =
+    useIncomingGifts(viewAddress);
+
+  // canClaim for each waiting gift, in order, kept fresh by the same cadence.
+  const { data: claimResults, refetch: refetchClaims } = useReadContracts({
+    contracts: incoming.map((g) => ({
+      address: escrowAddress,
+      abi: giftEscrowAbi,
+      functionName: "canClaim",
+      args: [g.giftId],
+    })),
+    query: {
+      enabled: incoming.length > 0 && Boolean(escrowAddress),
+      refetchInterval: POLL_MS,
+    },
+  });
+
+  // Whether this wallet is on the app blocklist. Only used to pick the right
+  // AdminBlocked sentence; never guessed.
+  const { data: userBlocked } = useReadContract({
+    address: gateAddress || undefined,
+    abi: eligibilityGateAbi,
+    functionName: "blockedAddresses",
+    args: viewAddress ? [viewAddress] : undefined,
+    query: { enabled: Boolean(gateAddress) && Boolean(viewAddress) },
+  });
+
+  const { writeContractAsync } = useWriteContract();
+  const { data: receipt, isSuccess: confirmed } = useWaitForTransactionReceipt({
+    hash: txHash || undefined,
+  });
+
+  async function claim(giftId) {
+    if (!actionsEnabled) return;
+    try {
+      setLastAction({ giftId: String(giftId) });
+      const hash = await writeContractAsync({
+        address: escrowAddress,
+        abi: giftEscrowAbi,
+        functionName: "claimGift",
+        args: [BigInt(giftId)],
+      });
+      setTxHash(hash);
+    } catch {
+      setToast({ type: "error", text: friendlyError() });
+    }
+  }
+
+  useEffect(() => {
+    if (!confirmed || !receipt) return;
+    refetchIds();
+    refetchGifts();
+    refetchClaims();
+
+    let refused = false;
+    for (const log of receipt.logs || []) {
+      try {
+        const d = decodeEventLog({
+          abi: giftEscrowAbi,
+          data: log.data,
+          topics: log.topics,
+        });
+        if (d.eventName === "GiftRefused") refused = true;
+      } catch {
+        // not one of ours
+      }
+    }
+
+    // Success is silent: the refetched lists already show the new state. Only
+    // a refusal gets a toast, because it is the one outcome the lists cannot
+    // explain on their own.
+    if (lastAction && refused) {
+      setToast({
+        type: "error",
+        text: "This gift can't be claimed right now. The sender can get the stocks back.",
+      });
+    }
+    setTxHash(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [confirmed]);
+
+  return (
+    <>
+      <TopBar devView={devView} />
+      <div className="awning" aria-hidden="true" />
+      <NetworkNote />
+
+      {devView ? (
+        <div className="wrap">
+          <p className="shop-note" style={{ marginBottom: 24 }}>
+            Preview mode. Reading {shortAddress(devView)}. Not part of the product.
+          </p>
+        </div>
+      ) : null}
+
+      <main className="wrap">
+        <div className="sec-head">
+          <div className="sec-kicker">your mailbox</div>
+          <h1 className="sec-title" id="inbox-h">
+            Inbox
+          </h1>
+        </div>
+
+        <section className="shop-section" aria-labelledby="waiting-h">
+          <div className="sec-head">
+            <div className="sec-kicker">waiting</div>
+            <h2 className="sec-title" id="waiting-h">
+              Waiting for you
+            </h2>
+          </div>
+          {!viewAddress ? (
+            <p className="shop-note">Connect your wallet to see gifts waiting for you.</p>
+          ) : loading ? (
+            <p className="shop-note">Opening your mailbox.</p>
+          ) : incoming.length === 0 ? (
+            <p className="shop-note">No gifts waiting for you.</p>
+          ) : (
+            incoming.map((g, i) => {
+              const stock = stockByAddress(g.stockToken);
+              const mult = balances[stock?.symbol]?.multiplier;
+              const claim = claimResults?.[i]?.result;
+              const allowed = claim?.[0] === true;
+              const code = claim?.[1];
+              return (
+                <GiftRow
+                  key={String(g.giftId)}
+                  stock={stock}
+                  addressLine={`from ${shortAddress(g.sender)}`}
+                  message={
+                    g.message
+                      ? `"${g.message}"`
+                      : `${formatAmount(g.amount, mult)} ${stock?.symbol || ""}`
+                  }
+                  meta={`unlocks ${formatDate(g.unlockDate)} · expires ${formatDate(g.expiryDate)}`}
+                >
+                  <Button
+                    variant={allowed ? "default" : "plain"}
+                    onClick={() => claim(g.giftId)}
+                    disabled={!actionsEnabled || !allowed}
+                  >
+                    Claim
+                  </Button>
+                  {!allowed && code != null ? (
+                    <div className="code-note">
+                      {claimSentence(code, g, Boolean(userBlocked))}
+                    </div>
+                  ) : null}
+                </GiftRow>
+              );
+            })
+          )}
+        </section>
+
+        {viewAddress && settled.length > 0 ? (
+          <section className="shop-section" aria-labelledby="settled-h">
+            <div className="sec-head">
+              <div className="sec-kicker">settled</div>
+              <h2 className="sec-title" id="settled-h">
+                Settled
+              </h2>
+            </div>
+            {settled.map((g) => {
+              const stock = stockByAddress(g.stockToken);
+              const mult = balances[stock?.symbol]?.multiplier;
+              const badge = statusBadge(g.status, g.expiryDate, 0);
+              return (
+                <GiftRow
+                  key={String(g.giftId)}
+                  stock={stock}
+                  addressLine={`from ${shortAddress(g.sender)}`}
+                  message={`${formatAmount(g.amount, mult)} ${stock?.symbol || ""}`}
+                  meta={g.message ? `"${g.message}"` : null}
+                >
+                  <span className={`badge ${badge.className}`}>{badge.label}</span>
+                  {g.status === 2 ? (
+                    <div className="code-note">
+                      {claimSentence(g.refusalReason, g, false)}
+                    </div>
+                  ) : null}
+                </GiftRow>
+              );
+            })}
+          </section>
+        ) : null}
+      </main>
+
+      {toast ? (
+        <div className="shop-toast" role="status">
+          <span
+            className="toast-dot"
+            style={{ background: toastDot(toast.type) }}
+            aria-hidden="true"
+          />
+          <span>{toast.text}</span>
+        </div>
+      ) : null}
+    </>
+  );
+}
