@@ -1,3 +1,10 @@
+/* Hallmark · macrostructure: toy gift shop shelf · palette: apricot field +
+   warm white surface + cocoa ink + teal + amber + cherry · fonts: Fredoka
+   (display) + Nunito (body) · contrast: pass (40-41) · honest: pass (46) ·
+   tokens: pass (48) · mobile: pass (34, 49, 50-57) · nav: shop sign, no link
+   nav · footer: single-line disclosure · slop: pass (42-45) · intentional:
+   the toy-key press pairs transform with shadow as one physical metaphor;
+   the fixed confetti is the shop-sign motif, not random ornament */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -54,6 +61,10 @@
   html {
     font-family: var(--font-sans);
   }
+  html,
+  body {
+    overflow-x: clip;
+  }
   body {
     background: var(--background);
     color: var(--foreground);
@@ -86,6 +97,413 @@
     border: 3px solid var(--ink);
     border-radius: 22px;
     box-shadow: var(--edge);
+  }
+
+  /* ---- shop chrome, ported from the locked v5 mockup ---- */
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* header and wallet chip */
+  .shop-header {
+    position: relative;
+    padding: 32px 0 24px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 38px;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .logo-star {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    background: var(--cherry);
+    border-radius: 4px;
+    transform: rotate(45deg) translateY(2px);
+  }
+  .wallet-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    box-shadow: var(--edge-xs);
+    border-radius: 14px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .disconnect {
+    color: var(--ink);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 13px;
+    text-decoration: underline;
+    text-decoration-color: var(--cherry);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+  }
+  .disconnect:hover {
+    text-decoration-thickness: 3px;
+  }
+  .disconnect:active {
+    transform: translateY(1px);
+  }
+  .disconnect:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  /* fixed confetti in the sign area, never animated */
+  .confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .confetti i {
+    position: absolute;
+    display: block;
+  }
+  .c1 {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--amber);
+    right: 30%;
+    top: 18px;
+  }
+  .c2 {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid var(--teal);
+    right: 38%;
+    top: 30px;
+  }
+  .c3 {
+    width: 16px;
+    height: 16px;
+    background: var(--cherry);
+    left: 47%;
+    top: 14px;
+    border-radius: 3px;
+    transform: rotate(45deg);
+  }
+  .c4 {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--teal);
+    left: 52%;
+    top: 58px;
+  }
+
+  /* shop awning: solid teal bar with a scalloped bottom edge. The scallops are
+     an inline SVG repeat, not a CSS gradient, so the motif reads as drawn
+     shapes rather than a gradient wash. */
+  .awning {
+    position: relative;
+    height: 26px;
+    margin-bottom: 48px;
+  }
+  .awning::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 10px;
+    background: var(--teal);
+  }
+  .awning::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 10px;
+    height: 16px;
+    background-color: var(--teal);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Ccircle cx='16' cy='0' r='15.6' fill='%23000'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Ccircle cx='16' cy='0' r='15.6' fill='%23000'/%3E%3C/svg%3E");
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    -webkit-mask-size: 32px 16px;
+    mask-size: 32px 16px;
+    -webkit-mask-position: left top;
+    mask-position: left top;
+  }
+
+  /* section heads */
+  .shop-section {
+    margin-bottom: 48px;
+  }
+  .sec-head {
+    margin-bottom: 24px;
+  }
+  .sec-kicker {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--teal);
+  }
+  .sec-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  /* stock shelf */
+  .stocks {
+    display: grid;
+    grid-template-columns: 1.12fr minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 1.08fr;
+    gap: 24px 16px;
+    align-items: start;
+  }
+  .tile {
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    box-shadow: var(--edge);
+    border-radius: 22px;
+    padding: 16px 12px 12px;
+    text-align: center;
+  }
+  .tile:nth-child(1) {
+    transform: rotate(var(--tilt-a));
+  }
+  .tile:nth-child(2) {
+    transform: rotate(var(--tilt-b)) translateY(10px);
+  }
+  .tile:nth-child(3) {
+    transform: rotate(var(--tilt-c)) translateY(-6px);
+  }
+  .tile:nth-child(4) {
+    transform: rotate(var(--tilt-d)) translateY(8px);
+  }
+  .tile:nth-child(5) {
+    transform: rotate(var(--tilt-b));
+  }
+
+  .medal {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 12px;
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 34px;
+    background: var(--field);
+    color: var(--ink);
+  }
+  .medal-teal {
+    background: var(--teal);
+    color: var(--surface);
+  }
+  .medal-amber {
+    background: var(--amber);
+    color: var(--ink);
+  }
+  .medal-ink {
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .symbol {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.25;
+  }
+  .amount {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: 4px 0 12px;
+  }
+
+  /* gift rows */
+  .gift {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    box-shadow: var(--edge);
+    border-radius: 22px;
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+  .gift:nth-of-type(odd) {
+    transform: rotate(var(--tilt-c));
+  }
+  .gift:nth-of-type(even) {
+    transform: rotate(var(--tilt-b));
+  }
+  .gift .medal {
+    width: 60px;
+    height: 60px;
+    font-size: 26px;
+    margin: 0;
+    flex: none;
+  }
+  .gift-main {
+    flex: 1;
+    min-width: 0;
+  }
+  .addr {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+  .msg {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+  }
+  .meta {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .gift-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .code-note {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    max-width: 24ch;
+    text-align: right;
+  }
+
+  /* status as tilted sticker badges */
+  .badge {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.2;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: var(--edge-xs);
+    padding: 4px 12px;
+    background: var(--surface);
+    color: var(--ink);
+    transform: rotate(-2deg);
+  }
+  .badge-waiting {
+    background: var(--amber);
+    color: var(--ink);
+  }
+  .badge-claimed {
+    background: var(--teal);
+    color: var(--surface);
+    transform: rotate(1.5deg);
+  }
+  .badge-refused {
+    background: var(--cherry-dark);
+    color: var(--surface);
+    transform: rotate(-1.5deg);
+  }
+  .badge-muted {
+    background: var(--surface);
+    color: var(--ink);
+    transform: rotate(-1.5deg);
+  }
+
+  /* empty and note states */
+  .shop-note {
+    background: var(--surface);
+    border: 2px dashed var(--ink-soft);
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  /* toast */
+  .shop-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: var(--edge);
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .toast-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex: none;
+  }
+
+  @media (max-width: 900px) {
+    .stocks {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .stocks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gift {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .gift-side {
+      align-items: flex-start;
+    }
+    .code-note {
+      text-align: left;
+    }
+    .topbar {
+      justify-content: center;
+    }
+    .confetti {
+      display: none;
+    }
+    .logo {
+      font-size: 30px;
+    }
   }
 }
 

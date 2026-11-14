@@ -484,6 +484,33 @@ The user asked me to research their preferred tools before any UI work: the 58-g
 
 ---
 
+## Phase 3 kickoff, foundation and Home, 14 Nov 2026
+
+The user approved Phase 3 with a one-page-at-a-time rhythm: build one page, QA it, report it, and wait for their examination before starting the next. Checkpoint 0 (foundation) and page 1 (Home) were built the same day.
+
+1. **Rhythm.** One page at a time, each reported and examined before the next. Pages in order: foundation, Home, Send Gift, Inbox, Claim modal, then a local end-to-end story pass. APPROVED.
+
+2. **Scaffold verification closes open question 7.** The `frontend/` folder was inspected at kickoff and matches stock create-next-app App Router output (stock scripts, stock structure, no foreign code). Per the adopted resolution we built into it in place, and its contents are committed from checkpoint 0 on. CLOSED.
+
+3. **Five tooling findings from checkpoint 0.** FINDING.
+   - shadcn CLI 4.23 works on our JavaScript stack when initialised with `-b radix`; `components.json` carries `"tsx": false` and style `radix-nova`. The open item from the tooling decisions is resolved.
+   - Tailwind v4 is CSS-first. There is no tailwind.config file; `@tailwindcss/postcss` plus `@import "tailwindcss"` in `app/globals.css` is the whole setup.
+   - next/font's build-time Google Fonts fetch failed on this machine's flaky network and broke dev compiles. Fredoka and Nunito now load through a runtime `<link>` with preconnects in `app/layout.js`.
+   - RainbowKit's Base Account connector optionally imports `@x402` payment modules that are not in the installed tree, which surfaced as dev compile errors. `next.config.mjs` stubs the scope with `config.resolve.alias["@x402"] = false`. We never use x402 payments.
+   - npm on this machine blocks install scripts, so wallet-connector postinstalls never run. The resulting `@react-native-async-storage/async-storage` and `pino-pretty` module-not-found warnings, and the webpack cache ENOENT lines on Windows, are benign: pages compile and serve.
+
+4. **Checkpoint 0 committed as 678d1f3.** Tokens, fonts, Providers, DisclosureFooter, the toy-key Button variants, and the shadcn and Tailwind v4 plumbing.
+
+5. **Dev-only preview parameter.** `?as=0x<addr>` reads real chain data for that address without a wallet extension, so every page is examinable and screenshotable before any wallet exists. Active only when `NODE_ENV !== "production"`. Actions are disabled in preview and a dashed "Preview mode" note is shown. ADOPTED.
+
+6. **Gate 16 ruling: success is silent.** A confirmed write refetches the lists, and the lists show the new state. Toasts fire only for refusals and for write errors, because those are the outcomes the lists cannot explain on their own. ADOPTED.
+
+7. **The awning scallop is an SVG mask, not a gradient.** The live element-level detector flagged the original CSS radial-gradient scallop as `ai-color-palette`. The motif stays; the implementation changed to a solid teal bar cut by an inline SVG mask repeat, with the display colour kept in `var(--teal)` so gate 48 still holds. Source and live detector scans are exit 0 after the change. The v5 awning-gradient waiver recorded in the design iteration section is moot; the hard bottom-edge shadow waiver remains. ADOPTED.
+
+8. **Home built and QA'd.** `app/page.js` reads balances in one multicall with live `uiMultiplier` per token, reads both gift lists from the indexed view calls, expands them with a `getGift` multicall, and reads `canClaim` per incoming gift and `blockedAddresses` for the decode tables. Writes: claim, refund, cancel. QA: impeccable detector exit 0 on source, components and the live page; manual 58-gate sweep run with fixes applied (CSS stamp comment, disconnect hover/active/disabled, toast padding on scale, underline offset, aria-hidden on the decorative toast dot, silent success); desktop 1280px and mobile 375px full-page screenshots inspected, mobile capture exactly 375px wide so no horizontal scroll. Local story seeded by `contracts/scripts/seed-local.js`: one claimed gift, one waiting gift with Cancel, one claimable incoming, one locked incoming with its unlock note, one refused gift with Refund, and a zero-balance tile. The seed writes `frontend/.env.local` and is a development tool, never part of the product and never pointed at Sepolia. Reported to the user for examination; commit follows their sign-off on the page.
+
+---
+
 ## Verification still owed
 
 These are Phase 4 steps, not open design questions.

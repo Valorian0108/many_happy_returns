@@ -1159,20 +1159,23 @@ This is the one substitution in the build. Everything else, including every elig
 
 ### Phase 3: UI (Days 7-13)
 
-**Step 3.1: Set up Next.js project**
-- cd frontend/
-- npx create-next-app@latest . (choose JavaScript, App Router, no TypeScript)
-- npm install viem @rainbow-me/rainbowkit wagmi
-- Configure RainbowKit with Base Sepolia, plus the local Hardhat chain for development
-- Set up environment variables: NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID
+**Step 3.1: Set up Next.js project** (rewritten 14 Nov 2026 to the stack as built; supersedes the create-new-app version)
+- The `frontend/` folder was verified as a clean stock create-next-app scaffold (JavaScript, App Router, no TypeScript) before any build, per the adopted resolution of open question 7. We build into it in place and commit it from Phase 3 on.
+- Next.js 14 App Router, React 18, JavaScript. Package manager npm.
+- `npm install viem@2 wagmi@2 @rainbow-me/rainbowkit@2 @tanstack/react-query`, pinned to those majors.
+- Tailwind v4, CSS-first: `@tailwindcss/postcss` and `postcss` in devDependencies, `@import "tailwindcss"` at the top of `app/globals.css`. There is no tailwind.config file; v4 reads tokens from CSS.
+- shadcn CLI run with `-b radix`; `components.json` carries `"tsx": false` and style `radix-nova`. shadcn and Radix are accessible plumbing only (dialog, focus states) and every component is re-themed with our tokens so nothing ships looking default.
+- Configure RainbowKit in `components/Providers.jsx` with Base Sepolia plus the local Hardhat chain (31337) for development.
+- Environment variables: the five `NEXT_PUBLIC_TOKEN_*` addresses and the two contract addresses come from the deploy or seed script into `frontend/.env.local` (gitignored). `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` is a Phase 4 item the user creates in the WalletConnect dashboard.
+- `next.config.mjs` stubs the optional `@x402` import scope (`config.resolve.alias["@x402"] = false`), because RainbowKit's Base Account connector imports x402 payment modules optionally and we never use x402 payments.
+- Fonts are Fredoka (display) and Nunito (body), loaded with a runtime Google Fonts `<link>` plus preconnects in `app/layout.js`. next/font's build-time fetch is not used: it failed on this machine's flaky network and broke dev compiles.
 
-**Step 3.2: Set up design system**
-- Create styles/globals.css
-- Define CSS variables for colors, spacing, typography
-- Import Inter font from Google Fonts
-- Create components/Button.jsx, Card.jsx, Input.jsx, Badge.jsx, Toast.jsx, Modal.jsx
-- Create components/DisclosureFooter.jsx rendering "Demo stocks. Not real shares." It is placed in the root layout so it appears on every screen, including inside the Claim modal. One component, one string, one place to change.
-- Apply neo-brutalism styles to all components
+**Step 3.2: Set up design system** (rewritten 14 Nov 2026 to the locked v5 spec; supersedes the Inter and neo-brutalism version)
+- Define the v5 tokens as CSS variables in `app/globals.css`: field #fcd9b8, surface #fffaf3, ink #33221d, ink-soft #7a5c4d, teal #0a6e68, amber #ffb703, cherry #e4572e (graphics only), cherry-dark #c9401f (refused fills). Spacing, radii and type sizes on the shop scale in the same file.
+- Build the shop classes: the scalloped teal awning (solid colour cut by an inline SVG mask repeat, never a CSS gradient), toy-key buttons with a hard bottom edge that press straight down, round medallions as the Phase 5 character slots, tilted sticker badges, the four fixed confetti marks in the header, and lowercase "aisle NN" kickers stacked above section titles. No texture anywhere.
+- Create `components/DisclosureFooter.jsx` rendering "Demo stocks. Not real shares." It is placed in the root layout so it appears on every screen, including inside the Claim modal. One component, one string, one place to change.
+- Create the shared shop components: `components/TopBar.jsx` (shop sign, confetti, wallet chip or connect button), `components/StockTile.jsx`, `components/GiftRow.jsx`. Re-theme the shadcn Button into the two toy-key variants, `default` (teal) and `plain`.
+- Keep the detector waivers written as a stamp comment at the top of `globals.css`: the toy-key hard bottom edge is the approved direction, the fixed confetti is the shop-sign motif, and the toy-key press pairs transform with shadow as one physical metaphor.
 
 **Step 3.3: Build Home screen**
 - Create app/page.jsx

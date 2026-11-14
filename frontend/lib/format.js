@@ -1,0 +1,84 @@
+// Display helpers. No user-facing string here names the machinery.
+
+const ONE = 10n ** 18n;
+const BASE = 10n ** 8n;
+
+export function shortAddress(addr) {
+  if (!addr) return "";
+  return `${addr.slice(0, 6)}...${addr.slice(-4)}`;
+}
+
+export function formatDate(unixSeconds) {
+  if (!unixSeconds) return "";
+  const d = new Date(Number(unixSeconds) * 1000);
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+// Raw units are 8-decimals. The multiplier only changes the display, never the
+// stored amount. Read it live per token; never assume 1e18.
+export function formatAmount(raw, multiplier) {
+  if (raw == null) return "0";
+  const mult = multiplier == null ? ONE : BigInt(multiplier);
+  const adjusted = (BigInt(raw) * mult) / ONE;
+  const whole = adjusted / BASE;
+  const frac = adjusted % BASE;
+  let fracStr = frac.toString().padStart(8, "0").replace(/0+$/, "");
+  fracStr = fracStr.slice(0, 4).replace(/0+$/, "");
+  return fracStr ? `${whole}.${fracStr}` : whole.toString();
+}
+
+export function hasBalance(raw) {
+  return raw != null && BigInt(raw) > 0n;
+}
+
+// Contract status to display label and badge style. 0 Pending, 1 Claimed,
+// 2 Refused, 3 Refunded, 4 Cancelled. Expired is derived from the date, never a
+// contract status.
+const STATUS = {
+  0: { label: "waiting", className: "badge-waiting" },
+  1: { label: "claimed", className: "badge-claimed" },
+  2: { label: "refused", className: "badge-refused" },
+  3: { label: "returned", className: "badge-muted" },
+  4: { label: "cancelled", className: "badge-muted" },
+};
+
+export function statusBadge(status, expiryDate, now) {
+  const s = Number(status);
+  if (s === 0 && expiryDate && now >= Number(expiryDate)) {
+    return { label: "expired", className: "badge-muted" };
+  }
+  return STATUS[s] || { label: "unknown", className: "badge-muted" };
+}
+
+// The Claim table from the guide. One sentence per canClaim code. Code 5
+// (AdminBlocked) needs to know whether this wallet itself is blocked.
+export function claimSentence(code, gift, userBlocked) {
+  switch (Number(code)) {
+    case 1:
+      return "This gift is no longer available.";
+    case 2:
+      return `This gift unlocks on ${formatDate(gift?.unlockDate)}.`;
+    case 3:
+      return `This gift expired on ${formatDate(gift?.expiryDate)}.`;
+    case 5:
+      return userBlocked
+        ? "This wallet can't receive gifts right now."
+        : "This gift can't be claimed right now.";
+    case 6:
+      return "This gift can't be claimed right now.";
+    case 7:
+      return "This wallet isn't allowed to hold this stock.";
+    case 8:
+      return "This gift can't be claimed right now.";
+    case 9:
+      return "Transfers for this stock are paused. Try again later.";
+    case 10:
+      return "We couldn't check this wallet. Try again later.";
+    default:
+      return "This gift can't be claimed right now.";
+  }
+}
