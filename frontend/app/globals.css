@@ -203,6 +203,15 @@
     color: var(--teal);
     font-weight: 800;
   }
+  /* door words: teal words that lead into the page that owns the thing */
+  .door-word {
+    color: var(--teal);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .door-word:hover {
+    text-decoration: underline;
+  }
   .count-sticker {
     display: inline-flex;
     align-items: center;

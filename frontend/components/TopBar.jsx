@@ -17,6 +17,7 @@ const LINKS = [
   { href: "/", label: "home" },
   { href: "/send", label: "send a gift" },
   { href: "/inbox", label: "inbox" },
+  { href: "/sent", label: "sent" },
 ];
 
 export default function TopBar({ devView }) {
