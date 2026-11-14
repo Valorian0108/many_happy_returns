@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   useAccount,
   useReadContract,
@@ -12,7 +12,7 @@ import { decodeEventLog } from "viem";
 
 import TopBar from "@/components/TopBar";
 import NetworkNote from "@/components/NetworkNote";
-import GiftRow from "@/components/GiftRow";
+import EnvelopeCard from "@/components/EnvelopeCard";
 import { Button } from "@/components/ui/button";
 import { stockByAddress } from "@/lib/tokens";
 import { giftEscrowAbi, eligibilityGateAbi } from "@/lib/abi";
@@ -57,6 +57,31 @@ export default function Inbox() {
   const balances = useStockBalances(viewAddress);
   const { incoming, settled, loading, refetchIds, refetchGifts } =
     useIncomingGifts(viewAddress);
+
+  // The opening moment: when a gift's state flips from waiting to settled
+  // while the page is open, which is when your claim confirms, its envelope
+  // flap lifts once. Previous states are tracked per id and the flip class
+  // is held a beat longer than the keyframe, then cleared.
+  const prevStatus = useRef(new Map());
+  const [openingIds, setOpeningIds] = useState(() => new Set());
+  useEffect(() => {
+    const flipped = [];
+    for (const g of [...incoming, ...settled]) {
+      const id = String(g.giftId);
+      if (prevStatus.current.get(id) === 0 && g.status !== 0) flipped.push(id);
+      prevStatus.current.set(id, g.status);
+    }
+    if (flipped.length === 0) return;
+    setOpeningIds((cur) => new Set([...cur, ...flipped]));
+    const t = setTimeout(() => {
+      setOpeningIds((cur) => {
+        const next = new Set(cur);
+        for (const id of flipped) next.delete(id);
+        return next;
+      });
+    }, 900);
+    return () => clearTimeout(t);
+  }, [incoming, settled]);
 
   // canClaim for each waiting gift, in order, kept fresh by the same cadence.
   const { data: claimResults, refetch: refetchClaims } = useReadContracts({
@@ -179,9 +204,10 @@ export default function Inbox() {
               const allowed = claim?.[0] === true;
               const code = claim?.[1];
               return (
-                <GiftRow
+                <EnvelopeCard
                   key={String(g.giftId)}
                   stock={stock}
+                  open={false}
                   addressLine={`from ${shortAddress(g.sender)}`}
                   message={
                     g.message
@@ -202,7 +228,7 @@ export default function Inbox() {
                       {claimSentence(code, g, Boolean(userBlocked))}
                     </div>
                   ) : null}
-                </GiftRow>
+                </EnvelopeCard>
               );
             })
           )}
@@ -221,9 +247,11 @@ export default function Inbox() {
               const mult = balances[stock?.symbol]?.multiplier;
               const badge = statusBadge(g.status, g.expiryDate, 0);
               return (
-                <GiftRow
+                <EnvelopeCard
                   key={String(g.giftId)}
                   stock={stock}
+                  open
+                  opening={openingIds.has(String(g.giftId))}
                   addressLine={`from ${shortAddress(g.sender)}`}
                   message={`${formatAmount(g.amount, mult)} ${stock?.symbol || ""}`}
                   meta={g.message ? `"${g.message}"` : null}
@@ -234,7 +262,7 @@ export default function Inbox() {
                       {claimSentence(g.refusalReason, g, false)}
                     </div>
                   ) : null}
-                </GiftRow>
+                </EnvelopeCard>
               );
             })}
           </section>

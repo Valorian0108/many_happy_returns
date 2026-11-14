@@ -8,7 +8,9 @@
    the fixed confetti is the shop-sign motif, not random ornament; the medal
    nudge is a one-shot fixed-value keyframe on hover and focus-within,
    zeroed by the reduced-motion block; the doorbell is a user-requested
-   incoming notice, a one-shot sticker pop, muted on the inbox itself */
+   incoming notice, a one-shot sticker pop, muted on the inbox itself; the
+   envelope flap lift and seal move are one-shot fixed-value keyframes fired
+   when a gift's state flips live, also zeroed by reduced motion */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -508,6 +510,109 @@
     text-align: right;
   }
 
+  /* toy envelopes: the inbox's own object. Sealed while waiting, a flat flap
+     across the top with the medallion seal on its tip and the note tucked
+     under the seal in plain sight. Open once settled, the flap lifted above
+     the card and the state worn as a postmark. The lift and the seal move
+     are one-shot fixed-value keyframes fired by a live state flip, zeroed by
+     the reduced-motion block. */
+  .envelope {
+    --flap-fill: var(--field);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    box-shadow: var(--edge);
+    border-radius: 22px;
+    padding: 56px 16px 16px;
+    margin-bottom: 24px;
+  }
+  .envelope:nth-of-type(odd) {
+    transform: rotate(var(--tilt-c));
+  }
+  .envelope:nth-of-type(even) {
+    transform: rotate(var(--tilt-b));
+  }
+  .env-flap {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    top: 3px;
+    height: 44px;
+    display: block;
+    transform-origin: top center;
+    pointer-events: none;
+  }
+  .env-flap svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .envelope.is-open {
+    --flap-fill: var(--surface);
+  }
+  .envelope.is-open .env-flap {
+    transform: scaleY(-1);
+  }
+  .envelope.is-opening .env-flap {
+    animation: flap-lift 620ms ease-in-out 1;
+  }
+  @keyframes flap-lift {
+    from {
+      transform: scaleY(1);
+    }
+    to {
+      transform: scaleY(-1);
+    }
+  }
+  .env-seal {
+    position: absolute;
+    left: 50%;
+    top: 23px;
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+    margin: 0;
+    flex: none;
+    transform: translateX(-50%);
+  }
+  .envelope.is-open .env-seal {
+    top: -20px;
+  }
+  .envelope.is-opening .env-seal {
+    animation: seal-move 620ms ease-in-out 1;
+  }
+  @keyframes seal-move {
+    0% {
+      top: 23px;
+      transform: translateX(-50%) scale(1);
+    }
+    60% {
+      top: -26px;
+      transform: translateX(-50%) scale(1.12);
+    }
+    100% {
+      top: -20px;
+      transform: translateX(-50%) scale(1);
+    }
+  }
+  .env-main {
+    flex: 1;
+    min-width: 0;
+  }
+  .env-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  /* an opened envelope wears its state like a postmark: one stamp tilt */
+  .envelope.is-open .badge {
+    transform: rotate(-6deg);
+  }
+
   /* status as tilted sticker badges */
   .badge {
     display: inline-block;
@@ -746,6 +851,14 @@
       align-items: flex-start;
     }
     .gift-side {
+      align-items: flex-start;
+    }
+    .envelope {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 52px;
+    }
+    .env-side {
       align-items: flex-start;
     }
     .code-note {
