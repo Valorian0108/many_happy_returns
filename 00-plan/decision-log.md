@@ -452,6 +452,22 @@ The user gave the go-ahead the same day. Phase 2 executed and passed on the firs
 
 ---
 
+## Tooling decisions, 14 Nov 2026
+
+The user asked me to research their preferred tools before any UI work: the 58-gate slop test, impeccable, juliobsz/skills (/awwwards and /jury), brag, Magic MCP (21st.dev), Strix, and the component libraries shadcn/ui, Radix, Chakra and MUI. Research done the same day. The user then decided:
+
+- **58-gate slop test: ADOPTED as the mandatory QA gate.** Local copy at `C:\Users\USER\.agents\skills\hallmark\references\slop-test.md` (it is the hallmark skill's reference file, used standalone). Every design handover must be run against all 58 gates plus the six-axis pre-critique, and the result reported per gate group. All answers must be "no".
+- **impeccable (pbakaus/impeccable): INSTALLED 14 Nov.** `npx impeccable install --scope=project --providers=opencode` succeeded in `stocksmaxxing-build/` despite the npm install-script block. Installed: `.opencode/skills/impeccable/` (SKILL.md, reference, scripts), `.opencode/commands/impeccable.md`, and the Windows engine binary v0.1.23 at `.opencode/skills/impeccable/scripts/bin/windows-x64/impeccable.exe` (verified runnable). Its 62-rule deterministic detector is the machine check on top of the 58-gate human checklist. Next step owed: `/impeccable init` inside the agent session to write PRODUCT.md, once the design direction is approved and Phase 3 setup begins. Per its docs, `.impeccable/` runtime state needs .gitignore entries at init time.
+- **juliobsz /jury: PARKED, approved in principle.** Will score the finished site like an Awwwards jury, after Phase 3, when a real page exists. Needs Playwright and Node 22.20+. /awwwards was NOT adopted: it builds showcase landing pages and would impose its own structure on a four-screen app.
+- **brag: PARKED.** Not a design tool. Useful after Phase 5 to draft the hackathon submission write-up from git history.
+- **Strix: PARKED.** Optional AI pentest pass over contracts and frontend before Phase 4. Heavy: needs Docker running plus an LLM API key. User decides later.
+- **Magic MCP (21st.dev): SKIPPED.** Pulls catalog components used by thousands of sites, which is the fastest route back to the generic look the user rejected.
+- **Radix UI + shadcn/ui: ADOPTED (user decision).** I advised against shadcn (its default look is a recognized AI tell, and it forces Tailwind into a stack planned without it), but the user decided to use both. Consequence for Phase 3: the frontend gets Tailwind + shadcn CLI + Radix primitives; shadcn components are used as accessible plumbing (dialog, focus states, etc.) and MUST be re-themed with our design tokens so nothing ships looking default. Chakra and MUI rejected. The guide's "six hand-built shared components" plan will be rewritten at Phase 3 start to map onto shadcn/Radix equivalents. Open item: shadcn CLI prefers TypeScript; our stack decision is JavaScript. Resolve at Phase 3 setup (shadcn supports JS, but the exact path must be verified before scaffolding).
+
+**Design direction: HYBRID "paper brutalism" APPROVED by the user, 14 Nov.** Neo-brutalist skeleton (thick ink borders, hard shadows, sharp corners, press-down buttons) on scrapbook skin (manila paper #f1e7cf, ink #1c1917, one vermilion accent #b93a21; deliberate fixed tilts and staggered spacing; ink stamps instead of colored pills; Alfa Slab One display + Courier Prime body/typewriter). Mockup v2 rebuilt in `02-ui/mockup-home.html`. QA run same day: impeccable detector first flagged `cream-palette` (the initial #f5efe3 paper was the default AI cream); fixed by shifting to a deliberate manila tone; detector now reports zero anti-patterns. Remaining advisories are intentional and documented: hard-offset-shadow (the approved brutalist direction) and repeating-stripes-gradient (one sticker's stripes). 58-gate slop test run manually: all applicable gates pass, including gate 24 (stamp padding moved onto the 4px scale) and gate 51 (overflow-wrap added to display text). Guide section 5 design spec still shows the OLD neo-brutalist spec and must be rewritten to paper brutalism once the user approves mockup v2 visually.
+
+---
+
 ## Verification still owed
 
 These are Phase 4 steps, not open design questions.

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<!--
+  DESIGN PREVIEW v2. Not the app. Not Phase 3 code.
+  Direction: paper brutalism (approved hybrid, 14 Nov 2026).
+  Neo-brutalist skeleton (thick ink borders, hard shadows, sharp corners,
+  press-down buttons) on scrapbook skin (warm paper, 3 colors, deliberate
+  tilts, ink stamps, typewriter details).
+  Dummy data only. Open in a browser.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>STOCKS MAXXING - design preview v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+/* pre-emit critique: P4 H4 E4 S5 R4 V4 · macrostructure: staggered sticker sheet on paper
+   · palette: paper + ink + one vermilion · fonts: Alfa Slab One (display) + Courier Prime (body/mono)
+   · contrast: pass (40-41) · honest: pass (46) · tokens: pass (48) · mobile: pass (34, 49-57) */
+:root {
+  /* palette: three colors, all named, nothing else allowed (gate 48) */
+  --paper: #f1e7cf;        /* manila folder, a deliberate paper choice, not default cream */
+  --paper-card: #f8f1de;   /* lifted page, still warm */
+  --ink: #1c1917;          /* soft black, never #000 (gate 7) */
+  --ink-soft: #5f5647;     /* muted text, 6.3:1 on paper */
+  --accent: #b93a21;       /* one vermilion, <5% of viewport (gate 23) */
+
+  /* spacing scale, multiples of 4 (gate 24) */
+  --space-3xs: 4px;  --space-2xs: 8px;  --space-xs: 12px;
+  --space-s: 16px;   --space-m: 24px;   --space-l: 32px;
+  --space-xl: 48px;  --space-2xl: 64px;
+
+  /* type: two families only (gate 37) */
+  --font-display: "Alfa Slab One", serif;
+  --font-body: "Courier Prime", monospace;
+
+  /* ink work */
+  --line: 3px solid var(--ink);
+  --line-thin: 2px solid var(--ink);
+  --shadow-hard: 5px 5px 0 var(--ink);
+  --shadow-soft: 3px 3px 0 var(--ink);
+
+  /* deliberate tilts: fixed values, hand-pressed not random */
+  --tilt-a: -1.1deg;
+  --tilt-b: 0.7deg;
+  --tilt-c: -0.5deg;
+  --tilt-d: 1.3deg;
+  --tilt-e: -0.8deg;
+  --tilt-stamp: -3deg;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; } /* gate 34 */
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  padding-bottom: var(--space-2xl);
+  line-height: 1.55;
+}
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 var(--space-m); }
+
+/* ---------- top bar: a page header, not app chrome ---------- */
+header {
+  border-bottom: var(--line);
+  background: var(--paper);
+  padding: var(--space-m) 0 var(--space-s);
+  margin-bottom: var(--space-xl);
+}
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-s); flex-wrap: wrap; }
+.logo {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.05; /* gate 55: never below 1.0 */
+  letter-spacing: 0.5px;
+  overflow-wrap: anywhere; /* gate 51 */
+  min-width: 0;
+  transform: rotate(var(--tilt-a));
+}
+.logo .dot { color: var(--accent); }
+.wallet-tag {
+  display: flex; align-items: center; gap: var(--space-xs);
+  border: var(--line-thin);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-2xs) var(--space-xs);
+  transform: rotate(var(--tilt-b));
+  font-size: 14px;
+}
+.disconnect {
+  color: var(--accent); font-weight: 700; font-size: 13px;
+  background: none; border: none; cursor: pointer;
+  font-family: var(--font-body);
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.disconnect:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- section heads: label above heading, one column (gate 54) ---------- */
+section { margin-bottom: var(--space-xl); }
+.sec-no {
+  font-size: 13px; font-weight: 700; letter-spacing: 2px;
+  color: var(--ink-soft);
+  transform: rotate(var(--tilt-c));
+  margin-bottom: var(--space-3xs);
+}
+.sec-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.15;
+  overflow-wrap: anywhere; /* gate 51 */
+  min-width: 0;
+  margin-bottom: var(--space-m);
+}
+.sec-title::after {
+  content: "";
+  display: block;
+  width: 72px; height: 4px;
+  background: var(--accent);
+  margin-top: var(--space-2xs);
+  transform: rotate(var(--tilt-e));
+}
+
+/* ---------- stickers: the stock cards ---------- */
+.stocks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)); /* gate 50 */
+  gap: var(--space-m) var(--space-s);
+}
+.sticker {
+  background: var(--paper-card);
+  border: var(--line);
+  box-shadow: var(--shadow-hard);
+  padding: var(--space-s) var(--space-xs) var(--space-xs);
+  text-align: center;
+}
+/* staggered, tilted, uneven shadows: the human hand */
+.sticker:nth-child(1) { transform: rotate(var(--tilt-a)) translateY(0); }
+.sticker:nth-child(2) { transform: rotate(var(--tilt-b)) translateY(10px); box-shadow: 4px 4px 0 var(--ink); }
+.sticker:nth-child(3) { transform: rotate(var(--tilt-c)) translateY(-4px); }
+.sticker:nth-child(4) { transform: rotate(var(--tilt-d)) translateY(6px); box-shadow: 6px 6px 0 var(--ink); }
+.sticker:nth-child(5) { transform: rotate(var(--tilt-e)) translateY(-8px); }
+
+/* placeholder art: varied sticker treatments, one palette */
+.art {
+  width: 72px; height: 72px;
+  margin: 0 auto var(--space-xs);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 30px;
+}
+.art-fill   { background: var(--ink); color: var(--paper-card); border: var(--line-thin); transform: rotate(var(--tilt-b)); }
+.art-outline{ background: var(--paper); color: var(--ink); border: var(--line); transform: rotate(var(--tilt-a)); }
+.art-stripe {
+  background: repeating-linear-gradient(45deg, var(--ink) 0 6px, var(--paper-card) 6px 12px);
+  color: var(--ink); border: var(--line-thin); transform: rotate(var(--tilt-d));
+  text-shadow: 0 0 6px var(--paper-card), 0 0 6px var(--paper-card);
+}
+.art-accent { background: var(--accent); color: var(--paper-card); border: var(--line-thin); transform: rotate(var(--tilt-c)); }
+.art-double { background: var(--paper-card); color: var(--ink); border: var(--line-thin); outline: var(--line-thin); outline-offset: 3px; transform: rotate(var(--tilt-e)); }
+
+.symbol { font-family: var(--font-display); font-size: 17px; margin-bottom: var(--space-3xs); }
+.amount { font-size: 14px; color: var(--ink-soft); margin-bottom: var(--space-xs); }
+
+/* ---------- buttons: press-down physicality, 5 states (gates 26, 39) ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+  white-space: nowrap; /* gate 49 */
+  border: var(--line-thin);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-2xs) var(--space-s);
+  cursor: pointer;
+  background: var(--paper-card); color: var(--ink);
+  transition: box-shadow 120ms ease, transform 120ms ease; /* named props only (gate 10) */
+}
+.btn:hover  { box-shadow: 1px 1px 0 var(--ink); transform: translate(2px, 2px); }
+.btn:active { box-shadow: 0 0 0 var(--ink); transform: translate(3px, 3px); }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.btn-accent { background: var(--accent); color: var(--paper-card); }
+.btn-ink    { background: var(--ink); color: var(--paper-card); }
+.btn:disabled {
+  opacity: 0.55; cursor: not-allowed;
+  background: var(--paper); color: var(--ink-soft);
+  box-shadow: none; transform: none;
+}
+.btn-wide { display: block; width: 100%; }
+
+/* ---------- gift rows: index cards on the page ---------- */
+.gift {
+  position: relative;
+  display: flex; align-items: center; gap: var(--space-s);
+  background: var(--paper-card);
+  border: var(--line);
+  box-shadow: var(--shadow-hard);
+  padding: var(--space-s);
+  margin-bottom: var(--space-m);
+}
+.gift:nth-of-type(odd)  { transform: rotate(var(--tilt-c)); }
+.gift:nth-of-type(even) { transform: rotate(var(--tilt-b)); box-shadow: 4px 6px 0 var(--ink); }
+.gift .art { width: 56px; height: 56px; font-size: 22px; margin: 0; flex: none; }
+.gift-main { flex: 1; min-width: 0; }
+.addr { font-size: 13px; color: var(--ink-soft); }
+.msg  { font-size: 15px; margin: var(--space-3xs) 0; overflow-wrap: anywhere; } /* gate 51 */
+.dates{ font-size: 13px; color: var(--ink-soft); }
+.gift-side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2xs); }
+.code-note { font-size: 13px; color: var(--ink-soft); max-width: 24ch; text-align: right; }
+
+/* washi tape: motivated decoration, this is a scrapbook (gate 45) */
+.tape {
+  position: absolute; top: -10px; left: 28px;
+  width: 84px; height: 22px;
+  background: var(--paper);
+  border: 1px dashed var(--ink-soft);
+  opacity: 0.9;
+  transform: rotate(var(--tilt-a));
+}
+
+/* ---------- ink stamps replace the colored pills ---------- */
+.stamp {
+  display: inline-block;
+  font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ink);
+  border: var(--line-thin);
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+  padding: var(--space-3xs) var(--space-xs);
+  transform: rotate(var(--tilt-stamp));
+}
+.stamp-refused { color: var(--accent); border-color: var(--accent); outline-color: var(--accent); }
+
+/* ---------- footer + preview banner ---------- */
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: var(--space-2xl);
+}
+.preview-banner {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: var(--space-2xs) 0;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .stocks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .stocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gift { flex-direction: column; align-items: flex-start; }
+  .gift-side { align-items: flex-start; }
+  .code-note { text-align: left; }
+  .topbar { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { /* gate 27 */
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+  <div class="preview-banner">Design preview v2 · paper brutalism · dummy data · not the app</div>
+
+  <header>
+    <div class="wrap topbar">
+      <div class="logo">STOCKS MAXXING<span class="dot">.</span></div>
+      <div class="wallet-tag">
+        <span>0x1234...5678</span>
+        <button class="disconnect">Disconnect</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="stocks-h">
+      <div class="sec-no">No. 01</div>
+      <h2 class="sec-title" id="stocks-h">YOUR STOCKS</h2>
+      <div class="stocks">
+        <div class="sticker">
+          <div class="art art-fill">N</div>
+          <div class="symbol">NVDAc</div>
+          <div class="amount">12.5 shares</div>
+          <button class="btn btn-accent btn-wide">Send</button>
+        </div>
+        <div class="sticker">
+          <div class="art art-stripe">M</div>
+          <div class="symbol">MSTRc</div>
+          <div class="amount">3 shares</div>
+          <button class="btn btn-accent btn-wide">Send</button>
+        </div>
+        <div class="sticker">
+          <div class="art art-outline">A</div>
+          <div class="symbol">AAPLc</div>
+          <div class="amount">8.25 shares</div>
+          <button class="btn btn-accent btn-wide">Send</button>
+        </div>
+        <div class="sticker">
+          <div class="art art-accent">T</div>
+          <div class="symbol">TSLAc</div>
+          <div class="amount">0 shares</div>
+          <button class="btn btn-wide" disabled>Send</button>
+        </div>
+        <div class="sticker">
+          <div class="art art-double">C</div>
+          <div class="symbol">CRWVc</div>
+          <div class="amount">40 shares</div>
+          <button class="btn btn-accent btn-wide">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="inbox-h">
+      <div class="sec-no">No. 02</div>
+      <h2 class="sec-title" id="inbox-h">GIFTS FOR YOU</h2>
+      <div class="gift">
+        <div class="tape" aria-hidden="true"></div>
+        <div class="art art-stripe">M</div>
+        <div class="gift-main">
+          <div class="addr">from 0xABcd...9f01</div>
+          <div class="msg">"Happy birthday! Enjoy the ride."</div>
+          <div class="dates">unlocks Nov 20, 2026 &nbsp;·&nbsp; expires Dec 20, 2026</div>
+        </div>
+        <div class="gift-side">
+          <button class="btn btn-ink">Claim</button>
+        </div>
+      </div>
+      <div class="gift">
+        <div class="art art-double">C</div>
+        <div class="gift-main">
+          <div class="addr">from 0x77aa...12be</div>
+          <div class="msg">"For being there."</div>
+          <div class="dates">unlocks Dec 1, 2026 &nbsp;·&nbsp; expires Jan 15, 2027</div>
+        </div>
+        <div class="gift-side">
+          <button class="btn btn-ink" disabled>Claim</button>
+          <div class="code-note">This gift unlocks on Dec 1, 2026.</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sent-h">
+      <div class="sec-no">No. 03</div>
+      <h2 class="sec-title" id="sent-h">GIFTS YOU SENT</h2>
+      <div class="gift">
+        <div class="art art-stripe">M</div>
+        <div class="gift-main">
+          <div class="addr">to 0xC0de...4b22</div>
+          <div class="msg"><strong>10 MSTRc</strong></div>
+        </div>
+        <div class="gift-side">
+          <span class="stamp">Waiting</span>
+          <button class="btn">Cancel</button>
+        </div>
+      </div>
+      <div class="gift">
+        <div class="art art-fill">N</div>
+        <div class="gift-main">
+          <div class="addr">to 0x99ff...0012</div>
+          <div class="msg"><strong>2 NVDAc</strong></div>
+        </div>
+        <div class="gift-side">
+          <span class="stamp">Claimed</span>
+        </div>
+      </div>
+      <div class="gift">
+        <div class="art art-double">C</div>
+        <div class="gift-main">
+          <div class="addr">to 0xdead...beef</div>
+          <div class="msg"><strong>5 CRWVc</strong></div>
+        </div>
+        <div class="gift-side">
+          <span class="stamp stamp-refused">Refused</span>
+          <button class="btn">Refund</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Demo stocks. Not real shares.</footer>
+</body>
+</html>
