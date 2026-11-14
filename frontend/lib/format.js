@@ -82,3 +82,59 @@ export function claimSentence(code, gift, userBlocked) {
       return "This gift can't be claimed right now.";
   }
 }
+
+// The Send table from the guide. Gate codes on create: the user is the sender,
+// the shop holds the stocks and executes the transfer, so codes 3 and 4 are
+// shop-side problems and read as such. Code 1 needs the second read of
+// blockedAddresses to name the user's wallet only when it is really theirs.
+export function sendSentence(code, userBlocked) {
+  switch (Number(code)) {
+    case 1:
+      return userBlocked
+        ? "This wallet can't send gifts right now."
+        : "This stock can't be sent right now.";
+    case 2:
+      return "You can't send this stock right now.";
+    case 3:
+    case 4:
+      return "This stock can't be sent right now.";
+    case 5:
+      return "Transfers for this stock are paused. Try again later.";
+    case 6:
+      return "We couldn't check this wallet. Try again later.";
+    default:
+      return "This stock can't be sent right now.";
+  }
+}
+
+// Shares typed by a person to raw token units. Accepts a plain positive
+// decimal with at most 8 decimal places, then converts UI units to raw units
+// with the live multiplier: raw = uiRaw * 1e18 / multiplier. Returns null for
+// anything that is not a usable positive amount.
+export function parseShares(input, multiplier) {
+  const s = String(input ?? "").trim();
+  if (!/^\d+(\.\d{1,8})?$/.test(s)) return null;
+  const [whole, frac = ""] = s.split(".");
+  const uiRaw = BigInt(whole) * BASE + BigInt((frac + "00000000").slice(0, 8));
+  if (uiRaw === 0n) return null;
+  const mult = multiplier == null ? ONE : BigInt(multiplier);
+  return (uiRaw * ONE) / mult;
+}
+
+// The exact share count a raw balance stands for, all 8 decimals, for the
+// "all of it" shortcut. Never truncated, so sending everything really sends
+// everything.
+export function formatSharesExact(raw, multiplier) {
+  const mult = multiplier == null ? ONE : BigInt(multiplier);
+  const adjusted = (BigInt(raw) * mult) / ONE;
+  const whole = adjusted / BASE;
+  const frac = adjusted % BASE;
+  const fracStr = frac.toString().padStart(8, "0").replace(/0+$/, "");
+  return fracStr ? `${whole}.${fracStr}` : whole.toString();
+}
+
+// UTF-8 bytes, because the contract counts bytes and emoji are wider than
+// they look.
+export function byteLength(s) {
+  return new TextEncoder().encode(s || "").length;
+}

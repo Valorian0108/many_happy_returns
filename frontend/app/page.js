@@ -11,12 +11,15 @@ import {
 import { decodeEventLog } from "viem";
 
 import TopBar from "@/components/TopBar";
+import NetworkNote from "@/components/NetworkNote";
 import StockTile from "@/components/StockTile";
 import GiftRow from "@/components/GiftRow";
 import { Button } from "@/components/ui/button";
 import { STOCKS, stockByAddress } from "@/lib/tokens";
-import { giftEscrowAbi, eligibilityGateAbi, stockTokenAbi } from "@/lib/abi";
+import { giftEscrowAbi, eligibilityGateAbi } from "@/lib/abi";
 import { escrowAddress, gateAddress } from "@/lib/chain";
+import useDevView from "@/lib/useDevView";
+import useStockBalances from "@/lib/useStockBalances";
 import {
   shortAddress,
   formatDate,
@@ -25,8 +28,6 @@ import {
   statusBadge,
   claimSentence,
 } from "@/lib/format";
-
-const ONE = 10n ** 18n;
 
 function toastDot(type) {
   if (type === "ok") return "var(--teal)";
@@ -41,20 +42,12 @@ function friendlyError() {
 export default function Home() {
   const { address, isConnected } = useAccount();
 
-  // Dev-only inspection: read the page as a given address without a wallet, so
-  // a screenshot or a look needs no extension. Never active in production.
-  const [devView, setDevView] = useState(null);
+  // Dev-only inspection: read the page as a given address without a wallet.
+  const devView = useDevView();
   const [now, setNow] = useState(0);
   const [toast, setToast] = useState(null);
   const [txHash, setTxHash] = useState(null);
   const [lastAction, setLastAction] = useState(null);
-
-  useEffect(() => {
-    if (process.env.NODE_ENV !== "production") {
-      const p = new URLSearchParams(window.location.search).get("as");
-      if (p && /^0x[0-9a-fA-F]{40}$/.test(p)) setDevView(p);
-    }
-  }, []);
 
   useEffect(() => {
     setNow(Math.floor(Date.now() / 1000));
@@ -71,38 +64,8 @@ export default function Home() {
   const viewAddress = devView || address;
   const actionsEnabled = isConnected && !devView;
 
-  const configuredStocks = useMemo(() => STOCKS.filter((s) => s.address), []);
-
   // Balances and live multipliers, one multicall.
-  const balanceContracts = useMemo(
-    () =>
-      configuredStocks.flatMap((s) => [
-        {
-          address: s.address,
-          abi: stockTokenAbi,
-          functionName: "balanceOf",
-          args: [viewAddress],
-        },
-        { address: s.address, abi: stockTokenAbi, functionName: "uiMultiplier" },
-      ]),
-    [configuredStocks, viewAddress]
-  );
-
-  const { data: balanceResults } = useReadContracts({
-    contracts: balanceContracts,
-    query: { enabled: Boolean(viewAddress) && configuredStocks.length > 0 },
-  });
-
-  const balances = useMemo(() => {
-    const map = {};
-    configuredStocks.forEach((s, i) => {
-      map[s.symbol] = {
-        raw: balanceResults?.[i * 2]?.result ?? 0n,
-        multiplier: balanceResults?.[i * 2 + 1]?.result ?? ONE,
-      };
-    });
-    return map;
-  }, [configuredStocks, balanceResults]);
+  const balances = useStockBalances(viewAddress);
 
   // Gift ids from the two indexed view calls. Events are the audit trail, not
   // the list source.
@@ -256,6 +219,7 @@ export default function Home() {
     <>
       <TopBar devView={devView} />
       <div className="awning" aria-hidden="true" />
+      <NetworkNote />
 
       {devView ? (
         <div className="wrap">

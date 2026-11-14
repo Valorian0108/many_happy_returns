@@ -503,6 +503,151 @@
     flex: none;
   }
 
+  /* the counter: Send Gift form card */
+  .counter {
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    box-shadow: var(--edge);
+    border-radius: 22px;
+    padding: 24px;
+    max-width: 640px;
+    transform: rotate(var(--tilt-c));
+  }
+  .counter-set {
+    border: none;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .field {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  .label {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .counter input,
+  .counter textarea {
+    width: 100%;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    background: var(--surface);
+    padding: 10px 12px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .counter textarea {
+    resize: vertical;
+    min-height: 84px;
+  }
+  .counter input::placeholder,
+  .counter textarea::placeholder {
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .counter input:disabled,
+  .counter textarea:disabled,
+  .counter button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .field-side {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .hint {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: 6px 0 0;
+  }
+  .field-side .hint {
+    margin: 0;
+  }
+  .field-error {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--cherry-dark);
+    margin: 6px 0 0;
+  }
+  .all-link {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--teal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+  }
+  .all-link:hover {
+    text-decoration-thickness: 3px;
+  }
+  .all-link:active {
+    transform: translateY(1px);
+  }
+  .picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .pick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    border-radius: 16px;
+  }
+  .pick-medal {
+    width: 56px;
+    height: 56px;
+    font-size: 24px;
+    margin: 0;
+  }
+  .pick[aria-pressed="true"] .pick-medal {
+    box-shadow: var(--edge);
+    transform: translateY(-2px);
+  }
+  .pick:not(:disabled):active .pick-medal {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+  .pick-sym {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .counter-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .counter-submit {
+    margin-top: 4px;
+  }
+  .counter .code-note {
+    text-align: left;
+    margin: 0 0 16px;
+  }
+
   @media (max-width: 900px) {
     .stocks {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -511,6 +656,13 @@
   @media (max-width: 600px) {
     .stocks {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .counter {
+      padding: 20px 16px;
+    }
+    .counter-row {
+      grid-template-columns: 1fr;
+      gap: 0;
     }
     .gift {
       flex-direction: column;
