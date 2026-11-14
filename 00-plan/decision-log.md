@@ -435,6 +435,23 @@ stocksmaxxing-build/
 
 ---
 
+## Phase 2 build, 14 Nov 2026
+
+The user gave the go-ahead the same day. Phase 2 executed and passed on the first full run.
+
+**What was built**
+
+- `scripts/deploy.js`: deploys MockPolicyRegistry, EligibilityGate, GiftEscrow and one TestStockToken on a local chain and logs every address. Guarded to refuse any network other than `hardhat` or `localhost`, so it can never be pointed at Sepolia by accident. Sepolia deployment is a separate Phase 4 script with the four hard gates. Also exports `deployLocal()` so all three scripts deploy the identical stack.
+- `scripts/test-flow.js` (Step 2.2): the full demo story in real transactions. Mint, approve, create, claim, create again, admin-block the recipient, refused claim, refund, final ledger. **27 of 27 checks passed**, including: `claimGift` returns false without reverting on refusal, `GiftRefused` carries mapped ClaimCode 5, `refusalReason` stores 5, tokens do not move on refusal, and total supply is unchanged at the end, proving the product mints and burns nothing.
+- `scripts/test-expiry-cancel.js` (Step 2.3): expiry and cancel beats. **17 of 17 checks passed**, including: claim before unlock reverts `NotUnlocked`, refund before expiry reverts `NotRefundable`, a Pending gift past expiry is still status Pending onchain (expiry is a date, not a status), `canClaim` reports code 3, the refund then happens in ONE transaction, cancel works before unlock, cancel after unlock reverts `UnlockPassed` and leaves the gift untouched, and the recipient can claim the gift the sender failed to cancel, which is exactly why the cancel window closes.
+- Regression: all 67 unit tests still pass after the Phase 2 additions.
+
+**No findings.** Nothing in the plan contradicted reality this time. Both scripts run against the in-process Hardhat network with real time manipulation, no simulated playback. The scripts double as the assertion harness the Phase 2 deliverable requires.
+
+**Deliverable met:** full flow working on a local network, all edge cases asserted, balances verified before and after every step. Phase 3 (UI) is next and needs the user's WalletConnect project id only at the point of connecting a real wallet; everything else can be built against the local chain first.
+
+---
+
 ## Verification still owed
 
 These are Phase 4 steps, not open design questions.
