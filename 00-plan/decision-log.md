@@ -507,6 +507,6 @@ Things only the user can settle, or that need a funded wallet.
 4. Whether to attempt a single funded `createB20` transaction on Vibenet to settle the activation question. Default is no. It does not change the build, and Vibenet state can reset.
 5. Artwork. Phase 5. Placeholders until then.
 6. Vercel account and project. The user creates it, I never see the credentials, deployment is through the dashboard only.
-7. Origin of the `frontend/` folder. Found 14 Nov 2026: a stock create-next-app scaffold (Next 14.2.35, JavaScript, node_modules installed) that the builder did not create. It is excluded from all commits until the user confirms who made it. Phase 3 is planned to build into it, so the answer matters before Phase 3 starts.
+7. Origin of the `frontend/` folder. CLOSED 14 Nov 2026 by user instruction ("ignore the folder question"), unanswered and no longer asked. Resolution ADOPTED: the builder verifies the folder is a clean stock create-next-app scaffold before Phase 3 builds into it; if anything inside is not stock output, the builder scaffolds fresh in a new folder and reports the change. The folder stays excluded from commits until it becomes the Phase 3 app, at which point its contents are ours and get committed normally.
 
 Nothing above blocks Phase 1 or Phase 2. Contracts and local tests need no faucet, no WalletConnect id and no Vercel. Items 1 and 2 block Phase 4, item 6 blocks Phase 4 deployment of the frontend.
