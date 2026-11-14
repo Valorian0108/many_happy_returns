@@ -4,7 +4,9 @@
    tokens: pass (48) · mobile: pass (34, 49, 50-57) · nav: shop sign, no link
    nav · footer: single-line disclosure · slop: pass (42-45) · intentional:
    the toy-key press pairs transform with shadow as one physical metaphor;
-   the fixed confetti is the shop-sign motif, not random ornament */
+   the fixed confetti is the shop-sign motif, not random ornament; the medal
+   nudge is a one-shot fixed-value keyframe on hover and focus-within,
+   zeroed by the reduced-motion block */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -331,6 +333,31 @@
   .medal-ink {
     background: var(--ink);
     color: var(--surface);
+  }
+  /* The coin nudge: reaching for a tile nudges its medallion once, like a coin
+     flicked on a counter, then it settles back to rest. One shot per hover,
+     fixed values, no loop and no held state, so it reads as an object being
+     touched rather than a control begging for a click. It carries no
+     information, so touch devices simply never see it. The reduced-motion
+     block at the end of this file zeroes the duration. Phase 5 character art
+     lands inside the medallion and inherits this motion for free. */
+  .tile:hover .medal,
+  .tile:focus-within .medal {
+    animation: medal-nudge 380ms ease-in-out 1;
+  }
+  @keyframes medal-nudge {
+    0% {
+      transform: rotate(0deg);
+    }
+    30% {
+      transform: rotate(-4deg) translateY(-2px);
+    }
+    65% {
+      transform: rotate(2.5deg) translateY(-1px);
+    }
+    100% {
+      transform: rotate(0deg) translateY(0);
+    }
   }
   .symbol {
     font-family: var(--font-heading);
