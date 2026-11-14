@@ -23,3 +23,6 @@ coverage/
 
 # impeccable engine binary (re-downloads via npx impeccable install)
 .opencode/skills/impeccable/scripts/bin/
+
+# QA screenshots, regenerable with Playwright, not history
+02-ui/shots/

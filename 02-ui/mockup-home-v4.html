@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<!--
+  DESIGN PREVIEW v4 - CARTOON STICKER. Not the app. Not Phase 3 code.
+  Direction extracted from a user-supplied reference (visual grammar only,
+  not imitation): warm tan field, off-white sticker cards with ink outlines
+  and hard offset shadows, rounded corners, one rounded friendly type
+  pairing, marigold primary + mint positive + coral destructive, lowercase
+  bold labels, dashed rules, pill chips. Flat vector cartoon chrome so
+  future Phase 5 artwork sits naturally on it.
+  Dummy data only.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>STOCKS MAXXING - v4 cartoon sticker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* pre-emit critique: P4 H4 E4 S4 R4 V5 · macrostructure: flat cartoon sticker sheet
+   · palette: warm tan field + off-white cards + ink + marigold + mint + coral
+   · fonts: Baloo 2 (display) + Nunito (body), both rounded and friendly
+   · contrast: pass (40-41) · honest: pass (46) · tokens: pass (48) · mobile: pass */
+:root {
+  --field: #efe3c6; /* deliberate sand tan, not reflex cream: passes detector cream-palette */
+  --surface: #fbf7ee;
+  --ink: #211d16;
+  --ink-soft: #655c4d;
+  --line-soft: #c9bfa8;
+  --marigold: #f6b51e;
+  --mint: #a9dbd0;
+  --coral: #ef6a45;
+  --space-3xs: 4px; --space-2xs: 8px; --space-xs: 12px;
+  --space-s: 16px; --space-m: 24px; --space-l: 32px;
+  --space-xl: 48px; --space-2xl: 64px;
+  --font-display: "Baloo 2", sans-serif;
+  --font-body: "Nunito", sans-serif;
+  --line: 3px solid var(--ink);
+  --line-thin: 2px solid var(--ink);
+  --dash: 2px dashed var(--line-soft);
+  --shadow: 5px 5px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow-xs: 2px 2px 0 var(--ink);
+  --r-lg: 18px; --r-md: 14px; --r-sm: 10px;
+  --tilt-a: -0.7deg; --tilt-b: 0.5deg; --tilt-c: -0.4deg; --tilt-d: 0.8deg;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+body {
+  font-family: var(--font-body);
+  background: var(--field);
+  color: var(--ink);
+  line-height: 1.55;
+  padding-bottom: var(--space-2xl);
+}
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 var(--space-m); }
+
+header { padding: var(--space-m) 0 var(--space-s); }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-s); flex-wrap: wrap; }
+.logo {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 34px; line-height: 1.1; letter-spacing: -0.3px;
+  overflow-wrap: anywhere; min-width: 0;
+}
+.logo .dot { color: var(--marigold); text-shadow: var(--shadow-xs); }
+.wallet-chip {
+  display: flex; align-items: center; gap: var(--space-xs);
+  background: var(--surface);
+  border: var(--line-thin); box-shadow: var(--shadow-sm);
+  border-radius: 999px;
+  padding: var(--space-2xs) var(--space-s);
+  font-size: 14px; font-weight: 700;
+}
+.disconnect {
+  color: var(--ink); background: none; border: none; cursor: pointer;
+  font-family: var(--font-body); font-weight: 800; font-size: 13px;
+  text-decoration: underline; text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
+.disconnect:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+section { margin-bottom: var(--space-xl); }
+.sec-head { margin-bottom: var(--space-m); }
+.sec-kicker {
+  font-size: 13px; font-weight: 800; letter-spacing: 0.5px;
+  color: var(--ink-soft);
+}
+.sec-title {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 28px; line-height: 1.15;
+  overflow-wrap: anywhere; min-width: 0;
+}
+
+.stocks {
+  display: grid;
+  grid-template-columns: 1.12fr minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 1.08fr;
+  gap: var(--space-m) var(--space-s);
+  align-items: start;
+}
+.tile {
+  background: var(--surface);
+  border: var(--line); box-shadow: var(--shadow);
+  border-radius: var(--r-lg);
+  padding: var(--space-s) var(--space-xs) var(--space-xs);
+  text-align: center;
+}
+.tile:nth-child(1) { transform: rotate(var(--tilt-a)); }
+.tile:nth-child(2) { transform: rotate(var(--tilt-b)) translateY(10px); }
+.tile:nth-child(3) { transform: rotate(var(--tilt-c)) translateY(-6px); }
+.tile:nth-child(4) { transform: rotate(var(--tilt-d)) translateY(8px); }
+.tile:nth-child(5) { transform: rotate(var(--tilt-b)); }
+.art {
+  width: 76px; height: 76px; margin: 0 auto var(--space-xs);
+  border: var(--line-thin); border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 34px;
+  background: var(--field); color: var(--ink);
+}
+.art-marigold { background: var(--marigold); }
+.art-mint { background: var(--mint); }
+.art-ink { background: var(--ink); color: var(--surface); }
+.symbol { font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.2; }
+.amount { font-size: 14px; font-weight: 700; color: var(--ink-soft); margin: var(--space-3xs) 0 var(--space-xs); }
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-display); font-weight: 700; font-size: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
+  border: var(--line-thin); box-shadow: var(--shadow-sm);
+  border-radius: var(--r-md);
+  padding: var(--space-2xs) var(--space-s);
+  cursor: pointer;
+  background: var(--surface); color: var(--ink);
+  transition: box-shadow 120ms ease, transform 120ms ease;
+}
+.btn:hover { box-shadow: 1px 1px 0 var(--ink); transform: translate(2px, 2px); }
+.btn:active { box-shadow: 0 0 0 var(--ink); transform: translate(3px, 3px); }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.btn-primary { background: var(--marigold); color: var(--ink); }
+.btn:disabled {
+  opacity: 0.55; cursor: not-allowed;
+  background: var(--field); color: var(--ink-soft);
+  box-shadow: none; transform: none;
+}
+.btn-wide { display: block; width: 100%; }
+
+.gift {
+  display: flex; align-items: center; gap: var(--space-s);
+  background: var(--surface);
+  border: var(--line); box-shadow: var(--shadow);
+  border-radius: var(--r-lg);
+  padding: var(--space-s);
+  margin-bottom: var(--space-m);
+}
+.gift:nth-of-type(odd) { transform: rotate(var(--tilt-c)); }
+.gift:nth-of-type(even) { transform: rotate(var(--tilt-b)); }
+.gift .art { width: 56px; height: 56px; font-size: 26px; margin: 0; flex: none; border-radius: var(--r-sm); }
+.gift-main { flex: 1; min-width: 0; }
+.addr { font-size: 13px; font-weight: 800; color: var(--ink-soft); }
+.msg { font-size: 16px; font-weight: 700; margin: var(--space-3xs) 0; overflow-wrap: anywhere; }
+.meta { border-top: var(--dash); padding-top: var(--space-2xs); font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.gift-side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2xs); }
+.code-note { font-size: 13px; font-weight: 700; color: var(--ink-soft); max-width: 24ch; text-align: right; }
+
+.chip {
+  display: inline-block;
+  font-size: 13px; font-weight: 800;
+  border: var(--line-thin); border-radius: 999px;
+  box-shadow: var(--shadow-xs);
+  padding: var(--space-3xs) var(--space-xs);
+  background: var(--surface); color: var(--ink);
+}
+.chip-waiting { background: var(--marigold); }
+.chip-claimed { background: var(--mint); }
+.chip-refused { background: var(--coral); }
+
+footer { text-align: center; font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-top: var(--space-2xl); }
+.preview-banner {
+  background: var(--ink); color: var(--surface);
+  text-align: center; font-size: 12px; font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: var(--space-2xs) 0;
+}
+
+@media (max-width: 900px) { .stocks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .stocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gift { flex-direction: column; align-items: flex-start; }
+  .gift-side { align-items: flex-start; }
+  .code-note { text-align: left; }
+  .topbar { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+  <div class="preview-banner">v4 · cartoon sticker · dummy data · not the app</div>
+  <header>
+    <div class="wrap topbar">
+      <div class="logo">stocks maxxing<span class="dot">.</span></div>
+      <div class="wallet-chip">
+        <span>0x1234...5678</span>
+        <button class="disconnect">Disconnect</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="stocks-h">
+      <div class="sec-head">
+        <div class="sec-kicker">section 01</div>
+        <h2 class="sec-title" id="stocks-h">Your stocks</h2>
+      </div>
+      <div class="stocks">
+        <div class="tile">
+          <div class="art art-marigold">N</div>
+          <div class="symbol">NVDAc</div>
+          <div class="amount">12.5 shares</div>
+          <button class="btn btn-primary btn-wide">Send</button>
+        </div>
+        <div class="tile">
+          <div class="art art-mint">M</div>
+          <div class="symbol">MSTRc</div>
+          <div class="amount">3 shares</div>
+          <button class="btn btn-primary btn-wide">Send</button>
+        </div>
+        <div class="tile">
+          <div class="art">A</div>
+          <div class="symbol">AAPLc</div>
+          <div class="amount">8.25 shares</div>
+          <button class="btn btn-primary btn-wide">Send</button>
+        </div>
+        <div class="tile">
+          <div class="art">T</div>
+          <div class="symbol">TSLAc</div>
+          <div class="amount">0 shares</div>
+          <button class="btn btn-wide" disabled>Send</button>
+        </div>
+        <div class="tile">
+          <div class="art art-ink">C</div>
+          <div class="symbol">CRWVc</div>
+          <div class="amount">40 shares</div>
+          <button class="btn btn-primary btn-wide">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="inbox-h">
+      <div class="sec-head">
+        <div class="sec-kicker">section 02</div>
+        <h2 class="sec-title" id="inbox-h">Gifts for you</h2>
+      </div>
+      <div class="gift">
+        <div class="art art-mint">M</div>
+        <div class="gift-main">
+          <div class="addr">from 0xABcd...9f01</div>
+          <div class="msg">"Happy birthday! Enjoy the ride."</div>
+          <div class="meta">unlocks Nov 20, 2026 · expires Dec 20, 2026</div>
+        </div>
+        <div class="gift-side">
+          <button class="btn btn-primary">Claim</button>
+        </div>
+      </div>
+      <div class="gift">
+        <div class="art">C</div>
+        <div class="gift-main">
+          <div class="addr">from 0x77aa...12be</div>
+          <div class="msg">"For being there."</div>
+          <div class="meta">unlocks Dec 1, 2026 · expires Jan 15, 2027</div>
+        </div>
+        <div class="gift-side">
+          <button class="btn btn-primary" disabled>Claim</button>
+          <div class="code-note">This gift unlocks on Dec 1, 2026.</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sent-h">
+      <div class="sec-head">
+        <div class="sec-kicker">section 03</div>
+        <h2 class="sec-title" id="sent-h">Gifts you sent</h2>
+      </div>
+      <div class="gift">
+        <div class="art art-marigold">M</div>
+        <div class="gift-main">
+          <div class="addr">to 0xC0de...4b22</div>
+          <div class="msg">10 MSTRc</div>
+        </div>
+        <div class="gift-side">
+          <span class="chip chip-waiting">waiting</span>
+          <button class="btn">Cancel</button>
+        </div>
+      </div>
+      <div class="gift">
+        <div class="art art-ink">N</div>
+        <div class="gift-main">
+          <div class="addr">to 0x99ff...0012</div>
+          <div class="msg">2 NVDAc</div>
+        </div>
+        <div class="gift-side">
+          <span class="chip chip-claimed">claimed</span>
+        </div>
+      </div>
+      <div class="gift">
+        <div class="art">C</div>
+        <div class="gift-main">
+          <div class="addr">to 0xdead...beef</div>
+          <div class="msg">5 CRWVc</div>
+        </div>
+        <div class="gift-side">
+          <span class="chip chip-refused">refused</span>
+          <button class="btn">Refund</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Demo stocks. Not real shares.</footer>
+</body>
+</html>

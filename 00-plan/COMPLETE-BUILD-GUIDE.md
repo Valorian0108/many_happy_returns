@@ -903,147 +903,90 @@ Same as Home's incoming gift cards.
 
 ## 6. DESIGN SYSTEM
 
+Direction: "gift shop" cartoon, v5. APPROVED AND LOCKED by the user 14 Nov 2026. Mockup of record: `02-ui/mockup-home-v5.html`. This supersedes every earlier direction: v1 neo-brutalism, v2 paper brutalism, the v3 candidates and the v4 derivative pass. The chrome is a flat vector cartoon stage: no paper-craft texture, no photographic material, no gradient except the awning scallop. Phase 5 artwork lands inside the round medallions and becomes the loudest thing on screen.
+
+### Concept
+
+A small toy gift shop. Apricot field, teal shop awning, round character medallions, toy-key buttons that press straight down, tilted sticker badges for status, a few fixed confetti marks in the sign area. Everything is flat fill with ink outlines. Irregularity is deliberate and fixed-value (tilts, staggers), never random per render.
+
 ### Colors
 
-**Primary palette:**
-- Background: #FFFFFF (pure white)
-- Surface: #F5F5F5 (light gray for cards)
-- Primary: #FF0033 (brutalist red for main actions)
-- Secondary: #000000 (pure black for borders and text)
-- Accent: #FFD700 (gold for rewards and highlights)
-- Text: #1A1A1A (near black for body text)
-- Muted: #666666 (gray for hints and secondary text)
-- Error: #FF0033 (same as primary, used for errors)
-- Success: #00C851 (green for success states)
-- Border: #000000 (4px solid black on all cards and buttons)
+All colors live as tokens in `:root`. Nothing else is allowed.
 
-**Status colors:** Labels are Waiting, Claimed, Refused, Expired, Returned, Cancelled.
-- Waiting: #FFD700 background, #000000 text
-- Claimed: #00C851 background, #FFFFFF text
-- Refused: #FF0033 background, #FFFFFF text
-- Expired (derived): #666666 background, #FFFFFF text
-- Returned: #000000 background, #FFFFFF text
-- Cancelled: #666666 background, #FFFFFF text
+- field: #fcd9b8 (apricot page background)
+- surface: #fffaf3 (warm white for cards, modals, toasts)
+- ink: #33221d (cocoa; outlines, text, edges; never pure black)
+- ink-soft: #7a5c4d (meta text, hints)
+- teal: #0a6e68 (the shop colour: primary actions, awning, claimed, kickers)
+- amber: #ffb703 (waiting, highlight fills)
+- cherry: #e4572e (graphics only: underlines, confetti; never a text colour or a fill behind small text)
+- cherry-dark: #c9401f (refused fill, carries surface text)
+
+Measured pairs: ink on field 11.4:1; ink-soft on field 4.55:1; ink-soft on surface 5.8:1; surface on teal 5.8:1; ink on amber 8.7:1; surface on cherry-dark 4.7:1; teal kicker on field 4.6:1. Floor is 4.5:1 for body text and 3:1 for graphics. Disabled controls are exempt but keep their shape.
+
+Status colors, as tilted sticker badges: waiting amber with ink text; claimed teal with surface text; refused cherry-dark with surface text; returned and cancelled are surface with ink text and ink outline. Expired is not a status: it is a date-derived note in ink-soft.
 
 ### Typography
 
-**Font family:** Inter (Google Fonts)
+Two families, both rounded and friendly. The hard gate is three fonts maximum; we use two.
 
-**Weights:**
-- Regular: 400
-- Medium: 500
-- Bold: 700
+- Display: Fredoka (Google Fonts), weights 500, 600, 700. Headings, wordmark, buttons, badges, medallion letters.
+- Body: Nunito (Google Fonts), weights 400, 700, 800. Everything else, including addresses. Addresses are body bold, not monospace: the cartoon voice wins over the terminal voice.
 
-**Sizes:**
-- H1: 32px, bold, black, uppercase, letter-spacing 1px
-- H2: 24px, bold, black
-- H3: 20px, bold, black
-- Body: 16px, regular, #1A1A1A
-- Small: 14px, regular, #1A1A1A
-- Caption: 12px, regular, #666666
-- Label: 12px, medium, #666666, uppercase, letter-spacing 0.5px
-- Button: 16px, bold, uppercase, letter-spacing 0.5px
-- Monospace: 14px, regular (for addresses)
+Sizes: wordmark 38px Fredoka 700; section title 30px Fredoka 700, line-height 1.15; kicker 13px Nunito 800 teal lowercase, stacked above the title, never beside it ("aisle 01"); gift message 16px Nunito 700; prose 16px Nunito 400; meta 13px Nunito 700 ink-soft; button 16px Fredoka 600; badge 14px Fredoka 600 lowercase; footer disclosure 13px Nunito 700 ink-soft centered.
 
-### Borders and Shadows
+Rules: no italic headers; no uppercase display text, the voice is lowercase and title case; wide letter-spacing only on short uppercase labels, of which we currently have none; every heading and every address carries overflow-wrap anywhere.
 
-**Border:**
-- Width: 4px
-- Style: solid
-- Color: #000000
-- Radius: 0px (sharp corners) or 4px max
+### Borders, edges, radii
 
-**Shadow:**
-- Default: 4px 4px 0px #000000 (hard offset, no blur)
-- Hover: 2px 2px 0px #000000
-- Active/Pressed: 0px 0px 0px #000000 (flat)
+- Outline: 3px solid ink on cards, medallions, buttons, wallet chip; 2px solid ink on badges, where 3px is too heavy at small size.
+- Radius: 22px cards; 14px buttons, wallet chip, badges; 50% medallions and confetti dots; 3 to 4px on the rotated square sparks.
+- Edge, our shadow voice: hard bottom edge only, no blur, no diagonal. Cards 0 5px 0 ink; buttons at rest 0 4px 0 ink; badges and wallet chip 0 3px 0 ink. Button hover 0 2px 0 with translateY(2px); active 0 0 0 with translateY(4px). The key presses straight down like a toy key.
+- No colored side-stripe borders anywhere.
+
+### Motifs, fixed and never animated
+
+- Awning: one full-bleed teal bar, 10px solid plus a scalloped bottom edge on a 32px repeat, under the header only.
+- Medallion: ink-outlined circle, 84px on stock tiles, 60px on gift rows, fills rotating through amber, teal, field and ink. This is the slot Phase 5 character art fills.
+- Confetti: exactly four marks in the header sign area (amber dot, teal ring, cherry rotated square, teal dot) plus one cherry rotated square after the wordmark. Fixed positions, aria-hidden, hidden below 600px.
+- Tilts: fixed values only, assigned by position: cards -0.6, 0.5, -0.4, 0.7 degrees; badges -2, 1.5, -1.5 degrees by status. Never random.
+- No texture of any kind: no paper, tape, stamps, grain or photographic material. Flat fills only.
 
 ### Spacing
 
-**Base unit:** 8px
-
-**Scale:**
-- xs: 4px
-- sm: 8px
-- md: 16px
-- lg: 24px
-- xl: 32px
-- 2xl: 48px
-- 3xl: 64px
-
-**Component padding:**
-- Button: 12px vertical, 24px horizontal
-- Card: 24px all sides
-- Input: 12px all sides
-- Modal: 32px all sides
-
-**Gaps:**
-- Between cards: 16px
-- Between form fields: 24px
-- Between sections: 48px
+4px base scale: 4, 8, 12, 16, 24, 32, 48, 64. Between sections 48; between cards 24 and 16; card padding 16; button padding 8 vertical 16 horizontal; modal padding 32.
 
 ### Components
 
-**Button:**
-- Primary: Red background (#FF0033), white text, 4px black border, shadow
-- Secondary: White background, black text, 4px black border, shadow
-- Disabled: Gray background (#E5E5E5), gray text (#999999), no border, no shadow
-- Hover: Shadow reduces to 2px 2px
-- Active: Shadow reduces to 0px 0px
-- Focus: 2px red outline offset 2px
+- Button, the toy key: Fredoka 600 16px, radius 14, 3px ink outline, 4px bottom edge. Primary teal fill with surface text; plain surface fill with ink text; disabled field fill, ink-soft text, no edge, opacity 0.55, cursor not-allowed. Labels never wrap.
+- Stock tile: surface, 3px outline, radius 22, 5px edge, centered medallion, symbol, amount, full-width key.
+- Gift row: surface, 3px outline, radius 22, 5px edge, flex row of medallion, main block (address, message, meta) and side block (badge and/or key, code note). Stacks below 600px.
+- Badge, the status sticker: Fredoka 600 14px lowercase, 2px outline, radius 14, 3px edge, fixed tilt per status.
+- Wallet chip: surface, 3px outline, radius 14, 3px edge, address plus Disconnect; Disconnect is ink text with a 2px cherry underline.
+- Input, Send Gift screen: surface, 3px ink outline, radius 14, padding 12, Nunito 16. Focus: 3px ink outline offset 2. Error: cherry-dark outline with cherry-dark helper text below.
+- Toast: fixed bottom center, surface, 3px outline, radius 14, 5px edge, Nunito 700 14px ink text, padding 12 20, auto-dismiss 3s, type shown by one small dot in teal, amber or cherry-dark before the text.
+- Modal, Claim: overlay ink at 50 percent; container surface, 3px outline, radius 22, 5px edge, max width 440px, padding 32; close is a plain key top right.
+- Footer disclosure on every screen: "Demo stocks. Not real shares." 13px Nunito 700 ink-soft, centered, under the content.
 
-**Card:**
-- Background: White or #F5F5F5
-- Border: 4px solid black
-- Shadow: 4px 4px 0px black
-- Padding: 24px
-- Radius: 0px or 4px
+### Focus, motion, honesty
 
-**Input:**
-- Border: 4px solid black
-- Padding: 12px
-- Font: Inter regular, 16px
-- Focus: Border color changes to red
-- Error: Border color red, error text below in red
-- Disabled: Background #F5F5F5, text #999999
+- Focus-visible: 3px solid ink outline, offset 2px, on every interactive element.
+- Motion: the button press transition only, 100ms, removed under prefers-reduced-motion. No other chrome animation. Phase 5 may add one character moment per screen, also reduced-motion aware.
+- Honesty gates: no pure #000 or #fff; every color from :root; accent fills stay a small share of any screen; kickers stack above titles; grid tracks use minmax(0,1fr).
 
-**Badge:**
-- Padding: 4px 8px
-- Font: Inter bold, 10px, uppercase
-- Border: 2px solid black
-- Radius: 0px
+### QA gates on every design handoff
 
-**Toast:**
-- Position: Fixed bottom center
-- Background: Black or red or green depending on type
-- Text: White, Inter regular, 14px
-- Padding: 16px 24px
-- Border: 4px solid black
-- Shadow: 4px 4px 0px black
-- Auto-dismiss: 3 seconds
-
-**Modal:**
-- Overlay: Black, 50% opacity
-- Container: White background, 4px black border, shadow, max width 400px, centered
-- Padding: 32px
-- Close button: X icon, top right
+1. impeccable detector over the UI directory: zero anti-patterns. Two advisories are waived in writing: hard bottom-edge shadows are the toy-key direction, and the awning repeat-gradient is the shop motif.
+2. Manual 58-gate slop test: every applicable gate answers no.
+3. Playwright screenshot at 1280x900 full page, inspected by the builder before the user sees it.
+4. The user's eyes decide. The tools gate broken and generic; only the user gates derivative.
 
 ### Responsive Breakpoints
 
-**Mobile:** 0px to 767px
-- Single column layout
-- Full width cards
-- Stack form fields vertically
-- Hamburger menu for navigation
-
-**Tablet:** 768px to 1023px
-- Two column grid for balance cards
-- Side-by-side form fields where appropriate
-
-**Desktop:** 1024px and up
-- Four column grid for balance cards
-- Max width container 1200px centered
-- Horizontal navigation bar
+- Above 900px: five stock columns, tracks 1.12fr, 1fr, 1fr, 1fr, 1.08fr, all through minmax(0,1fr).
+- 601 to 900px: three columns.
+- 600px and below: two columns; gift rows stack; confetti hidden; wordmark 30px; topbar centered.
+- No hamburger navigation. The app is four screens reached through actions, not through nav chrome.
 
 ---
 
