@@ -26,3 +26,5 @@ coverage/
 
 # QA screenshots, regenerable with Playwright, not history
 02-ui/shots/
+02-ui/sketch/*.png
+02-ui/markme/

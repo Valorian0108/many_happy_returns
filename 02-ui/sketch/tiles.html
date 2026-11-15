@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #fcd9b8; font-family: Nunito, sans-serif; color: #33221d; padding: 28px 40px 60px; }
+  h1 { font-family: Fredoka, sans-serif; font-size: 26px; margin: 0 0 4px; }
+  .sub { font-size: 13px; font-weight: 700; color: #7a5c4d; margin: 0 0 26px; }
+  .panel { margin: 0 0 38px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 800; color: #fffaf3; background: #0a6e68; border-radius: 10px; padding: 3px 12px; margin: 0 0 12px; }
+  .tag.now { background: #7a5c4d; }
+  .cap { font-size: 13px; font-weight: 700; color: #7a5c4d; margin: 12px 0 0; }
+  .shelf { display: flex; align-items: flex-end; gap: 14px; border-bottom: 3px solid #7a5c4d; padding: 0 6px 12px; }
+  .tile { background: #fffaf3; border: 3px solid #33221d; border-radius: 18px; box-shadow: 0 4px 0 #33221d; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; box-sizing: border-box; padding: 10px; }
+  .medal { border-radius: 50%; border: 3px solid #33221d; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; }
+  .sym { font-weight: 800; font-size: 14px; }
+  .sh { font-weight: 700; font-size: 11px; color: #7a5c4d; }
+  .key { background: #0a6e68; color: #fffaf3; font-weight: 800; font-size: 11px; border: 2px solid #33221d; border-radius: 9px; padding: 4px 16px; box-shadow: 0 3px 0 #33221d; }
+  .slimtag { background: #fffaf3; border: 2px dashed #7a5c4d; border-radius: 12px; padding: 10px 16px; font-weight: 800; font-size: 12px; color: #7a5c4d; }
+</style>
+</head>
+<body>
+  <h1>The stock shelf, three ways</h1>
+  <p class="sub">Rough sketch. Judging sizes only, not details.</p>
+
+  <div class="panel">
+    <span class="tag now">NOW</span>
+    <div class="shelf">
+      <div class="tile" style="width:150px;height:200px;"><div class="medal" style="width:64px;height:64px;font-size:22px;background:#ffb703;">N</div><div class="sym">NVDAc</div><div class="sh">18 shares</div><div class="key">Send</div></div>
+      <div class="tile" style="width:150px;height:200px;"><div class="medal" style="width:64px;height:64px;font-size:22px;background:#0a6e68;color:#fffaf3;">M</div><div class="sym">MSTRc</div><div class="sh">10 shares</div><div class="key">Send</div></div>
+      <div class="tile" style="width:150px;height:200px;"><div class="medal" style="width:64px;height:64px;font-size:22px;background:#fcd9b8;">A</div><div class="sym">AAPLc</div><div class="sh">5 shares</div><div class="key">Send</div></div>
+      <div class="tile" style="width:150px;height:200px;"><div class="medal" style="width:64px;height:64px;font-size:22px;background:#fcd9b8;color:#7a5c4d;">T</div><div class="sym">TSLAc</div><div class="sh">0 shares</div><div class="key" style="background:#fcd9b8;color:#7a5c4d;border-color:#7a5c4d;box-shadow:none;">Send</div></div>
+      <div class="tile" style="width:150px;height:200px;"><div class="medal" style="width:64px;height:64px;font-size:22px;background:#33221d;color:#fffaf3;">C</div><div class="sym">CRWVc</div><div class="sh">35 shares</div><div class="key">Send</div></div>
+    </div>
+    <p class="cap">Five clones. Only the colour changes. This is the box you are annoyed at.</p>
+  </div>
+
+  <div class="panel">
+    <span class="tag">OPTION A</span>
+    <div class="shelf">
+      <div class="tile" style="width:180px;height:235px;"><div class="medal" style="width:86px;height:86px;font-size:30px;background:#33221d;color:#fffaf3;">C</div><div class="sym">CRWVc</div><div class="sh">35 shares</div><div class="key">Send</div></div>
+      <div class="tile" style="width:150px;height:200px;"><div class="medal" style="width:68px;height:68px;font-size:24px;background:#ffb703;">N</div><div class="sym">NVDAc</div><div class="sh">18 shares</div><div class="key">Send</div></div>
+      <div class="tile" style="width:124px;height:172px;"><div class="medal" style="width:54px;height:54px;font-size:19px;background:#0a6e68;color:#fffaf3;">M</div><div class="sym">MSTRc</div><div class="sh">10 shares</div><div class="key">Send</div></div>
+      <div class="tile" style="width:100px;height:146px;"><div class="medal" style="width:42px;height:42px;font-size:15px;background:#fcd9b8;">A</div><div class="sym" style="font-size:12px;">AAPLc</div><div class="sh" style="font-size:10px;">5 shares</div></div>
+      <div class="slimtag">TSLAc &middot; none held</div>
+    </div>
+    <p class="cap">Size follows how many shares you hold. An empty stock becomes a small tag, not a whole card.</p>
+  </div>
+
+  <div class="panel">
+    <span class="tag">OPTION B</span>
+    <div class="shelf">
+      <div class="tile" style="width:300px;height:210px;"><div class="medal" style="width:92px;height:92px;font-size:32px;background:#33221d;color:#fffaf3;">C</div><div class="sym">CRWVc</div><div class="sh">35 shares</div><div class="key">Send</div></div>
+      <div class="tile" style="width:96px;height:136px;"><div class="medal" style="width:40px;height:40px;font-size:14px;background:#ffb703;">N</div><div class="sym" style="font-size:11px;">NVDAc</div></div>
+      <div class="tile" style="width:96px;height:136px;"><div class="medal" style="width:40px;height:40px;font-size:14px;background:#0a6e68;color:#fffaf3;">M</div><div class="sym" style="font-size:11px;">MSTRc</div></div>
+      <div class="tile" style="width:96px;height:136px;"><div class="medal" style="width:40px;height:40px;font-size:14px;background:#fcd9b8;">A</div><div class="sym" style="font-size:11px;">AAPLc</div></div>
+      <div class="tile" style="width:96px;height:136px;"><div class="medal" style="width:40px;height:40px;font-size:14px;background:#fcd9b8;color:#7a5c4d;">T</div><div class="sym" style="font-size:11px;">TSLAc</div></div>
+    </div>
+    <p class="cap">One lead tile, four small supporters. The shop window shows off your biggest holding.</p>
+  </div>
+</body>
+</html>
