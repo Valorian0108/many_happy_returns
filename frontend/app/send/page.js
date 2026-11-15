@@ -262,15 +262,6 @@ function SendScreen() {
       <div className="awning" aria-hidden="true" />
       <NetworkNote />
 
-      {devView ? (
-        <div className="wrap">
-          <p className="shop-note" style={{ marginBottom: 24 }}>
-            Preview mode. Reading {devView.slice(0, 6)}...{devView.slice(-4)}.
-            Not part of the product.
-          </p>
-        </div>
-      ) : null}
-
       <main className="wrap">
         <div className="sec-head">
           <div className="sec-kicker">the counter</div>
@@ -319,92 +310,48 @@ function SendScreen() {
               {pickerErr ? <p className="field-error">{pickerErr}</p> : null}
             </div>
 
-            <div className="field">
-              <label className="label" htmlFor="f-amount">
-                How many shares
-              </label>
-              <input
-                id="f-amount"
-                className="input"
-                inputMode="decimal"
-                autoComplete="off"
-                placeholder="2"
-                value={amount}
-                onChange={(e) => {
-                  setAmount(e.target.value);
-                  setRefusal(null);
-                }}
-                onBlur={() => setTouched((t) => ({ ...t, amount: true }))}
-              />
-              <div className="field-side">
-                <p className="hint">
-                  {stock && bal
-                    ? `You have ${formatAmount(bal.raw, bal.multiplier)} ${symbol}.`
-                    : ""}
-                </p>
-                <button
-                  type="button"
-                  className="all-link"
-                  disabled={!stock || !hasBalance(bal?.raw)}
-                  onClick={() =>
-                    setAmount(formatSharesExact(bal.raw, bal.multiplier))
-                  }
-                >
-                  All of it
-                </button>
-              </div>
-              {show("amount") && amountErr ? (
-                <p className="field-error">{amountErr}</p>
-              ) : null}
-            </div>
-
-            <div className="field">
-              <label className="label" htmlFor="f-recipient">
-                Who is this for
-              </label>
-              <input
-                id="f-recipient"
-                className="input"
-                autoComplete="off"
-                spellCheck="false"
-                placeholder="Their wallet address, 0x..."
-                value={recipient}
-                onChange={(e) => {
-                  setRecipient(e.target.value);
-                  setRefusal(null);
-                }}
-                onBlur={() => setTouched((t) => ({ ...t, recipient: true }))}
-              />
-              {show("recipient") && recipientErr ? (
-                <p className="field-error">{recipientErr}</p>
-              ) : null}
-            </div>
-
-            <div className="field">
-              <label className="label" htmlFor="f-message">
-                Add a note (optional)
-              </label>
-              <textarea
-                id="f-message"
-                className="input"
-                rows={3}
-                placeholder="Something they will read when they open it."
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                onBlur={() => setTouched((t) => ({ ...t, message: true }))}
-              />
-              <div className="field-side">
-                <p className="hint">It travels with the gift.</p>
-                <p className="hint">
-                  {byteLength(message)} / {MESSAGE_LIMIT}
-                </p>
-              </div>
-              {show("message") && messageErr ? (
-                <p className="field-error">{messageErr}</p>
-              ) : null}
-            </div>
-
+            {/* Option B trio: the three short answers share one line, each
+                box only as wide as its answer needs. The amount field keeps
+                its hint and All of it link, the dates keep theirs. */}
             <div className="counter-row">
+              <div className="field field-amount">
+                <label className="label" htmlFor="f-amount">
+                  How many shares
+                </label>
+                <input
+                  id="f-amount"
+                  className="input"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  placeholder="2"
+                  value={amount}
+                  onChange={(e) => {
+                    setAmount(e.target.value);
+                    setRefusal(null);
+                  }}
+                  onBlur={() => setTouched((t) => ({ ...t, amount: true }))}
+                />
+                <div className="field-side">
+                  <p className="hint">
+                    {stock && bal
+                      ? `You have ${formatAmount(bal.raw, bal.multiplier)} ${symbol}.`
+                      : ""}
+                  </p>
+                  <button
+                    type="button"
+                    className="all-link"
+                    disabled={!stock || !hasBalance(bal?.raw)}
+                    onClick={() =>
+                      setAmount(formatSharesExact(bal.raw, bal.multiplier))
+                    }
+                  >
+                    All of it
+                  </button>
+                </div>
+                {show("amount") && amountErr ? (
+                  <p className="field-error">{amountErr}</p>
+                ) : null}
+              </div>
               <div className="field">
                 <label className="label" htmlFor="f-unlock">
                   When can they open it
@@ -440,14 +387,56 @@ function SendScreen() {
               </div>
             </div>
 
+            <div className="field field-who">
+              <label className="label" htmlFor="f-recipient">
+                Who is this for
+              </label>
+              <input
+                id="f-recipient"
+                className="input"
+                autoComplete="off"
+                spellCheck="false"
+                placeholder="Their wallet address, 0x..."
+                value={recipient}
+                onChange={(e) => {
+                  setRecipient(e.target.value);
+                  setRefusal(null);
+                }}
+                onBlur={() => setTouched((t) => ({ ...t, recipient: true }))}
+              />
+              {show("recipient") && recipientErr ? (
+                <p className="field-error">{recipientErr}</p>
+              ) : null}
+            </div>
+
+            <div className="field">
+              <label className="label" htmlFor="f-message">
+                Add a note (optional)
+              </label>
+              <textarea
+                id="f-message"
+                className="input"
+                rows={4}
+                placeholder="Something they will read when they open it."
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                onBlur={() => setTouched((t) => ({ ...t, message: true }))}
+              />
+              <div className="field-side">
+                <p className="hint">It travels with the gift.</p>
+                <p className="hint">
+                  {byteLength(message)} / {MESSAGE_LIMIT}
+                </p>
+              </div>
+              {show("message") && messageErr ? (
+                <p className="field-error">{messageErr}</p>
+              ) : null}
+            </div>
+
             {refusal ? <div className="code-note">{refusal}</div> : null}
 
             <div className="counter-submit">
-              <Button
-                type="submit"
-                size="wide"
-                disabled={!formValid || !actionsEnabled}
-              >
+              <Button type="submit" disabled={!formValid || !actionsEnabled}>
                 {busy ? "Sending..." : "Send the gift"}
               </Button>
             </div>

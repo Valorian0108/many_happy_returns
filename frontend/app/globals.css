@@ -12,8 +12,10 @@
    envelope flap lift and seal move are one-shot fixed-value keyframes fired
    when a gift's state flips live, also zeroed by reduced motion; the claim
    modal's entrance is a one-shot 180ms scale-in, zeroed the same way; the
-   shelf boards and rank-sized tiles replace the v5 tile grid, and every
-   card and row tilt is retired: variation is structural, never a bend */
+   shelf boards and rank-sized tiles replace the v5 tile grid, the counter's
+   short fields share one line at natural widths, and every card and row
+   tilt is retired, the counter card included: variation is structural,
+   never a bend */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -803,7 +805,8 @@
     flex: none;
   }
 
-  /* the counter: Send Gift form card */
+  /* the counter: Send Gift form card. Stands straight since the tilt
+     retirement; its short fields share one line at natural widths. */
   .counter {
     background: var(--surface);
     border: 3px solid var(--ink);
@@ -811,7 +814,6 @@
     border-radius: 22px;
     padding: 24px;
     max-width: 640px;
-    transform: rotate(var(--tilt-c));
   }
   .counter-set {
     border: none;
@@ -935,10 +937,28 @@
     font-size: 13px;
     color: var(--ink);
   }
+  /* the trio line: three short answers side by side, each box only as wide
+     as its answer needs; the share count is the narrowest of the three */
   .counter-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    align-items: flex-start;
     gap: 16px;
+  }
+  .counter-row .field {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .counter-row .field-amount {
+    flex: 0 0 150px;
+    width: 150px;
+  }
+  .counter-row .field-side {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  /* an address is long but it is not the page: the who field stops early */
+  .field-who {
+    max-width: 460px;
   }
   .counter-submit {
     margin-top: 4px;
@@ -968,8 +988,16 @@
       padding: 20px 16px;
     }
     .counter-row {
-      grid-template-columns: 1fr;
+      flex-direction: column;
+      align-items: stretch;
       gap: 0;
+    }
+    .counter-row .field-amount {
+      flex: none;
+      width: auto;
+    }
+    .field-who {
+      max-width: none;
     }
     .gift {
       flex-direction: column;
