@@ -1,53 +1,37 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  useAccount,
-  useReadContract,
-  useReadContracts,
-  useWriteContract,
-  useWaitForTransactionReceipt,
-} from "wagmi";
-import { decodeEventLog } from "viem";
+import Link from "next/link";
+import { useAccount, useReadContract, useReadContracts } from "wagmi";
 
 import TopBar from "@/components/TopBar";
 import NetworkNote from "@/components/NetworkNote";
 import StockTile from "@/components/StockTile";
 import GiftRow from "@/components/GiftRow";
-import { Button } from "@/components/ui/button";
 import { STOCKS, stockByAddress } from "@/lib/tokens";
-import { giftEscrowAbi, eligibilityGateAbi } from "@/lib/abi";
-import { escrowAddress, gateAddress } from "@/lib/chain";
+import { giftEscrowAbi } from "@/lib/abi";
+import { escrowAddress } from "@/lib/chain";
 import useDevView from "@/lib/useDevView";
 import useStockBalances from "@/lib/useStockBalances";
+import { POLL_MS } from "@/lib/useIncomingGifts";
 import {
   shortAddress,
   formatDate,
   formatAmount,
   hasBalance,
   statusBadge,
-  claimSentence,
 } from "@/lib/format";
 
-function toastDot(type) {
-  if (type === "ok") return "var(--teal)";
-  if (type === "error") return "var(--cherry-dark)";
-  return "var(--amber)";
-}
-
-function friendlyError() {
-  return "That didn't go through. Please try again.";
-}
-
+// Home is the shop's notice board and nothing more. It reads your stocks and
+// your two gift lists, and every clickable thing on it is a door into the page
+// that owns the action: a tile's Send key into Send, a waiting row into Inbox,
+// a sent row into Sent. No key on this page touches the chain.
 export default function Home() {
-  const { address, isConnected } = useAccount();
+  const { address } = useAccount();
 
   // Dev-only inspection: read the page as a given address without a wallet.
   const devView = useDevView();
   const [now, setNow] = useState(0);
-  const [toast, setToast] = useState(null);
-  const [txHash, setTxHash] = useState(null);
-  const [lastAction, setLastAction] = useState(null);
 
   useEffect(() => {
     setNow(Math.floor(Date.now() / 1000));
@@ -55,14 +39,7 @@ export default function Home() {
     return () => clearInterval(t);
   }, []);
 
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), 3800);
-    return () => clearTimeout(t);
-  }, [toast]);
-
   const viewAddress = devView || address;
-  const actionsEnabled = isConnected && !devView;
 
   // Balances and live multipliers, one multicall.
   const balances = useStockBalances(viewAddress);
@@ -70,19 +47,19 @@ export default function Home() {
   // Gift ids from the two indexed view calls. Events are the audit trail, not
   // the list source.
   const giftReadsEnabled = Boolean(escrowAddress) && Boolean(viewAddress);
-  const { data: sentIds, refetch: refetchSent } = useReadContract({
+  const { data: sentIds } = useReadContract({
     address: escrowAddress || undefined,
     abi: giftEscrowAbi,
     functionName: "getGiftsBySender",
     args: viewAddress ? [viewAddress] : undefined,
-    query: { enabled: giftReadsEnabled },
+    query: { enabled: giftReadsEnabled, refetchInterval: POLL_MS },
   });
-  const { data: recvIds, refetch: refetchRecv } = useReadContract({
+  const { data: recvIds } = useReadContract({
     address: escrowAddress || undefined,
     abi: giftEscrowAbi,
     functionName: "getGiftsByRecipient",
     args: viewAddress ? [viewAddress] : undefined,
-    query: { enabled: giftReadsEnabled },
+    query: { enabled: giftReadsEnabled, refetchInterval: POLL_MS },
   });
 
   const allIds = useMemo(() => {
@@ -92,14 +69,17 @@ export default function Home() {
     return Array.from(set);
   }, [sentIds, recvIds]);
 
-  const { data: giftResults, refetch: refetchGifts } = useReadContracts({
+  const { data: giftResults } = useReadContracts({
     contracts: allIds.map((id) => ({
       address: escrowAddress,
       abi: giftEscrowAbi,
       functionName: "getGift",
       args: [BigInt(id)],
     })),
-    query: { enabled: allIds.length > 0 && Boolean(escrowAddress) },
+    query: {
+      enabled: allIds.length > 0 && Boolean(escrowAddress),
+      refetchInterval: POLL_MS,
+    },
   });
 
   const gifts = useMemo(
@@ -137,83 +117,6 @@ export default function Home() {
     () => gifts.filter((g) => recvSet.has(String(g.giftId)) && g.status === 0),
     [gifts, recvSet]
   );
-
-  // canClaim for each incoming gift, in order.
-  const { data: claimResults, refetch: refetchClaims } = useReadContracts({
-    contracts: incoming.map((g) => ({
-      address: escrowAddress,
-      abi: giftEscrowAbi,
-      functionName: "canClaim",
-      args: [g.giftId],
-    })),
-    query: { enabled: incoming.length > 0 && Boolean(escrowAddress) },
-  });
-
-  // Whether this wallet is on the app blocklist. Only used to pick the right
-  // AdminBlocked sentence; never guessed.
-  const { data: userBlocked } = useReadContract({
-    address: gateAddress || undefined,
-    abi: eligibilityGateAbi,
-    functionName: "blockedAddresses",
-    args: viewAddress ? [viewAddress] : undefined,
-    query: { enabled: Boolean(gateAddress) && Boolean(viewAddress) },
-  });
-
-  // Actions: refund, cancel, claim.
-  const { writeContractAsync } = useWriteContract();
-  const { data: receipt, isSuccess: confirmed } = useWaitForTransactionReceipt({
-    hash: txHash || undefined,
-  });
-
-  async function run(functionName, giftId) {
-    if (!actionsEnabled) return;
-    try {
-      setLastAction({ functionName, giftId: String(giftId) });
-      const hash = await writeContractAsync({
-        address: escrowAddress,
-        abi: giftEscrowAbi,
-        functionName,
-        args: [BigInt(giftId)],
-      });
-      setTxHash(hash);
-    } catch {
-      setToast({ type: "error", text: friendlyError() });
-    }
-  }
-
-  useEffect(() => {
-    if (!confirmed || !receipt) return;
-    refetchGifts();
-    refetchSent();
-    refetchRecv();
-    refetchClaims();
-
-    let refused = false;
-    for (const log of receipt.logs || []) {
-      try {
-        const d = decodeEventLog({
-          abi: giftEscrowAbi,
-          data: log.data,
-          topics: log.topics,
-        });
-        if (d.eventName === "GiftRefused") refused = true;
-      } catch {
-        // not one of ours
-      }
-    }
-
-    // Success is silent: the refetched lists already show the new state. Only a
-    // refusal gets a toast, because it is the one outcome the lists cannot
-    // explain on their own.
-    if (lastAction?.functionName === "claimGift" && refused) {
-      setToast({
-        type: "error",
-        text: "This gift can't be claimed right now. The sender can get the stocks back.",
-      });
-    }
-    setTxHash(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [confirmed]);
 
   return (
     <>
@@ -267,12 +170,10 @@ export default function Home() {
           ) : incoming.length === 0 ? (
             <p className="shop-note">No gifts waiting for you.</p>
           ) : (
-            incoming.map((g, i) => {
+            incoming.map((g) => {
               const stock = stockByAddress(g.stockToken);
               const mult = balances[stock?.symbol]?.multiplier;
-              const claim = claimResults?.[i]?.result;
-              const allowed = claim?.[0] === true;
-              const code = claim?.[1];
+              const badge = statusBadge(g.status, g.expiryDate, now);
               return (
                 <GiftRow
                   key={String(g.giftId)}
@@ -285,18 +186,10 @@ export default function Home() {
                   }
                   meta={`unlocks ${formatDate(g.unlockDate)} · expires ${formatDate(g.expiryDate)}`}
                 >
-                  <Button
-                    variant={allowed ? "default" : "plain"}
-                    onClick={() => run("claimGift", g.giftId)}
-                    disabled={!actionsEnabled || !allowed}
-                  >
-                    Claim
-                  </Button>
-                  {!allowed && code != null ? (
-                    <div className="code-note">
-                      {claimSentence(code, g, Boolean(userBlocked))}
-                    </div>
-                  ) : null}
+                  <span className={`badge ${badge.className}`}>{badge.label}</span>
+                  <Link href="/inbox" className="door-word">
+                    open your inbox
+                  </Link>
                 </GiftRow>
               );
             })
@@ -313,16 +206,17 @@ export default function Home() {
           {!viewAddress ? (
             <p className="shop-note">Connect your wallet to see the gifts you have sent.</p>
           ) : sentGifts.length === 0 ? (
-            <p className="shop-note">You haven&apos;t sent any gifts yet.</p>
+            <p className="shop-note">
+              You haven&apos;t sent any gifts yet.{" "}
+              <Link href="/send" className="door-word">
+                send a gift
+              </Link>
+            </p>
           ) : (
             sentGifts.map((g) => {
               const stock = stockByAddress(g.stockToken);
               const mult = balances[stock?.symbol]?.multiplier;
               const badge = statusBadge(g.status, g.expiryDate, now);
-              const expiredPending =
-                g.status === 0 && now >= Number(g.expiryDate);
-              const canRefund = g.status === 2 || expiredPending;
-              const canCancel = g.status === 0 && now < Number(g.unlockDate);
               return (
                 <GiftRow
                   key={String(g.giftId)}
@@ -332,46 +226,15 @@ export default function Home() {
                   meta={g.message ? `"${g.message}"` : null}
                 >
                   <span className={`badge ${badge.className}`}>{badge.label}</span>
-                  {g.status === 2 ? (
-                    <div className="code-note">
-                      {claimSentence(g.refusalReason, g, false)}
-                    </div>
-                  ) : null}
-                  {canRefund ? (
-                    <Button
-                      variant="plain"
-                      onClick={() => run("refundGift", g.giftId)}
-                      disabled={!actionsEnabled}
-                    >
-                      Refund
-                    </Button>
-                  ) : null}
-                  {canCancel ? (
-                    <Button
-                      variant="plain"
-                      onClick={() => run("cancelGift", g.giftId)}
-                      disabled={!actionsEnabled}
-                    >
-                      Cancel
-                    </Button>
-                  ) : null}
+                  <Link href="/sent" className="door-word">
+                    see it in sent
+                  </Link>
                 </GiftRow>
               );
             })
           )}
         </section>
       </main>
-
-      {toast ? (
-        <div className="shop-toast" role="status">
-          <span
-            className="toast-dot"
-            style={{ background: toastDot(toast.type) }}
-            aria-hidden="true"
-          />
-          <span>{toast.text}</span>
-        </div>
-      ) : null}
     </>
   );
 }
