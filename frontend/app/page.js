@@ -18,7 +18,6 @@ import {
   shortAddress,
   formatDate,
   formatAmount,
-  hasBalance,
   statusBadge,
 } from "@/lib/format";
 
@@ -114,23 +113,48 @@ export default function Home() {
   );
 
   const incoming = useMemo(
-    () => gifts.filter((g) => recvSet.has(String(g.giftId)) && g.status === 0),
+    () =>
+      gifts
+        .filter((g) => recvSet.has(String(g.giftId)) && g.status === 0)
+        .sort((a, b) => (b.giftId > a.giftId ? 1 : -1)),
     [gifts, recvSet]
   );
+
+  // The shelf: only stocks you actually hold, biggest holding first, each
+  // wearing a size step by rank so the shelf reads as a bag rather than a
+  // grid of clones. Ties share a size. Empty stocks are simply not here.
+  const held = useMemo(() => {
+    if (!viewAddress) return [];
+    const list = STOCKS.map((s) => ({
+      stock: s,
+      raw: balances[s.symbol]?.raw ?? 0n,
+    }))
+      .filter((x) => x.raw > 0n)
+      .sort((a, b) => (a.raw > b.raw ? -1 : a.raw < b.raw ? 1 : 0));
+    let lastRaw = null;
+    let lastRank = 0;
+    return list.map((x, i) => {
+      const rank =
+        lastRaw !== null && x.raw === lastRaw
+          ? lastRank
+          : i < 1
+          ? 1
+          : i < 2
+          ? 2
+          : i < 3
+          ? 3
+          : 4;
+      lastRaw = x.raw;
+      lastRank = rank;
+      return { ...x, rank };
+    });
+  }, [balances, viewAddress]);
 
   return (
     <>
       <TopBar devView={devView} />
       <div className="awning" aria-hidden="true" />
       <NetworkNote />
-
-      {devView ? (
-        <div className="wrap">
-          <p className="shop-note" style={{ marginBottom: 24 }}>
-            Preview mode. Reading {shortAddress(devView)}. Not part of the product.
-          </p>
-        </div>
-      ) : null}
 
       <main className="wrap">
         <section className="shop-section" aria-labelledby="stocks-h">
@@ -140,22 +164,33 @@ export default function Home() {
               Your stocks
             </h2>
           </div>
-          <div className="stocks">
-            {STOCKS.map((s) => {
-              const b = balances[s.symbol];
-              const raw = b?.raw ?? 0n;
-              return (
+          {!viewAddress ? (
+            <p className="shop-note">
+              Connect your wallet to see the stocks you hold.
+            </p>
+          ) : held.length === 0 ? (
+            <p className="shop-note">
+              No stocks in your bag yet. Gifts that arrive land here.{" "}
+              <Link href="/inbox" className="door-word">
+                open your inbox
+              </Link>
+            </p>
+          ) : (
+            <div className="shelf">
+              {held.map((h) => (
                 <StockTile
-                  key={s.symbol}
-                  stock={s}
-                  amountLabel={
-                    viewAddress ? `${formatAmount(raw, b?.multiplier)} shares` : "--"
-                  }
-                  canSend={hasBalance(raw)}
+                  key={h.stock.symbol}
+                  stock={h.stock}
+                  rank={h.rank}
+                  amountLabel={`${formatAmount(
+                    h.raw,
+                    balances[h.stock.symbol]?.multiplier
+                  )} shares`}
+                  canSend
                 />
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          )}
         </section>
 
         <section className="shop-section" aria-labelledby="inbox-h">

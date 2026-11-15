@@ -11,7 +11,9 @@
    incoming notice, a one-shot sticker pop, muted on the inbox itself; the
    envelope flap lift and seal move are one-shot fixed-value keyframes fired
    when a gift's state flips live, also zeroed by reduced motion; the claim
-   modal's entrance is a one-shot 180ms scale-in, zeroed the same way */
+   modal's entrance is a one-shot 180ms scale-in, zeroed the same way; the
+   shelf boards and rank-sized tiles replace the v5 tile grid, and every
+   card and row tilt is retired: variation is structural, never a bend */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -365,12 +367,19 @@
     min-width: 0;
   }
 
-  /* stock shelf */
-  .stocks {
-    display: grid;
-    grid-template-columns: 1.12fr minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 1.08fr;
-    gap: 24px 16px;
-    align-items: start;
+  /* stock shelf: one board under each stock, and the tile size follows the
+     rank of the holding, biggest first, so the shelf reads as a bag rather
+     than a grid of clones. Empty stocks are not on the shelf at all. The v5
+     card tilts retired with the clone grid: variation here is structural. */
+  .shelf {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 20px 16px;
+  }
+  .shelf-slot {
+    border-bottom: 3px solid var(--ink-soft);
+    padding-bottom: 10px;
   }
   .tile {
     background: var(--surface);
@@ -379,21 +388,59 @@
     border-radius: 22px;
     padding: 16px 12px 12px;
     text-align: center;
+    width: 156px;
+    box-sizing: border-box;
   }
-  .tile:nth-child(1) {
-    transform: rotate(var(--tilt-a));
+  .tile.r1 {
+    width: 190px;
+    padding-top: 20px;
   }
-  .tile:nth-child(2) {
-    transform: rotate(var(--tilt-b)) translateY(10px);
+  .tile.r3 {
+    width: 128px;
+    padding: 12px 10px 10px;
   }
-  .tile:nth-child(3) {
-    transform: rotate(var(--tilt-c)) translateY(-6px);
+  .tile.r4 {
+    width: 108px;
+    padding: 10px 8px 8px;
   }
-  .tile:nth-child(4) {
-    transform: rotate(var(--tilt-d)) translateY(8px);
+  .tile.r1 .medal {
+    width: 96px;
+    height: 96px;
+    font-size: 38px;
   }
-  .tile:nth-child(5) {
-    transform: rotate(var(--tilt-b));
+  .tile.r2 .medal {
+    width: 76px;
+    height: 76px;
+    font-size: 30px;
+  }
+  .tile.r3 .medal {
+    width: 58px;
+    height: 58px;
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .tile.r4 .medal {
+    width: 46px;
+    height: 46px;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .tile.r1 .symbol {
+    font-size: 21px;
+  }
+  .tile.r3 .symbol {
+    font-size: 16px;
+  }
+  .tile.r4 .symbol {
+    font-size: 14px;
+  }
+  .tile.r3 .amount {
+    font-size: 12px;
+    margin: 2px 0 8px;
+  }
+  .tile.r4 .amount {
+    font-size: 11px;
+    margin: 2px 0 6px;
   }
 
   .medal {
@@ -473,12 +520,8 @@
     padding: 16px;
     margin-bottom: 24px;
   }
-  .gift:nth-of-type(odd) {
-    transform: rotate(var(--tilt-c));
-  }
-  .gift:nth-of-type(even) {
-    transform: rotate(var(--tilt-b));
-  }
+  /* row tilts retired with the clone-grid cleanup: rows keep their shape and
+     earn their differences from what is inside them, never from a bend */
   .gift .medal {
     width: 60px;
     height: 60px;
@@ -538,12 +581,6 @@
     border-radius: 22px;
     padding: 56px 16px 16px;
     margin-bottom: 24px;
-  }
-  .envelope:nth-of-type(odd) {
-    transform: rotate(var(--tilt-c));
-  }
-  .envelope:nth-of-type(even) {
-    transform: rotate(var(--tilt-b));
   }
   .env-flap {
     position: absolute;
@@ -912,13 +949,20 @@
   }
 
   @media (max-width: 900px) {
-    .stocks {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .tile.r1 {
+      width: 168px;
     }
   }
   @media (max-width: 600px) {
-    .stocks {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .shelf-slot {
+      width: calc(50% - 8px);
+    }
+    .tile,
+    .tile.r1,
+    .tile.r2,
+    .tile.r3,
+    .tile.r4 {
+      width: 100%;
     }
     .counter {
       padding: 20px 16px;
