@@ -13,6 +13,7 @@ import { decodeEventLog } from "viem";
 import TopBar from "@/components/TopBar";
 import NetworkNote from "@/components/NetworkNote";
 import EnvelopeCard from "@/components/EnvelopeCard";
+import ClaimModal from "@/components/ClaimModal";
 import { Button } from "@/components/ui/button";
 import { stockByAddress } from "@/lib/tokens";
 import { giftEscrowAbi, eligibilityGateAbi } from "@/lib/abi";
@@ -44,6 +45,10 @@ export default function Inbox() {
   const [toast, setToast] = useState(null);
   const [txHash, setTxHash] = useState(null);
   const [lastAction, setLastAction] = useState(null);
+  // The claim modal: which gift's room is open, as a snapshot taken when the
+  // door opened, plus a refusal sentence if the chain refused the attempt.
+  const [open, setOpen] = useState(null);
+  const [refusal, setRefusal] = useState(null);
 
   useEffect(() => {
     if (!toast) return;
@@ -148,18 +153,38 @@ export default function Inbox() {
       }
     }
 
-    // Success is silent: the refetched lists already show the new state. Only
-    // a refusal gets a toast, because it is the one outcome the lists cannot
-    // explain on their own.
+    // Success is silent and closes the room: the envelope opening in the list
+    // behind it is the feedback. A refusal keeps its sentence inside the modal
+    // when the room is still open on that gift, and falls back to the toast
+    // only if the room was already closed.
     if (lastAction && refused) {
-      setToast({
-        type: "error",
-        text: "This gift can't be claimed right now. The sender can get the stocks back.",
-      });
+      const text =
+        "This gift can't be claimed right now. The sender can get the stocks back.";
+      if (open && open.id === lastAction.giftId) setRefusal(text);
+      else setToast({ type: "error", text });
+    }
+    if (lastAction && !refused) {
+      setOpen(null);
+      setRefusal(null);
     }
     setTxHash(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [confirmed]);
+
+  // The open room keeps the snapshot it took at the door, but while the gift
+  // is still in the waiting list the live canClaim wins, so a rule that
+  // changes while the room is open is honoured.
+  let openAllowed = open?.allowed;
+  let openCode = open?.code;
+  if (open) {
+    const oi = incoming.findIndex((g) => String(g.giftId) === open.id);
+    const live = oi >= 0 ? claimResults?.[oi]?.result : null;
+    if (live) {
+      openAllowed = live[0] === true;
+      openCode = live[1];
+    }
+  }
+  const openStock = open ? stockByAddress(open.gift.stockToken) : null;
 
   return (
     <>
@@ -218,8 +243,11 @@ export default function Inbox() {
                 >
                   <Button
                     variant={allowed ? "default" : "plain"}
-                    onClick={() => claim(g.giftId)}
-                    disabled={!actionsEnabled || !allowed}
+                    onClick={() => {
+                      setRefusal(null);
+                      setOpen({ id: String(g.giftId), gift: g, allowed, code });
+                    }}
+                    disabled={!allowed}
                   >
                     Claim
                   </Button>
@@ -268,6 +296,25 @@ export default function Inbox() {
           </section>
         ) : null}
       </main>
+
+      {open ? (
+        <ClaimModal
+          gift={open.gift}
+          stock={openStock}
+          multiplier={balances[openStock?.symbol]?.multiplier}
+          allowed={openAllowed}
+          code={openCode}
+          userBlocked={userBlocked}
+          devView={Boolean(devView)}
+          busy={Boolean(txHash)}
+          refusal={refusal}
+          onOpenIt={() => claim(open.gift.giftId)}
+          onClose={() => {
+            setOpen(null);
+            setRefusal(null);
+          }}
+        />
+      ) : null}
 
       {toast ? (
         <div className="shop-toast" role="status">
