@@ -34,3 +34,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# artwork work-in-progress: raw generator drafts and my render checks
+/public/art/raw/
+/art-checks/
