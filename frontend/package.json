@@ -27,7 +27,10 @@
     "wagmi": "^2.19.5"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/postcss": "^4.3.5",
+    "imagetracerjs": "^1.2.6",
+    "jimp": "^0.22.12",
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5"
   },
