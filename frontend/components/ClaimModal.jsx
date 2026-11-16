@@ -85,11 +85,6 @@ export default function ClaimModal({
           </p>
         ) : null}
         {refusal ? <p className="modal-reason">{refusal}</p> : null}
-        {devView ? (
-          <p className="modal-preview">
-            Preview mode. Preview can look but cannot open gifts.
-          </p>
-        ) : null}
 
         <div className="modal-keys">
           <Button variant="default" onClick={onOpenIt} disabled={!canAct}>

@@ -63,7 +63,15 @@ export default function useIncomingGifts(viewAddress) {
     [giftResults]
   );
 
-  const incoming = useMemo(() => gifts.filter((g) => g.status === 0), [gifts]);
+  // Both piles newest first: the newest gift is the one you want to see
+  // first, waiting or settled alike.
+  const incoming = useMemo(
+    () =>
+      gifts
+        .filter((g) => g.status === 0)
+        .sort((a, b) => (b.giftId > a.giftId ? 1 : -1)),
+    [gifts]
+  );
   const settled = useMemo(
     () =>
       gifts

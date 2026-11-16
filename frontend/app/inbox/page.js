@@ -192,14 +192,6 @@ export default function Inbox() {
       <div className="awning" aria-hidden="true" />
       <NetworkNote />
 
-      {devView ? (
-        <div className="wrap">
-          <p className="shop-note" style={{ marginBottom: 24 }}>
-            Preview mode. Reading {shortAddress(devView)}. Not part of the product.
-          </p>
-        </div>
-      ) : null}
-
       <main className="wrap">
         <div className="sec-head">
           <div className="sec-kicker">your mailbox</div>

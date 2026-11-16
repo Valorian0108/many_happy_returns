@@ -720,12 +720,6 @@
     color: var(--cherry-dark);
     margin: 0 0 12px;
   }
-  .modal-preview {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink-soft);
-    margin: 0 0 12px;
-  }
   .modal-keys {
     display: flex;
     flex-wrap: wrap;
