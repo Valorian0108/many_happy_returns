@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import { useAccount, useReadContract, useReadContracts } from "wagmi";
 
@@ -13,6 +13,7 @@ import { giftEscrowAbi } from "@/lib/abi";
 import { escrowAddress } from "@/lib/chain";
 import useDevView from "@/lib/useDevView";
 import useStockBalances from "@/lib/useStockBalances";
+import useChainNow from "@/lib/useChainNow";
 import { POLL_MS } from "@/lib/useIncomingGifts";
 import {
   shortAddress,
@@ -30,13 +31,9 @@ export default function Home() {
 
   // Dev-only inspection: read the page as a given address without a wallet.
   const devView = useDevView();
-  const [now, setNow] = useState(0);
-
-  useEffect(() => {
-    setNow(Math.floor(Date.now() / 1000));
-    const t = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 30000);
-    return () => clearInterval(t);
-  }, []);
+  // The chain's own clock, so the badges here can never disagree with the
+  // pages that own the actions.
+  const now = useChainNow();
 
   const viewAddress = devView || address;
 

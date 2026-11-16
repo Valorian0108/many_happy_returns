@@ -233,12 +233,14 @@
     transform: rotate(8deg);
   }
 
-  /* the doorbell: an arriving gift rings once at the top of the screen and
-     links to the inbox. One-shot pop, fades on its own timer in the
-     component, zeroed by the reduced-motion block. */
+  /* the doorbell: an arriving gift rings once just under the shop sign and
+     links to the inbox. It hangs from the header itself, so it follows the
+     sign's height on any width and never lands on the wallet chip. One-shot
+     pop, fades on its own timer in the component, zeroed by the
+     reduced-motion block. */
   .doorbell {
-    position: fixed;
-    top: 16px;
+    position: absolute;
+    top: calc(100% + 10px);
     right: 16px;
     z-index: 60;
     display: block;

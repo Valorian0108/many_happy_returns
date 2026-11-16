@@ -81,7 +81,10 @@ export default function useIncomingGifts(viewAddress) {
   );
 
   return {
-    ids: idList,
+    // Null until the chain has answered once, never an early empty list:
+    // the doorbell diffs against this, and an empty list before the load
+    // would make the first real answer look like a fresh arrival.
+    ids: ids ? idList : null,
     gifts,
     incoming,
     settled,

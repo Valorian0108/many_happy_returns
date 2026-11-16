@@ -23,6 +23,7 @@ import {
 import { escrowAddress, gateAddress } from "@/lib/chain";
 import useDevView from "@/lib/useDevView";
 import useStockBalances from "@/lib/useStockBalances";
+import useChainNow from "@/lib/useChainNow";
 import {
   formatAmount,
   formatSharesExact,
@@ -126,7 +127,9 @@ function SendScreen() {
   const bal = stock ? balances[stock.symbol] : null;
   const raw = parseShares(amount, bal?.multiplier);
 
-  const now = Math.floor(Date.now() / 1000);
+  // The chain's own clock: the day checks below must judge the dates the
+  // same way the chain will when the gift is created.
+  const now = useChainNow();
   const unlockStart = unlockDay ? dayStart(unlockDay) : null;
   const unlockTs = unlockStart == null ? 0 : unlockStart > now ? unlockStart : 0;
   const expiryStart = expiryDay ? dayStart(expiryDay) : null;

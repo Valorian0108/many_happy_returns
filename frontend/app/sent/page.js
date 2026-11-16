@@ -19,6 +19,7 @@ import { giftEscrowAbi } from "@/lib/abi";
 import { escrowAddress } from "@/lib/chain";
 import useDevView from "@/lib/useDevView";
 import useStockBalances from "@/lib/useStockBalances";
+import useChainNow from "@/lib/useChainNow";
 import { POLL_MS } from "@/lib/useIncomingGifts";
 import {
   shortAddress,
@@ -57,7 +58,9 @@ export default function Sent() {
 
   const viewAddress = devView || address;
   const actionsEnabled = isConnected && !devView;
-  const now = Math.floor(Date.now() / 1000);
+  // The chain's own clock, never the visitor's: the keys below must agree
+  // with what the chain would actually accept.
+  const now = useChainNow();
 
   const balances = useStockBalances(viewAddress);
 

@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 // The doorbell: when a gift addressed to you appears while the app is open, a
-// tilted sticker rings once at the top of the screen and links to the inbox.
-// It diffs the polled gift ids against the ones it already knows, so the first
-// load never rings and only arrivals do. Muted on the inbox itself, where the
+// tilted sticker rings once just under the shop sign and links to the inbox.
+// It diffs the polled gift ids against the ones it already knows, and the
+// hook hands it null until the chain has answered once, so the first load
+// never rings and only arrivals do. Muted on the inbox itself, where the
 // new row appearing is the notice. One shot, fades on its own, and the
 // reduced-motion block zeroes the pop.
 export default function Doorbell({ ids, muted }) {
