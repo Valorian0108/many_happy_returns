@@ -39,8 +39,8 @@ export function hasBalance(raw) {
 // 2 Refused, 3 Refunded, 4 Cancelled. Expired is derived from the date, never a
 // contract status.
 const STATUS = {
-  0: { label: "waiting", className: "badge-waiting" },
-  1: { label: "claimed", className: "badge-claimed" },
+  0: { label: "wrapped", className: "badge-waiting" },
+  1: { label: "unboxed", className: "badge-claimed" },
   2: { label: "refused", className: "badge-refused" },
   3: { label: "returned", className: "badge-returned" },
   4: { label: "cancelled", className: "badge-muted" },

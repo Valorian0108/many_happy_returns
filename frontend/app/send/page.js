@@ -286,7 +286,7 @@ function SendScreen() {
           >
             <div className="field">
               <span className="label" id="which-label">
-                Which stock
+                What are you gifting
               </span>
               <div className="picker" role="group" aria-labelledby="which-label">
                 {STOCKS.map((s) => {
@@ -342,7 +342,7 @@ function SendScreen() {
                 <div className="field-side">
                   <p className="hint">
                     {stock && bal
-                      ? `You have ${formatAmount(bal.raw, bal.multiplier)} ${symbol}.`
+                      ? `On your shelf: ${formatAmount(bal.raw, bal.multiplier)} ${symbol}.`
                       : ""}
                   </p>
                   <button
@@ -388,7 +388,9 @@ function SendScreen() {
                   }}
                   onBlur={() => setTouched((t) => ({ ...t, expiry: true }))}
                 />
-                <p className="hint">Unclaimed stocks come back to you.</p>
+                <p className="hint">
+                  If they don&apos;t grab it, it goes back on the shelf.
+                </p>
                 {show("expiry") && expiryErr ? (
                   <p className="field-error">{expiryErr}</p>
                 ) : null}
@@ -419,13 +421,13 @@ function SendScreen() {
 
             <div className="field">
               <label className="label" htmlFor="f-message">
-                Add a note (optional)
+                Tuck a note inside (optional)
               </label>
               <textarea
                 id="f-message"
                 className="input"
                 rows={4}
-                placeholder="Something they will read when they open it."
+                placeholder="Say something nice. Or something else. They read this when they open it."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 onBlur={() => setTouched((t) => ({ ...t, message: true }))}
@@ -445,7 +447,7 @@ function SendScreen() {
 
             <div className="counter-submit">
               <Button type="submit" disabled={!formValid || !actionsEnabled}>
-                {busy ? "Sending..." : "Send the gift"}
+                {busy ? "Wrapping..." : "Wrap and send"}
               </Button>
             </div>
           </fieldset>

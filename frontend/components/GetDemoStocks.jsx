@@ -82,7 +82,8 @@ export default function GetDemoStocks({ onDone }) {
   return (
     <div className="demo-drip">
       <p className="shop-note">
-        These are demo stocks for testing. Take a small pile of each, once a day.
+        The shopkeeper keeps a pile of demo stocks behind the counter. Take a
+        small bag of each, once a day.
       </p>
       <Button
         size="wide"

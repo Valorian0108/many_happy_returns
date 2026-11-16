@@ -155,7 +155,7 @@ export default function Sent() {
 
         <section className="shop-section" aria-labelledby="sent-list-h">
           <div className="sec-head">
-            <div className="sec-kicker">sent</div>
+            <div className="sec-kicker">receipts</div>
             <h2 className="sec-title" id="sent-list-h">
               Everything you sent
             </h2>
@@ -165,10 +165,10 @@ export default function Sent() {
               Connect your wallet to see the gifts you have sent.
             </p>
           ) : idsLoading ? (
-            <p className="shop-note">Opening your sent gifts.</p>
+            <p className="shop-note">Opening your receipts.</p>
           ) : sentGifts.length === 0 ? (
             <p className="shop-note">
-              You haven&apos;t sent any gifts yet.{" "}
+              No gift has left the shop with your name on it yet.{" "}
               <Link href="/send" className="door-word">
                 send a gift
               </Link>

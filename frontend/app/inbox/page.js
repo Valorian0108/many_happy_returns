@@ -195,7 +195,7 @@ export default function Inbox() {
 
       <main className="wrap">
         <div className="sec-head">
-          <div className="sec-kicker">your mailbox</div>
+          <div className="sec-kicker">the pickup counter</div>
           <h1 className="sec-title" id="inbox-h">
             Inbox
           </h1>
@@ -203,7 +203,7 @@ export default function Inbox() {
 
         <section className="shop-section" aria-labelledby="waiting-h">
           <div className="sec-head">
-            <div className="sec-kicker">waiting</div>
+            <div className="sec-kicker">on the counter</div>
             <h2 className="sec-title" id="waiting-h">
               Waiting for you
             </h2>
@@ -214,7 +214,7 @@ export default function Inbox() {
             <p className="shop-note">Opening your mailbox.</p>
           ) : incoming.length === 0 ? (
             <>
-              <p className="shop-note">No gifts waiting for you.</p>
+              <p className="shop-note">The pickup counter is empty. Awkward.</p>
               <GetDemoStocks onDone={balances.refetch} />
             </>
           ) : (

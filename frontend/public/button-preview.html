@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button and brutalism preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --field: #fcd9b8;
+    --surface: #fffaf3;
+    --ink: #33221d;
+    --ink-soft: #7a5c4d;
+    --teal: #0a6e68;
+    --amber: #ffb703;
+    --cherry: #e4572e;
+    --orange: #ff6700;
+    --magenta: #ff2d95;
+  }
+  body {
+    margin: 0;
+    padding: 40px 24px 100px;
+    background: var(--field);
+    font-family: Nunito, system-ui, sans-serif;
+    color: var(--ink);
+  }
+  h1 { font-family: Fredoka, sans-serif; font-size: 26px; margin: 0 0 6px; }
+  h2 { font-family: Fredoka, sans-serif; font-size: 20px; margin: 48px 0 6px; }
+  .lede { font-size: 15px; color: var(--ink-soft); margin: 0 0 8px; max-width: 720px; }
+  .say { font-size: 14px; color: var(--ink-soft); margin: 0 0 20px; max-width: 720px; }
+  .panel {
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 0 5px 0 var(--ink);
+    padding: 24px;
+    max-width: 760px;
+    margin: 0 0 18px;
+  }
+  .opt { display: flex; align-items: center; gap: 20px; padding: 14px 0; border-bottom: 2px dashed #e6cdb4; }
+  .opt:last-child { border-bottom: none; }
+  .tag { width: 210px; flex: none; font-weight: 800; font-size: 14px; }
+  .tag small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 12px; margin-top: 2px; }
+  .stage { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+  /* the real key, pixel for pixel */
+  .key {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 40px; padding: 0 16px;
+    font-family: Fredoka, sans-serif; font-size: 16px; font-weight: 600;
+    border: 3px solid var(--ink); border-radius: 14px;
+    box-shadow: 0 4px 0 var(--ink);
+    cursor: pointer;
+  }
+  .key-teal { background: var(--teal); color: var(--surface); }
+  .key-amber { background: var(--amber); color: var(--ink); }
+  .key-orange { background: var(--orange); color: var(--ink); }
+  .key-magenta { background: var(--magenta); color: var(--ink); }
+
+  .badge {
+    display: inline-flex; align-items: center;
+    font-family: Fredoka, sans-serif; font-size: 12px; font-weight: 600;
+    padding: 3px 10px; border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: var(--amber); color: var(--ink);
+  }
+
+  /* card comparison */
+  .cards { display: flex; gap: 28px; flex-wrap: wrap; max-width: 900px; }
+  .cardcol { width: 380px; }
+  .cardcol h3 { font-family: Fredoka, sans-serif; font-size: 16px; margin: 0 0 4px; }
+  .cardcol .say { margin-bottom: 12px; }
+
+  .gift-soft {
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 0 5px 0 var(--ink);
+    padding: 18px;
+    font-family: Nunito, sans-serif;
+  }
+  .gift-full {
+    background: var(--surface);
+    border: 4px solid #000;
+    border-radius: 0;
+    box-shadow: 9px 9px 0 #000;
+    padding: 18px;
+    font-family: Nunito, sans-serif;
+  }
+  .grow { display: flex; align-items: center; gap: 14px; }
+  .medal {
+    width: 56px; height: 56px; flex: none;
+    border: 3px solid var(--ink); border-radius: 50%;
+    background: var(--amber);
+    display: flex; align-items: center; justify-content: center;
+    font-family: Fredoka, sans-serif; font-weight: 700; font-size: 18px;
+    overflow: hidden;
+  }
+  .medal img { width: 82%; height: 82%; }
+  .sym { font-family: Fredoka, sans-serif; font-weight: 700; font-size: 20px; }
+  .amt { font-size: 13px; color: var(--ink-soft); }
+  .kicker-soft { font-family: Fredoka, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
+  .kicker-full { font-family: Fredoka, sans-serif; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #000; margin-bottom: 10px; font-weight: 700; }
+  .note-line { margin-top: 12px; font-style: italic; font-size: 14px; color: var(--ink-soft); }
+  .keyrow { margin-top: 16px; display: flex; gap: 10px; }
+
+  .verdict { max-width: 760px; background: #fff3e2; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 5px 0 var(--ink); padding: 20px 24px; margin-top: 40px; }
+  .verdict h2 { margin-top: 0; }
+  .verdict ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<h1>Button colour, and what brutalism actually looks like</h1>
+<p class="lede">Temporary page for two decisions. Top: the same real button in four colours. Bottom: the same real gift card, built the way the shop looks today and the way full brutalism would look. Nothing here is in the app yet.</p>
+
+<h2>1. The button question</h2>
+<p class="say">Each row shows the Wrap and send key in that colour, next to the wrapped badge so you can see whether they rhyme. Text colour matters: teal is the only one dark enough for white text. Amber, orange and magenta all need dark text on top.</p>
+
+<div class="panel">
+  <div class="opt">
+    <div class="tag">A. Teal (today)<small>zero cost, already measured, white text</small></div>
+    <div class="stage">
+      <button class="key key-teal">Wrap and send</button>
+      <button class="key key-teal">Claim</button>
+      <span class="badge">wrapped</span>
+    </div>
+  </div>
+  <div class="opt">
+    <div class="tag">B. Amber promoted<small>zero new colours, but same gold as the wrapped badge</small></div>
+    <div class="stage">
+      <button class="key key-amber">Wrap and send</button>
+      <button class="key key-amber">Claim</button>
+      <span class="badge">wrapped</span>
+    </div>
+  </div>
+  <div class="opt">
+    <div class="tag">C1. Safety orange<small>new colour, needs contrast checks and a full UI re-scan</small></div>
+    <div class="stage">
+      <button class="key key-orange">Wrap and send</button>
+      <button class="key key-orange">Claim</button>
+      <span class="badge">wrapped</span>
+    </div>
+  </div>
+  <div class="opt">
+    <div class="tag">C2. Hot magenta<small>new colour, loudest option, fights the peach background</small></div>
+    <div class="stage">
+      <button class="key key-magenta">Wrap and send</button>
+      <button class="key key-magenta">Claim</button>
+      <span class="badge">wrapped</span>
+    </div>
+  </div>
+</div>
+
+<h2>2. What full brutalism is</h2>
+<p class="say">Brutalism means the UI stops being soft. No rounded corners, no gentle shadows, no pastels doing the talking. Everything is a flat block: square edges, thick black borders, a hard black shadow that looks like the card is floating off the page, and one rude loud colour for actions. Same card below, two ways. Left is the shop today. Right is the shop in full brutalist dress, with the magenta key from C2.</p>
+
+<div class="cards">
+  <div class="cardcol">
+    <h3>Today: soft brutalist</h3>
+    <p class="say">Rounded corners, 3px ink border, small hard shadow, warm pastel field. Friendly shop.</p>
+    <div class="gift-soft">
+      <div class="kicker-soft">on the counter</div>
+      <div class="grow">
+        <div class="medal"><img src="/art/nvda-b.svg" alt=""></div>
+        <div>
+          <div class="sym">2.00 NVDAc</div>
+          <div class="amt">from 0x2726...F9f3</div>
+        </div>
+        <span class="badge" style="margin-left:auto">wrapped</span>
+      </div>
+      <div class="note-line">"Say something nice. Or something else."</div>
+      <div class="keyrow">
+        <button class="key key-teal">Claim</button>
+      </div>
+    </div>
+  </div>
+  <div class="cardcol">
+    <h3>Option: full brutalist</h3>
+    <p class="say">Square corners, 4px black border, big offset black shadow, louder kicker, magenta key. Poster on a wall.</p>
+    <div class="gift-full">
+      <div class="kicker-full">on the counter</div>
+      <div class="grow">
+        <div class="medal" style="border-radius:0;border-color:#000"><img src="/art/nvda-b.svg" alt=""></div>
+        <div>
+          <div class="sym" style="font-size:24px">2.00 NVDAc</div>
+          <div class="amt" style="color:#000">from 0x2726...F9f3</div>
+        </div>
+        <span class="badge" style="margin-left:auto;border-radius:0;border-color:#000;background:var(--magenta)">wrapped</span>
+      </div>
+      <div class="note-line" style="color:#000">"Say something nice. Or something else."</div>
+      <div class="keyrow">
+        <button class="key key-magenta" style="border-radius:0;border-color:#000;box-shadow:0 5px 0 #000">Claim</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="verdict">
+  <h2>The honest costs</h2>
+  <ul>
+    <li><strong>A teal:</strong> nothing changes, nothing re-checked. My recommendation stands.</li>
+    <li><strong>B amber:</strong> free to do, but your buttons and your wrapped badge become the same gold. Look at row B above and decide if that bugs you.</li>
+    <li><strong>C1 or C2:</strong> one new colour token, contrast measured for it, and a re-scan of all five screens. About half a day, days before submission.</li>
+    <li><strong>Full brutalist restyle:</strong> every card, badge, key, input and modal loses its rounding and gains the heavy shadow. One to two days plus full re-QA, and the warm-shop personality cools into a poster. The copy pass already fixes most of the flatness the inspectors complained about.</li>
+    <li>Mixing is allowed: you can pick a louder button <em>without</em> the full restyle, or keep everything soft. They are separate decisions.</li>
+  </ul>
+</div>
+
+</body>
+</html>

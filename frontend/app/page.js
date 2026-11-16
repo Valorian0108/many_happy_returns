@@ -164,12 +164,12 @@ export default function Home() {
           </div>
           {!viewAddress ? (
             <p className="shop-note">
-              Connect your wallet to see the stocks you hold.
+              Connect your wallet to see your shelf.
             </p>
           ) : held.length === 0 ? (
             <>
               <p className="shop-note">
-                No stocks in your bag yet. Gifts that arrive land here.{" "}
+                Your bag is empty. Gifts that arrive land here.{" "}
                 <Link href="/inbox" className="door-word">
                   open your inbox
                 </Link>
@@ -204,7 +204,7 @@ export default function Home() {
           {!viewAddress ? (
             <p className="shop-note">Connect your wallet to see gifts waiting for you.</p>
           ) : incoming.length === 0 ? (
-            <p className="shop-note">No gifts waiting for you.</p>
+            <p className="shop-note">Nothing at the pickup counter yet.</p>
           ) : (
             incoming.map((g) => {
               const stock = stockByAddress(g.stockToken);
@@ -243,7 +243,7 @@ export default function Home() {
             <p className="shop-note">Connect your wallet to see the gifts you have sent.</p>
           ) : sentGifts.length === 0 ? (
             <p className="shop-note">
-              You haven&apos;t sent any gifts yet.{" "}
+              No gift has left the shop with your name on it yet.{" "}
               <Link href="/send" className="door-word">
                 send a gift
               </Link>
