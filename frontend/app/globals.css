@@ -474,6 +474,19 @@
     background: var(--ink);
     color: var(--surface);
   }
+  /* The demo stock tap, decision 36: one sentence and one key under the
+     empty-state note, left aligned like the note, never a full-width bar. */
+  .demo-drip {
+    margin: 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .demo-drip .shop-note {
+    margin: 0;
+  }
+
   /* Phase 5 character art fills the medallion edge to edge. The svg carries
      its own coin band, so the div's border is the only ring and the div's
      background never shows. The letter fallback keeps the old look. */

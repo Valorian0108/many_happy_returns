@@ -25,6 +25,14 @@ export const eligibilityGateAbi = parseAbi([
   "function checkTransfer(address stockToken, address from, address to, address executor) view returns (bool allowed, uint8 code)",
 ]);
 
+// TestFaucet, decision 36. canDrip returns the reopen timestamp so the empty
+// state can name the day instead of shrugging.
+export const testFaucetAbi = parseAbi([
+  "function canDrip(address wallet, address token) view returns (bool allowed, uint256 readyAt)",
+  "function drip(address token)",
+  "function dripAll()",
+]);
+
 // The B20 transfer surface we read for display. uiMultiplier is read live per
 // token and never assumed to be 1e18: NVDAc on mainnet is not.
 export const stockTokenAbi = parseAbi([

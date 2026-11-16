@@ -11,6 +11,7 @@ import {
 import { decodeEventLog } from "viem";
 
 import TopBar from "@/components/TopBar";
+import GetDemoStocks from "@/components/GetDemoStocks";
 import NetworkNote from "@/components/NetworkNote";
 import EnvelopeCard from "@/components/EnvelopeCard";
 import ClaimModal from "@/components/ClaimModal";
@@ -212,7 +213,10 @@ export default function Inbox() {
           ) : loading ? (
             <p className="shop-note">Opening your mailbox.</p>
           ) : incoming.length === 0 ? (
-            <p className="shop-note">No gifts waiting for you.</p>
+            <>
+              <p className="shop-note">No gifts waiting for you.</p>
+              <GetDemoStocks onDone={balances.refetch} />
+            </>
           ) : (
             incoming.map((g, i) => {
               const stock = stockByAddress(g.stockToken);

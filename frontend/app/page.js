@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useAccount, useReadContract, useReadContracts } from "wagmi";
 
 import TopBar from "@/components/TopBar";
+import GetDemoStocks from "@/components/GetDemoStocks";
 import NetworkNote from "@/components/NetworkNote";
 import StockTile from "@/components/StockTile";
 import GiftRow from "@/components/GiftRow";
@@ -166,12 +167,15 @@ export default function Home() {
               Connect your wallet to see the stocks you hold.
             </p>
           ) : held.length === 0 ? (
-            <p className="shop-note">
-              No stocks in your bag yet. Gifts that arrive land here.{" "}
-              <Link href="/inbox" className="door-word">
-                open your inbox
-              </Link>
-            </p>
+            <>
+              <p className="shop-note">
+                No stocks in your bag yet. Gifts that arrive land here.{" "}
+                <Link href="/inbox" className="door-word">
+                  open your inbox
+                </Link>
+              </p>
+              <GetDemoStocks onDone={balances.refetch} />
+            </>
           ) : (
             <div className="shelf">
               {held.map((h) => (

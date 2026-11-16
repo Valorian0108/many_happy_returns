@@ -27,7 +27,7 @@ export default function useStockBalances(viewAddress) {
     [configuredStocks, viewAddress]
   );
 
-  const { data: balanceResults } = useReadContracts({
+  const { data: balanceResults, refetch } = useReadContracts({
     contracts: balanceContracts,
     query: { enabled: Boolean(viewAddress) && configuredStocks.length > 0 },
   });
@@ -40,6 +40,9 @@ export default function useStockBalances(viewAddress) {
         multiplier: balanceResults?.[i * 2 + 1]?.result ?? ONE,
       };
     });
+    // refetch rides along on the map under a key no stock symbol can take, so
+    // the faucet button can refresh the shelf the moment a drip lands.
+    map.refetch = refetch;
     return map;
-  }, [configuredStocks, balanceResults]);
+  }, [configuredStocks, balanceResults, refetch]);
 }
