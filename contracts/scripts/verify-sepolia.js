@@ -121,7 +121,7 @@ function errorShowsSelector(err, selector) {
 function receiptStatusOf(err) {
   let e = err;
   for (let i = 0; i < 6 && e; i++) {
-    if (e.receipt && typeof e.receipt.status === "number") return e.receipt.status;
+    if (e.receipt && e.receipt.status != null) return Number(e.receipt.status);
     e = e.error || e.cause || (e.info && e.info.error);
   }
   return null;
@@ -191,7 +191,7 @@ async function main() {
     const t = tokens[k];
     console.log(`${k}c  ${state[`TOKEN_${k}`]}`);
     check((await t.registry()).toLowerCase() === REAL_REGISTRY.toLowerCase(), "points at the real registry");
-    check((await t.decimals()) === 8, "decimals is 8");
+    check(BigInt(await t.decimals()) === 8n, "decimals is 8");
     check((await t.isPaused(0)) === false, "transfer pause is off, isPaused(0) false");
     const mult = await t.uiMultiplier();
     check(mult > 0n, `uiMultiplier read live: ${mult} (ratio ${Number(mult) / 1e18})`);
@@ -313,15 +313,32 @@ async function main() {
   }
   const strangerBefore = await crwv.balanceOf(strangerAddr);
   console.log("\nBlocked transfer: shop -> stranger of CRWVc, must revert PolicyForbids.");
-  let blockedReverted = false;
   try {
-    const rc = await crwv.connect(shop).transfer(strangerAddr, PROOF_AMOUNT);
+    // Explicit gasLimit on purpose: it skips the pre-send simulation, so the
+    // revert happens for real and lands on the public network as a genuine
+    // failed transaction, visible on the explorer as evidence.
+    const tx = await crwv
+      .connect(shop)
+      .transfer(strangerAddr, PROOF_AMOUNT, { gasLimit: 300000n });
+    const rc = await tx.wait();
     console.log(`  FAIL  the transfer SUCCEEDED in block ${rc.blockNumber}. The policy is not enforcing.`);
     failures++;
   } catch (err) {
     const status = receiptStatusOf(err);
-    blockedReverted = check(errorShowsSelector(err, POLICY_FORBIDS),
-      `revert carries PolicyForbids ${POLICY_FORBIDS}${status != null ? ` (receipt status ${status})` : ""}`);
+    let shows = errorShowsSelector(err, POLICY_FORBIDS);
+    if (!shows) {
+      // A mined receipt carries no revert bytes, so ask the chain directly
+      // why the same call is refused: replay it as a simulation read and
+      // take the error from that. State is unchanged, the stranger is still
+      // blocked, so this reproduces the mined revert faithfully.
+      try {
+        await crwv.connect(shop).transfer.staticCall(strangerAddr, PROOF_AMOUNT);
+      } catch (simErr) {
+        shows = errorShowsSelector(simErr, POLICY_FORBIDS);
+      }
+    }
+    check(shows,
+      `revert carries PolicyForbids ${POLICY_FORBIDS}${status != null ? ` (mined receipt status ${status})` : ""}`);
   }
   const strangerAfter = await crwv.balanceOf(strangerAddr);
   check(strangerAfter === strangerBefore, "stranger's CRWVc balance moved not at all");
@@ -329,8 +346,9 @@ async function main() {
   // 6. The unblocked transfer must succeed and move exactly.
   const otherBefore = await crwv.balanceOf(other);
   console.log("\nUnblocked transfer: shop -> other of CRWVc, must succeed.");
-  const rc2 = await crwv.connect(shop).transfer(other, PROOF_AMOUNT);
-  check(rc2.status === 1, `mined with status 1 in block ${rc2.blockNumber}`);
+  const tx2 = await crwv.connect(shop).transfer(other, PROOF_AMOUNT);
+  const rc2 = await tx2.wait();
+  check(BigInt(rc2.status) === 1n, `mined with status 1 in block ${rc2.blockNumber}`);
   check((await crwv.balanceOf(other)) === otherBefore + PROOF_AMOUNT,
     "receiver's CRWVc balance grew by exactly the proof amount");
 
