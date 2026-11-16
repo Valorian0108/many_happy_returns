@@ -198,7 +198,7 @@ export default function Sent() {
                   ) : null}
                   {expiredPending ? (
                     <div className="code-note">
-                      This gift expired unclaimed. You can take the stocks back.
+                      This gift expired unclaimed. You may be able to take the stocks back.
                     </div>
                   ) : null}
                   {canRefund ? (

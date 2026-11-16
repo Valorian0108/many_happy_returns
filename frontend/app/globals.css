@@ -785,6 +785,13 @@
     color: var(--ink);
     transform: rotate(-1.5deg);
   }
+  /* Returned is a settled final state and reads as one: solid ink pill, the
+     heaviest badge on the shelf. Cancelled keeps the quiet outlined style. */
+  .badge-returned {
+    background: var(--ink);
+    color: var(--surface);
+    transform: rotate(-1.5deg);
+  }
 
   /* empty and note states */
   .shop-note {

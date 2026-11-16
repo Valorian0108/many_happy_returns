@@ -26,12 +26,12 @@ This product covers each of those asks: a gift with a message and dates, an elig
 ### Track
 Meme and Community Economies (Track 1), idea 1.4 Giftable stock collectibles.
 
-The track is about memes and communities around tokenized equities. This product is a gifting layer, not a community platform. The cartoon character is the gift's identity. Sending someone the Nvidia character with a message and a date is the meme action. The eligibility gate is what makes handing a stock token to another person safe. No feed is added to chase the track. See the positioning note in section 14.
+The track is about memes and communities around tokenized equities. This product is a gifting layer, not a community platform. The cartoon character is the gift's identity. Sending someone the Nvidia character with a message and a date is the meme action. The eligibility gate is what makes handing a stock token to another person safe. No feed is added to chase the track. See the note on testnet in section 14.
 
 The meme has to be shown, not argued. The gift card is the unit: cartoon, message, unlock date. The demo opens on the card and closes on it, and the submission uses one still of it as the image. That is the meme layer. No share button, no feed, no card generator. None are needed for 1.4, and each one adds scope without adding to the flow.
 
 ### Timeline
-November 13 to December 5, 2026. 22 days. One person building with AI assistance. The phase plan in section 8 uses 20 days and leaves 2 days of buffer.
+November 13 to December 5, 2026. 23 days inclusive. One person building with AI assistance. The phase plan in section 8 uses 20 days and leaves 3 days of buffer.
 
 ---
 
@@ -1327,6 +1327,8 @@ Buffer: Days 21-22 are reserved for anything that slips. They are not planned wo
 
 **Step 5.4: Record demo video**
 - Plan the demo sequence: create gift, send gift, claim gift (success), claim gift (refusal), refund
+- Bookend rule (section 1): the first frame and the last frame are the gift card itself, cartoon, message, date. The video opens on the card and closes on it.
+- Say the substitution out loud within the first 20 seconds: the policy registry is real, the tokens are ours only because no stock tokens exist on Sepolia, and the eligibility decision is the real precompile, never a mock. Never claim Coinbase blocked anyone.
 - Record the real UI with Loom or OBS. No scripted or simulated transaction playback.
 - Keep video under 3 minutes
 - Upload to YouTube or Loom

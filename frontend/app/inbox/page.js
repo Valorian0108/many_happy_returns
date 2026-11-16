@@ -160,7 +160,7 @@ export default function Inbox() {
     // only if the room was already closed.
     if (lastAction && refused) {
       const text =
-        "This gift can't be claimed right now. The sender can get the stocks back.";
+        "This gift can't be claimed right now. The sender may be able to get the stocks back.";
       if (open && open.id === lastAction.giftId) setRefusal(text);
       else setToast({ type: "error", text });
     }
