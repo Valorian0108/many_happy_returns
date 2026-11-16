@@ -20,6 +20,7 @@ frontend/build/
 .DS_Store
 *.log
 coverage/
+contracts/.sepolia.json
 
 # impeccable engine binary (re-downloads via npx impeccable install)
 .opencode/skills/impeccable/scripts/bin/
