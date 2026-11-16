@@ -1,26 +1,23 @@
-/* Hallmark · macrostructure: toy gift shop shelf · palette: apricot field +
-   warm white surface + cocoa ink + teal + amber + cherry · fonts: Fredoka
-   (display) + Nunito (body) · contrast: pass (40-41) · honest: pass (46) ·
-   tokens: pass (48) · mobile: pass (34, 49, 50-57) · nav: shop sign plus three
-   lowercase page links, the inbox one wearing a waiting-count sticker ·
-   footer: single-line disclosure · slop: pass (42-45) · intentional:
-   the toy-key press pairs transform with shadow as one physical metaphor;
-   the fixed confetti is the shop-sign motif, not random ornament; the medal
-   nudge is a one-shot fixed-value keyframe on hover and focus-within,
-   zeroed by the reduced-motion block; the doorbell is a user-requested
-   incoming notice, a one-shot sticker pop, muted on the inbox itself; the
-   envelope flap lift and seal move are one-shot fixed-value keyframes fired
-   when a gift's state flips live, also zeroed by reduced motion; the claim
-   modal's entrance is a one-shot 180ms scale-in, zeroed the same way; the
-   shelf boards and rank-sized tiles replace the v5 tile grid, the counter's
-   short fields share one line at natural widths, and every card and row
-   tilt is retired, the counter card included: variation is structural,
-   never a bend */
+/* Hallmark · macrostructure: toy gift shop shelf in full brutalist dress (v6,
+   decision 44) · palette: apricot field + warm white surface + cocoa ink +
+   teal + amber + cherry + safety orange · orange is the one loud hue,
+   reserved for primary keys, ink text on it measures 5.2:1 · fonts: Fredoka
+   (display) + Nunito (body) · v6 geometry: square corners everywhere, 4px
+   ink borders on the main cards, hard diagonal ink shadows (9/6/4px), keys
+   keep the straight-down press metaphor · footer: the locked disclosure line
+   plus the approved honest second line · contrast and design QA scans: re-run
+   pending against v6, the v5 pass does not carry over · intentional: the
+   toy-key press pairs transform with shadow as one physical metaphor; the
+   fixed confetti is the shop-sign motif, not random ornament; the medal
+   nudge, doorbell pop, envelope flap lift and modal entrance are one-shot
+   fixed-value keyframes zeroed by the reduced-motion block; sticker and
+   postmark tilts survive because they are objects, layout tilts stay
+   retired: variation is structural, never a bend */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* v5 gift shop tokens. Single source of truth. Nothing else may define a color. */
+/* v6 brutalist gift shop tokens. Single source of truth. Nothing else may define a color. */
 :root {
   --field: #fcd9b8;
   --surface: #fffaf3;
@@ -30,10 +27,12 @@
   --amber: #ffb703;
   --cherry: #e4572e;        /* graphics only: underlines, confetti */
   --cherry-dark: #c9401f;   /* fills that carry small text */
+  --orange: #ff6700;        /* the one loud hue: primary keys only, ink text, 5.2:1 */
 
-  --edge: 0 5px 0 var(--ink);
-  --edge-sm: 0 4px 0 var(--ink);
-  --edge-xs: 0 3px 0 var(--ink);
+  /* brutalist edges: hard diagonal ink blocks, no blur */
+  --edge: 9px 9px 0 var(--ink);
+  --edge-sm: 6px 6px 0 var(--ink);
+  --edge-xs: 4px 4px 0 var(--ink);
 
   --tilt-a: -0.6deg;
   --tilt-b: 0.5deg;
@@ -47,8 +46,8 @@
   --card-foreground: var(--ink);
   --popover: var(--surface);
   --popover-foreground: var(--ink);
-  --primary: var(--teal);
-  --primary-foreground: var(--surface);
+  --primary: var(--orange);
+  --primary-foreground: var(--ink);
   --secondary: var(--surface);
   --secondary-foreground: var(--ink);
   --muted: var(--field);
@@ -60,7 +59,7 @@
   --border: var(--ink);
   --input: var(--ink);
   --ring: var(--ink);
-  --radius: 0.875rem;
+  --radius: 0;
 }
 
 @theme inline {
@@ -105,8 +104,8 @@
   }
   .card-shell {
     background: var(--surface);
-    border: 3px solid var(--ink);
-    border-radius: 22px;
+    border: 4px solid var(--ink);
+    border-radius: 0;
     box-shadow: var(--edge);
   }
 
@@ -146,7 +145,7 @@
     height: 18px;
     flex: none;
     background: var(--cherry);
-    border-radius: 4px;
+    border-radius: 0;
     transform: rotate(45deg) translateY(2px);
   }
   .wallet-chip {
@@ -156,7 +155,7 @@
     background: var(--surface);
     border: 3px solid var(--ink);
     box-shadow: var(--edge-xs);
-    border-radius: 14px;
+    border-radius: 0;
     padding: 8px 16px;
     font-size: 14px;
     font-weight: 800;
@@ -227,7 +226,7 @@
     background: var(--amber);
     color: var(--ink);
     border: 2px solid var(--ink);
-    border-radius: 50%;
+    border-radius: 0;
     font-size: 11px;
     font-weight: 800;
     transform: rotate(8deg);
@@ -248,7 +247,7 @@
     background: var(--amber);
     color: var(--ink);
     border: 3px solid var(--ink);
-    border-radius: 14px;
+    border-radius: 0;
     box-shadow: var(--edge-xs);
     padding: 10px 16px;
     font-size: 14px;
@@ -284,7 +283,7 @@
   .c1 {
     width: 14px;
     height: 14px;
-    border-radius: 50%;
+    border-radius: 0;
     background: var(--amber);
     right: 30%;
     top: 18px;
@@ -292,7 +291,7 @@
   .c2 {
     width: 16px;
     height: 16px;
-    border-radius: 50%;
+    border-radius: 0;
     border: 3px solid var(--teal);
     left: 41%;
     top: 10px;
@@ -303,13 +302,13 @@
     background: var(--cherry);
     left: 47%;
     top: 14px;
-    border-radius: 3px;
+    border-radius: 0;
     transform: rotate(45deg);
   }
   .c4 {
     width: 10px;
     height: 10px;
-    border-radius: 50%;
+    border-radius: 0;
     background: var(--teal);
     left: 57%;
     top: 26px;
@@ -387,9 +386,9 @@
   }
   .tile {
     background: var(--surface);
-    border: 3px solid var(--ink);
+    border: 4px solid var(--ink);
     box-shadow: var(--edge);
-    border-radius: 22px;
+    border-radius: 0;
     padding: 16px 12px 12px;
     text-align: center;
     width: 156px;
@@ -452,7 +451,7 @@
     height: 84px;
     margin: 0 auto 12px;
     border: 3px solid var(--ink);
-    border-radius: 50%;
+    border-radius: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -494,7 +493,7 @@
     width: 100%;
     height: 100%;
     display: block;
-    border-radius: 50%;
+    border-radius: 0;
   }
   /* The coin nudge: reaching for a tile nudges its medallion once, like a coin
      flicked on a counter, then it settles back to rest. One shot per hover,
@@ -540,9 +539,9 @@
     align-items: center;
     gap: 16px;
     background: var(--surface);
-    border: 3px solid var(--ink);
+    border: 4px solid var(--ink);
     box-shadow: var(--edge);
-    border-radius: 22px;
+    border-radius: 0;
     padding: 16px;
     margin-bottom: 24px;
   }
@@ -602,17 +601,17 @@
     align-items: center;
     gap: 16px;
     background: var(--surface);
-    border: 3px solid var(--ink);
+    border: 4px solid var(--ink);
     box-shadow: var(--edge);
-    border-radius: 22px;
+    border-radius: 0;
     padding: 56px 16px 16px;
     margin-bottom: 24px;
   }
   .env-flap {
     position: absolute;
-    left: 3px;
-    right: 3px;
-    top: 3px;
+    left: 4px;
+    right: 4px;
+    top: 4px;
     height: 44px;
     display: block;
     transform-origin: top center;
@@ -701,8 +700,8 @@
   }
   .modal-card {
     background: var(--surface);
-    border: 3px solid var(--ink);
-    border-radius: 22px;
+    border: 4px solid var(--ink);
+    border-radius: 0;
     box-shadow: var(--edge);
     width: 100%;
     max-width: 560px;
@@ -759,7 +758,7 @@
     font-size: 14px;
     line-height: 1.2;
     border: 2px solid var(--ink);
-    border-radius: 14px;
+    border-radius: 0;
     box-shadow: var(--edge-xs);
     padding: 4px 12px;
     background: var(--surface);
@@ -797,7 +796,7 @@
   .shop-note {
     background: var(--surface);
     border: 2px dashed var(--ink-soft);
-    border-radius: 14px;
+    border-radius: 0;
     padding: 16px;
     font-size: 14px;
     font-weight: 700;
@@ -816,7 +815,7 @@
     gap: 8px;
     background: var(--surface);
     border: 3px solid var(--ink);
-    border-radius: 14px;
+    border-radius: 0;
     box-shadow: var(--edge);
     padding: 12px 24px;
     font-size: 14px;
@@ -826,7 +825,7 @@
   .toast-dot {
     width: 10px;
     height: 10px;
-    border-radius: 50%;
+    border-radius: 0;
     flex: none;
   }
 
@@ -834,9 +833,9 @@
      retirement; its short fields share one line at natural widths. */
   .counter {
     background: var(--surface);
-    border: 3px solid var(--ink);
+    border: 4px solid var(--ink);
     box-shadow: var(--edge);
-    border-radius: 22px;
+    border-radius: 0;
     padding: 24px;
     max-width: 640px;
   }
@@ -862,7 +861,7 @@
   .counter textarea {
     width: 100%;
     border: 3px solid var(--ink);
-    border-radius: 14px;
+    border-radius: 0;
     background: var(--surface);
     padding: 10px 12px;
     font-family: var(--font-body);
@@ -940,7 +939,7 @@
     border: none;
     padding: 4px;
     cursor: pointer;
-    border-radius: 16px;
+    border-radius: 0;
   }
   .pick-medal {
     width: 56px;
@@ -949,7 +948,7 @@
     margin: 0;
   }
   .pick[aria-pressed="true"] .pick-medal {
-    box-shadow: var(--edge);
+    box-shadow: var(--edge-sm);
     transform: translateY(-2px);
   }
   .pick:not(:disabled):active .pick-medal {

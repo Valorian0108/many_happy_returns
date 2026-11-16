@@ -126,6 +126,8 @@ Shown after createGift confirms, instead of the silent redirect home.
 
 ## The open question: primary button colour
 
+RULED 16 Nov 2026 (decision 44): C1 safety orange #ff6700 with ink text, plus the full brutalist restyle, orange as the loud colour. Teal demoted to secondary accent. The analysis below is kept for the record.
+
 The inspector asked whether one loud committed colour for primary buttons is in or out of the frozen scope. My answer:
 
 - Technically in scope and cheap: every key is one component, one variant line.

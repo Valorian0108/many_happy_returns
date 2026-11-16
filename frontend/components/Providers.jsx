@@ -29,14 +29,15 @@ const config = getDefaultConfig({
 });
 
 // The connect dialog is ours (phase 4 ruling), so it wears the shop's design
-// tokens: surface background, ink text, teal accent, field-coloured hovers,
-// Nunito body. Wallet-owned confirmation screens are never ours to theme.
+// tokens: surface background, ink text, orange accent (v6, decision 44),
+// field-coloured hovers, Nunito body, smallest radius for the brutalist
+// dress. Wallet-owned confirmation screens are never ours to theme.
 // Contrast follows the measured pairs: ink on surface, ink-soft on surface
-// 5.8:1, surface on teal 5.8:1, all above the 4.5:1 floor.
+// 5.8:1, ink on orange 5.2:1, all above the 4.5:1 floor.
 const base = lightTheme({
-  accentColor: "#0a6e68", // teal
-  accentColorForeground: "#fffaf3", // surface
-  borderRadius: "large",
+  accentColor: "#ff6700", // orange
+  accentColorForeground: "#33221d", // ink
+  borderRadius: "small",
   fontStack: "rounded",
   overlayBlur: "small",
 });
@@ -62,7 +63,7 @@ const shopTheme = {
     profileActionHover: "rgba(252, 217, 184, 0.7)",
     profileForeground: "#33221d",
     actionButtonSecondaryBackground: "#fcd9b8",
-    selectedOptionBorder: "#0a6e68", // teal
+    selectedOptionBorder: "#ff6700", // orange
     menuItemBackground: "#fcd9b8",
     generalBorder: "rgba(51, 34, 29, 0.14)",
     generalBorderDim: "rgba(51, 34, 29, 0.08)",
