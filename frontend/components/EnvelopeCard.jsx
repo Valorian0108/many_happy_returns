@@ -5,6 +5,8 @@
 // lifts above the card and the state is worn as a tilted postmark. The page
 // sets `opening` for a moment when the state flips live, and the flap lifts
 // once; reduced motion zeroes it like every other motion in the shop.
+import { tokenImage } from "@/lib/tokenImages";
+
 export default function EnvelopeCard({
   stock,
   addressLine,
@@ -21,6 +23,7 @@ export default function EnvelopeCard({
   ]
     .filter(Boolean)
     .join(" ");
+  const art = stock ? tokenImage(stock.symbol) : null;
 
   return (
     <div className={cls}>
@@ -36,7 +39,7 @@ export default function EnvelopeCard({
         </svg>
       </span>
       <span className={`medal env-seal ${stock?.medal || ""}`} aria-hidden="true">
-        {stock?.letter || "?"}
+        {art ? <img src={art} alt="" /> : stock?.letter || "?"}
       </span>
       <div className="env-main">
         <div className="addr">{addressLine}</div>

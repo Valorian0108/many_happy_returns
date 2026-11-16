@@ -474,6 +474,15 @@
     background: var(--ink);
     color: var(--surface);
   }
+  /* Phase 5 character art fills the medallion edge to edge. The svg carries
+     its own coin band, so the div's border is the only ring and the div's
+     background never shows. The letter fallback keeps the old look. */
+  .medal img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+  }
   /* The coin nudge: reaching for a tile nudges its medallion once, like a coin
      flicked on a counter, then it settles back to rest. One shot per hover,
      fixed values, no loop and no held state, so it reads as an object being

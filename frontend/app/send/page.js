@@ -15,6 +15,7 @@ import TopBar from "@/components/TopBar";
 import NetworkNote from "@/components/NetworkNote";
 import { Button } from "@/components/ui/button";
 import { STOCKS } from "@/lib/tokens";
+import { tokenImage } from "@/lib/tokenImages";
 import {
   giftEscrowAbi,
   eligibilityGateAbi,
@@ -303,7 +304,11 @@ function SendScreen() {
                       }}
                     >
                       <span className={`medal pick-medal ${s.medal}`}>
-                        {s.letter}
+                        {tokenImage(s.symbol) ? (
+                          <img src={tokenImage(s.symbol)} alt="" aria-hidden="true" />
+                        ) : (
+                          s.letter
+                        )}
                       </span>
                       <span className="pick-sym">{s.symbol}</span>
                     </button>
