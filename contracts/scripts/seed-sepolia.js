@@ -234,6 +234,37 @@ async function main() {
   state.seededAt = new Date().toISOString();
   fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2) + "\n");
 
+  // Keep the frontend's committed Sepolia address set in sync with the
+  // canonical deployment, so it can never point at a dead set. Only public
+  // addresses are written; keys never leave contracts/.env.
+  const feEnvPath = path.join(__dirname, "..", "..", "frontend", "env", "sepolia.env");
+  if (fs.existsSync(path.dirname(feEnvPath))) {
+    const feEnv = [
+      "# Base Sepolia address set, canonical deployment (decision log).",
+      "# Activate with: npm run env:sepolia   (copies this file to .env.local)",
+      "# Rewritten automatically by seed-sepolia.js after a successful seed.",
+      "NEXT_PUBLIC_CHAIN=sepolia",
+      "NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=",
+      `NEXT_PUBLIC_GIFT_ESCROW_ADDRESS=${state.GiftEscrow}`,
+      `NEXT_PUBLIC_ELIGIBILITY_GATE_ADDRESS=${state.EligibilityGate}`,
+      `NEXT_PUBLIC_TOKEN_NVDA=${state.TOKEN_NVDA}`,
+      `NEXT_PUBLIC_TOKEN_MSTR=${state.TOKEN_MSTR}`,
+      `NEXT_PUBLIC_TOKEN_AAPL=${state.TOKEN_AAPL}`,
+      `NEXT_PUBLIC_TOKEN_TSLA=${state.TOKEN_TSLA}`,
+      `NEXT_PUBLIC_TOKEN_CRWV=${state.TOKEN_CRWV}`,
+      "",
+    ].join("\n");
+    // Preserve a WalletConnect project id the user already put in the file.
+    let out = feEnv;
+    if (fs.existsSync(feEnvPath)) {
+      const prev = fs.readFileSync(feEnvPath, "utf8");
+      const m = prev.match(/^NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=(.+)$/m);
+      if (m) out = out.replace("NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=", `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=${m[1]}`);
+    }
+    fs.writeFileSync(feEnvPath, out);
+    console.log("\nfrontend/env/sepolia.env synced with these addresses.");
+  }
+
   console.log("\nSEEDED. The Base Sepolia shop now tells the full story end to end.");
   console.log("Frontend env for the Sepolia wiring step:");
   console.log(`  NEXT_PUBLIC_GIFT_ESCROW_ADDRESS=${state.GiftEscrow}`);
