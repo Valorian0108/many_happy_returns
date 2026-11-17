@@ -13,6 +13,7 @@ import { decodeErrorResult } from "viem";
 
 import TopBar from "@/components/TopBar";
 import NetworkNote from "@/components/NetworkNote";
+import GiftReceipt from "@/components/GiftReceipt";
 import { Button } from "@/components/ui/button";
 import { STOCKS } from "@/lib/tokens";
 import { tokenImage } from "@/lib/tokenImages";
@@ -106,6 +107,7 @@ function SendScreen() {
   const [busy, setBusy] = useState(false);
   const [txHash, setTxHash] = useState(null);
   const [toast, setToast] = useState(null);
+  const [receipt, setReceipt] = useState(null);
 
   const balances = useStockBalances(viewAddress);
 
@@ -186,12 +188,22 @@ function SendScreen() {
     hash: txHash || undefined,
   });
 
-  // Success is silent: Home refetches and the new gift is simply there.
+  // Gate 16 reversed for this flow only (decision 42): sending is the peak,
+  // so the counter prints a receipt instead of redirecting in silence. The
+  // snapshot is the form exactly as submitted. Claim success stays silent.
   useEffect(() => {
     if (!confirmed) return;
     setBusy(false);
-    router.replace("/");
-  }, [confirmed, router]);
+    setReceipt({
+      amount,
+      symbol,
+      recipient,
+      message,
+      wrappedAt: Math.floor(Date.now() / 1000),
+    });
+    setTxHash(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [confirmed]);
 
   const show = (field) => touched[field] || attempted;
 
@@ -259,6 +271,28 @@ function SendScreen() {
     : unlockTs === 0
       ? "They can open it straight away."
       : `They can open it on ${formatDate(unlockTs)}.`;
+
+  // The receipt replaces the counter once a send confirms. One key goes home;
+  // there is nothing else to do on this screen, on purpose. Every hook has
+  // already run above, so this early return is safe.
+  if (receipt) {
+    return (
+      <>
+        <TopBar devView={devView} />
+        <div className="awning" aria-hidden="true" />
+        <main className="wrap">
+          <GiftReceipt
+            amount={receipt.amount}
+            symbol={receipt.symbol}
+            recipient={receipt.recipient}
+            message={receipt.message}
+            wrappedAt={receipt.wrappedAt}
+            onDone={() => router.replace("/")}
+          />
+        </main>
+      </>
+    );
+  }
 
   return (
     <>
