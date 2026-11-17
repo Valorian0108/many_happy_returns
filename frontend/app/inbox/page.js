@@ -214,7 +214,7 @@ export default function Inbox() {
             <p className="shop-note">Opening your mailbox.</p>
           ) : incoming.length === 0 ? (
             <>
-              <p className="shop-note">The pickup counter is empty. Awkward.</p>
+              <p className="shop-note">Nothing is waiting for you. This is not a bug.</p>
               <GetDemoStocks onDone={balances.refetch} />
             </>
           ) : (
@@ -284,6 +284,11 @@ export default function Inbox() {
                   {g.status === 2 ? (
                     <div className="code-note">
                       {claimSentence(g.refusalReason, g, false)}
+                    </div>
+                  ) : null}
+                  {g.status === 3 ? (
+                    <div className="code-note">
+                      Returned. Ownership is not a feeling, it&apos;s a fact.
                     </div>
                   ) : null}
                 </EnvelopeCard>

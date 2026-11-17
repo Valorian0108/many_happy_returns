@@ -168,7 +168,7 @@ export default function Sent() {
             <p className="shop-note">Opening your receipts.</p>
           ) : sentGifts.length === 0 ? (
             <p className="shop-note">
-              No gift has left the shop with your name on it yet.{" "}
+              You have sent zero gifts. Impressive, in its own way.{" "}
               <Link href="/send" className="door-word">
                 send a gift
               </Link>
@@ -196,9 +196,14 @@ export default function Sent() {
                       {claimSentence(g.refusalReason, g, false)}
                     </div>
                   ) : null}
+                  {g.status === 3 ? (
+                    <div className="code-note">
+                      Returned. Ownership is not a feeling, it&apos;s a fact.
+                    </div>
+                  ) : null}
                   {expiredPending ? (
                     <div className="code-note">
-                      This gift expired unclaimed. You may be able to take the stocks back.
+                      Nobody claimed it. It came back. This is the whole system working.
                     </div>
                   ) : null}
                   {canRefund ? (

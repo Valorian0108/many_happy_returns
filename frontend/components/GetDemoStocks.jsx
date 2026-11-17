@@ -81,10 +81,7 @@ export default function GetDemoStocks({ onDone }) {
 
   return (
     <div className="demo-drip">
-      <p className="shop-note">
-        The shopkeeper keeps a pile of demo stocks behind the counter. Take a
-        small bag of each, once a day.
-      </p>
+      <p className="shop-note">One free bag per day. Asking twice does not work.</p>
       <Button
         size="wide"
         disabled={!allowed || busy || loading}

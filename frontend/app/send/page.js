@@ -427,7 +427,7 @@ function SendScreen() {
                 id="f-message"
                 className="input"
                 rows={4}
-                placeholder="Say something nice. Or something else. They read this when they open it."
+                placeholder="280 characters. Choose wisely, or don't, you have 280 characters either way."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 onBlur={() => setTouched((t) => ({ ...t, message: true }))}

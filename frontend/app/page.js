@@ -169,7 +169,7 @@ export default function Home() {
           ) : held.length === 0 ? (
             <>
               <p className="shop-note">
-                Your bag is empty. Gifts that arrive land here.{" "}
+                Empty bag. Technically still a bag. Gifts that arrive land here.{" "}
                 <Link href="/inbox" className="door-word">
                   open your inbox
                 </Link>
@@ -204,7 +204,9 @@ export default function Home() {
           {!viewAddress ? (
             <p className="shop-note">Connect your wallet to see gifts waiting for you.</p>
           ) : incoming.length === 0 ? (
-            <p className="shop-note">Nothing at the pickup counter yet.</p>
+            <p className="shop-note">
+              Nothing is waiting for you. This is not a bug.
+            </p>
           ) : (
             incoming.map((g) => {
               const stock = stockByAddress(g.stockToken);
@@ -243,7 +245,7 @@ export default function Home() {
             <p className="shop-note">Connect your wallet to see the gifts you have sent.</p>
           ) : sentGifts.length === 0 ? (
             <p className="shop-note">
-              No gift has left the shop with your name on it yet.{" "}
+              You have sent zero gifts. Impressive, in its own way.{" "}
               <Link href="/send" className="door-word">
                 send a gift
               </Link>

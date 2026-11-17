@@ -61,7 +61,7 @@ export function claimSentence(code, gift, userBlocked) {
     case 1:
       return "This gift is no longer available.";
     case 2:
-      return `This gift unlocks on ${formatDate(gift?.unlockDate)}.`;
+      return "It opens on the date it opens on.";
     case 3:
       return `This gift expired on ${formatDate(gift?.expiryDate)}.`;
     case 5:
