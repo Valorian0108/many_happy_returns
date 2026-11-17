@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>final five, stylized</title>
+<style>
+  body { margin: 0; background: #fcd9b8; font-family: system-ui, sans-serif; padding: 40px 44px; }
+  h2 { font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #0a6e68; margin: 0 0 18px; }
+  .row { display: flex; gap: 34px; align-items: flex-end; margin-bottom: 42px; flex-wrap: wrap; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .coin { position: relative; border-radius: 50%; background: #fffaf3; border: 4px solid #33221d; display: grid; place-items: center; overflow: hidden; }
+  .coin.s { width: 84px; height: 84px; }
+  .coin.l { width: 150px; height: 150px; }
+  .coin::after { content: ""; position: absolute; border-radius: 50%; border: 2px dashed rgba(51, 34, 29, .32); }
+  .coin.s::after { inset: 7px; }
+  .coin.l::after { inset: 12px; }
+  .coin img { position: relative; width: 78%; height: 78%; object-fit: contain; }
+  .bare { width: 150px; height: 150px; display: grid; place-items: center; }
+  .bare.s { width: 84px; height: 84px; }
+  .bare img { width: 100%; height: 100%; object-fit: contain; }
+  .lab { font-size: 11px; font-weight: 800; color: #33221d; letter-spacing: .06em; text-align: center; }
+</style>
+</head>
+<body>
+  <h2>the final five, library shapes locked to the shop palette</h2>
+  <div class="row">
+    <div class="cell"><div class="bare"><img src="../frontend/public/art/bag.png" alt=""></div><div class="lab">the bag<br>reference</div></div>
+    <div class="cell"><div class="coin l"><img src="../Assets/tokens-lib/robot-a-styl.svg" alt=""></div><div class="lab">NVDAc<br>robot</div></div>
+    <div class="cell"><div class="coin l"><img src="../Assets/tokens-lib/coin-a-styl.svg" alt=""></div><div class="lab">MSTRc<br>coin</div></div>
+    <div class="cell"><div class="coin l"><img src="../Assets/tokens-lib/apple-a-styl.svg" alt=""></div><div class="lab">AAPLc<br>apple</div></div>
+    <div class="cell"><div class="coin l"><img src="../Assets/tokens-lib/car-a-styl.svg" alt=""></div><div class="lab">TSLAc<br>car</div></div>
+    <div class="cell"><div class="coin l"><img src="../Assets/tokens-lib/cloud-b-styl.svg" alt=""></div><div class="lab">CRWVc<br>cloud</div></div>
+  </div>
+  <h2>same five at shelf size, 84px</h2>
+  <div class="row">
+    <div class="cell"><div class="bare s"><img src="../frontend/public/art/bag.png" alt=""></div><div class="lab">bag</div></div>
+    <div class="cell"><div class="coin s"><img src="../Assets/tokens-lib/robot-a-styl.svg" alt=""></div><div class="lab">NVDAc</div></div>
+    <div class="cell"><div class="coin s"><img src="../Assets/tokens-lib/coin-a-styl.svg" alt=""></div><div class="lab">MSTRc</div></div>
+    <div class="cell"><div class="coin s"><img src="../Assets/tokens-lib/apple-a-styl.svg" alt=""></div><div class="lab">AAPLc</div></div>
+    <div class="cell"><div class="coin s"><img src="../Assets/tokens-lib/car-a-styl.svg" alt=""></div><div class="lab">TSLAc</div></div>
+    <div class="cell"><div class="coin s"><img src="../Assets/tokens-lib/cloud-b-styl.svg" alt=""></div><div class="lab">CRWVc</div></div>
+  </div>
+</body>
+</html>

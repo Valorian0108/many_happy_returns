@@ -14,27 +14,37 @@ const Jimp = require("jimp");
 const ImageTracer = require("imagetracerjs");
 const fs = require("fs");
 
-// The locked shop palette plus the derived tones the badge frames use, plus
-// the per-character brand accents. White is first so the background lands on
-// it and can be stripped after tracing.
+// The locked shop palette: the globals.css tokens plus the derived tones the
+// badge frames use. White is first so the background lands on it and can be
+// stripped after tracing. Nothing else is allowed in: the tracer snaps every
+// pixel of any source art to one of these, and that snap is the whole
+// stylization step. Note imagetracerjs reads a custom palette only from `pal`
+// as rgba objects; a hex array under `palette` is silently ignored and the
+// tracer falls back to sampling the source colours, which is the bug that let
+// stock-site blues and limes survive an earlier run.
 const PALETTE = [
   "#ffffff",
-  "#33221d",
   "#fffaf3",
   "#e8dccb",
   "#fcd9b8",
+  "#f0cfa9",
   "#ffd35c",
   "#ffb703",
-  "#f7931a",
   "#d97e0f",
-  "#76b900",
-  "#0a6e68",
-  "#12867e",
+  "#ff6700",
   "#e4572e",
   "#c9401f",
-  "#8b7cf6",
+  "#0a6e68",
+  "#12867e",
   "#7a5c4d",
+  "#33221d",
 ];
+const PAL_RGBA = PALETTE.map((hex) => ({
+  r: parseInt(hex.slice(1, 3), 16),
+  g: parseInt(hex.slice(3, 5), 16),
+  b: parseInt(hex.slice(5, 7), 16),
+  a: 255,
+}));
 
 async function main() {
   const [inPath, outPath, cropPct, fitUnits] = process.argv.slice(2);
@@ -43,6 +53,20 @@ async function main() {
     process.exit(1);
   }
   const img = await Jimp.read(inPath);
+
+  // Library PNGs arrive with a transparent background. Flatten it to opaque
+  // white first, or the tracer reads the empty alpha as its own colour and
+  // holes appear inside the character. Generated drafts are opaque, so this
+  // changes nothing for them.
+  const ba = img.bitmap;
+  for (let i = 3; i < ba.data.length; i += 4) {
+    if (ba.data[i] < 128) {
+      ba.data[i - 3] = 255;
+      ba.data[i - 2] = 255;
+      ba.data[i - 1] = 255;
+      ba.data[i] = 255;
+    }
+  }
 
   // Kill the background first. The free model never paints pure white, so a
   // plain white strip would leave a pale rectangle behind the character. A
@@ -99,9 +123,10 @@ async function main() {
   const svg = ImageTracer.imagedataToSVG(
     { width: b.width, height: b.height, data: b.data },
     {
-      colorsampling: false,
-      palette: PALETTE,
+      colorsampling: 0,
+      pal: PAL_RGBA,
       numberofcolors: PALETTE.length,
+      colorquantcycles: 1,
       blurradius: 0,
       ltres: 2,
       qtres: 1,
