@@ -13,6 +13,9 @@ import { formatAmount } from "@/lib/format";
 // on show are always different from each other and rotate through the whole
 // pool instead of rerolling at random. A pool change rebuilds the queue, so a
 // newly listed stock joins the rotation and its art shows up on the plank.
+// Each slot carries its coin, its own short board and its label stack, so the
+// phone can set the four slots two by two while the desktop plank stays one
+// long board laid across the row.
 const SLOTS = 4;
 const KEY_QUEUE = "smx.shelf.queue";
 const KEY_CURSOR = "smx.shelf.cursor";
@@ -85,6 +88,7 @@ export default function HomeShelf({ balances, connected }) {
         {shown.map((sym) => {
           const stock = STOCKS.find((s) => s.symbol === sym);
           const art = tokenImage(sym);
+          const b = balances?.[sym];
           return (
             <div className="home-slot" key={sym}>
               <div className="home-coin">
@@ -94,6 +98,16 @@ export default function HomeShelf({ balances, connected }) {
                   <span className="home-letter">{stock?.letter}</span>
                 )}
               </div>
+              <div className="home-board" aria-hidden="true" />
+              <div className="home-meta">
+                <div className="home-sym">{sym}</div>
+                {connected ? (
+                  <div className="home-amt">{formatAmount(b?.raw, b?.multiplier)}</div>
+                ) : null}
+                <Link className="home-send" href={`/send?token=${sym}`}>
+                  send
+                </Link>
+              </div>
             </div>
           );
         })}
@@ -102,22 +116,6 @@ export default function HomeShelf({ balances, connected }) {
         <i className="l" />
         <i className="m" />
         <i className="r" />
-      </div>
-      <div className="home-labels">
-        {shown.map((sym) => {
-          const b = balances?.[sym];
-          return (
-            <div key={sym}>
-              <div className="home-sym">{sym}</div>
-              {connected ? (
-                <div className="home-amt">{formatAmount(b?.raw, b?.multiplier)}</div>
-              ) : null}
-              <Link className="home-send" href={`/send?token=${sym}`}>
-                send
-              </Link>
-            </div>
-          );
-        })}
       </div>
     </section>
   );

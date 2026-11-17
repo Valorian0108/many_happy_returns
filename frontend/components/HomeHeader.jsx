@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAccount, useDisconnect } from "wagmi";
 import { useConnectModal } from "@rainbow-me/rainbowkit";
+import { Home as HomeIcon, Send as SendIcon, Inbox as InboxIcon, ReceiptText } from "lucide-react";
 
 import Doorbell from "@/components/Doorbell";
 import useIncomingGifts from "@/lib/useIncomingGifts";
@@ -12,12 +13,14 @@ import { shortAddress } from "@/lib/format";
 // The Home header: the sign hangs from two wires, the page links are pinned
 // tags, the wallet is a small tag under them. Same links and same live count
 // as the other pages' top bar, so nothing about navigation changes; only the
-// furniture does. The doorbell hangs here too, so Home still rings.
+// furniture does. The doorbell hangs here too, so Home still rings. On a
+// phone the pinned tags retire and the same four doors move into a bottom
+// tab bar, sketch D: same room, app navigation.
 const LINKS = [
-  { href: "/", label: "home" },
-  { href: "/send", label: "send a gift" },
-  { href: "/inbox", label: "inbox" },
-  { href: "/sent", label: "sent" },
+  { href: "/", label: "home", tab: "home", Icon: HomeIcon },
+  { href: "/send", label: "send a gift", tab: "send", Icon: SendIcon },
+  { href: "/inbox", label: "inbox", tab: "inbox", Icon: InboxIcon },
+  { href: "/sent", label: "sent", tab: "sent", Icon: ReceiptText },
 ];
 
 export default function HomeHeader({ devView }) {
@@ -96,6 +99,32 @@ export default function HomeHeader({ devView }) {
       </div>
 
       <Doorbell ids={ids} muted={pathname === "/inbox"} />
+
+      <nav className="home-tabbar" aria-label="Shop pages">
+        {LINKS.map((l) => {
+          const Icon = l.Icon;
+          const on = pathname === l.href;
+          return (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={on ? "on" : undefined}
+              aria-current={on ? "page" : undefined}
+            >
+              <Icon aria-hidden="true" />
+              <span>{l.tab}</span>
+              {l.href === "/inbox" && incoming.length > 0 && !on ? (
+                <span
+                  className="home-tab-count"
+                  aria-label={`${incoming.length} gifts waiting`}
+                >
+                  {incoming.length}
+                </span>
+              ) : null}
+            </Link>
+          );
+        })}
+      </nav>
     </header>
   );
 }

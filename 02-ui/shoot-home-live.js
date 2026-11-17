@@ -65,6 +65,9 @@ const OUT = "C:/Users/USER/ife/stocksmaxxing-build/02-ui/shots";
   }));
   console.log("mobile", JSON.stringify(mobInfo));
   await mob.screenshot({ path: path.join(OUT, "home-live-mobile.png"), fullPage: true });
+  await mob.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await mob.waitForTimeout(600);
+  await mob.screenshot({ path: path.join(OUT, "home-live-mobile-bottom.png") });
 
   console.log("errors:", errors.length ? errors : "none");
   await browser.close();

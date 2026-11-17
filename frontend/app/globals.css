@@ -1294,6 +1294,63 @@
     color: var(--ink);
   }
   .home-nav a.on .home-count { border-color: var(--surface); }
+  /* the bottom tab bar, phone only, sketch D: the same four doors as the
+     pinned tags but as app navigation under the thumb, fixed to the bottom
+     edge, orange rule over the open door, amber count on the inbox */
+  .home-tabbar {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: var(--surface);
+    border-top: 3px solid var(--ink);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .home-tabbar a {
+    position: relative;
+    flex: 1;
+    min-height: 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 9px 4px 10px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .home-tabbar a svg { width: 20px; height: 20px; }
+  .home-tabbar a:active { transform: translateY(1px); }
+  .home-tabbar a.on { color: var(--ink); }
+  .home-tabbar a.on::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 22%;
+    right: 22%;
+    height: 4px;
+    background: var(--orange);
+  }
+  .home-tab-count {
+    position: absolute;
+    top: 5px;
+    left: calc(50% + 6px);
+    min-width: 14px;
+    height: 14px;
+    padding: 0 2px;
+    display: grid;
+    place-items: center;
+    background: var(--amber);
+    border: 2px solid var(--ink);
+    font-size: 8px;
+    font-weight: 800;
+    color: var(--ink);
+  }
   .home-wallet-row {
     align-self: flex-end;
     display: flex;
@@ -1662,14 +1719,16 @@
   .home-bag-btn:disabled { cursor: not-allowed; }
 
   /* the plank and four equal coins */
-  .home-shelf { margin-top: 16px; }
+  .home-shelf { margin-top: 16px; position: relative; }
   .home-coins {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    align-items: end;
-    height: 84px;
+    align-items: start;
   }
-  .home-slot { display: flex; justify-content: center; align-items: flex-end; }
+  .home-slot { display: flex; flex-direction: column; align-items: center; }
+  /* the per-slot board: only the phone wears it, the desktop keeps one long
+     plank laid across the row */
+  .home-board { display: none; }
   .home-coin {
     position: relative;
     width: 84px;
@@ -1699,7 +1758,10 @@
     transform: translateY(-3px);
   }
   .home-plank {
-    position: relative;
+    position: absolute;
+    top: 84px;
+    left: 0;
+    right: 0;
     height: 16px;
     background: var(--wood);
     border: 3px solid var(--ink);
@@ -1717,12 +1779,7 @@
   .home-plank i.l { left: 56px; }
   .home-plank i.r { right: 56px; }
   .home-plank i.m { left: 50%; margin-left: -14px; }
-  .home-labels {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding-top: 15px;
-    text-align: center;
-  }
+  .home-meta { padding-top: 31px; text-align: center; }
   .home-sym { font-size: 10px; font-weight: 800; line-height: 1.2; letter-spacing: 0.08em; }
   .home-amt {
     font-family: var(--font-heading);
@@ -1791,39 +1848,54 @@
     .home-counter { min-height: 320px; }
   }
   @media (max-width: 760px) {
-    /* the spread needs room; below this the tags gather back under the sign */
+    /* phone: sign and wallet share one row, the pinned tags retire into the
+       tab bar at the bottom, sketch D */
     .home-header {
-      flex-direction: column;
+      flex-direction: row;
       align-items: flex-start;
-      gap: 18px;
+      gap: 12px;
+      padding: 24px 16px 0;
     }
-    .home-right { align-items: flex-start; }
-    .home-nav { justify-content: flex-start; }
-    .home-wallet-row { align-self: flex-start; align-items: flex-start; }
+    .home-wire { top: -24px; height: 24px; }
+    .home-plate { padding: 8px 12px 9px; box-shadow: 4px 4px 0 var(--ink); }
+    .home-brand { font-size: 17px; gap: 7px; }
+    .home-star { width: 8px; height: 8px; }
+    .home-brand-sub { font-size: 7px; margin-top: 3px; }
+    .home-right { flex: 0 0 auto; align-items: flex-end; gap: 8px; }
+    .home-nav { display: none; }
+    .home-wallet-row { align-self: flex-end; align-items: flex-end; }
+    .home-tabbar { display: flex; }
+    /* the floor grows under the tab bar so the bar always lands on floor
+       colour, never on a bare band of field */
+    .home-floor { padding-bottom: 96px; }
   }
   @media (max-width: 640px) {
-    .home-header { padding: 26px 20px 0; }
-    .home-main { width: calc(100% - 32px); }
+    .home-header { padding: 22px 14px 0; }
+    .home-main { width: calc(100% - 28px); }
     .home-counter h1 { font-size: 30px; max-width: none; }
     .home-counter-body { padding: 30px 22px 20px; }
     .home-sill { padding: 0 22px; }
-    /* the banner stacks: message row, then the door row under a tear line */
-    .home-banner { flex-direction: column; height: auto; }
-    .home-banner-main { padding: 10px 14px; }
-    .home-banner-stub {
-      border-left: none;
-      border-top: 2px dashed var(--ink);
-      padding: 8px 14px;
+    /* the banner stays one row: message left, door word right */
+    .home-banner-yo { font-size: 12px; white-space: normal; line-height: 1.25; }
+    .home-banner-main { padding: 10px 12px; }
+    .home-banner-stub a { font-size: 11px; }
+    /* the shelf goes two by two, each coin standing on its own board */
+    .home-coins { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+    .home-plank { display: none; }
+    .home-board {
+      display: block;
+      width: 108px;
+      height: 12px;
+      margin-top: -3px;
+      background: var(--wood);
+      border: 3px solid var(--ink);
+      border-bottom-width: 4px;
     }
-    /* four coins still stand in one row on the plank; the labels shrink */
-    .home-coins,
-    .home-labels {
-      grid-template-columns: repeat(4, 1fr);
-      row-gap: 0;
-    }
+    .home-meta { padding-top: 9px; }
     .home-sym { font-size: 9px; }
     .home-amt { font-size: 16px; }
-    .home-floor { padding: 20px 20px 24px; }
+    .home-send { padding: 8px 12px; }
+    .home-floor { padding: 20px 20px 96px; }
   }
 }
 
