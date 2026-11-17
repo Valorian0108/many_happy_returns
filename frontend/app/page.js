@@ -4,12 +4,12 @@ import { useMemo } from "react";
 import Link from "next/link";
 import { useAccount, useReadContract, useReadContracts } from "wagmi";
 
-import TopBar from "@/components/TopBar";
-import GetDemoStocks from "@/components/GetDemoStocks";
+import HomeHeader from "@/components/HomeHeader";
+import HomeShelf from "@/components/HomeShelf";
+import BagFaucet from "@/components/BagFaucet";
 import NetworkNote from "@/components/NetworkNote";
-import StockTile from "@/components/StockTile";
-import GiftRow from "@/components/GiftRow";
-import { STOCKS, stockByAddress } from "@/lib/tokens";
+import { stockByAddress } from "@/lib/tokens";
+import { tokenImage } from "@/lib/tokenImages";
 import { giftEscrowAbi } from "@/lib/abi";
 import { escrowAddress } from "@/lib/chain";
 import useDevView from "@/lib/useDevView";
@@ -18,15 +18,16 @@ import useChainNow from "@/lib/useChainNow";
 import { POLL_MS } from "@/lib/useIncomingGifts";
 import {
   shortAddress,
-  formatDate,
   formatAmount,
   statusBadge,
 } from "@/lib/format";
 
-// Home is the shop's notice board and nothing more. It reads your stocks and
-// your two gift lists, and every clickable thing on it is a door into the page
-// that owns the action: a tile's Send key into Send, a waiting row into Inbox,
-// a sent row into Sent. No key on this page touches the chain.
+// Home is the shop front and nothing more. The counter window holds the one
+// sentence and the door into Send; the rail holds the waiting ticket, the
+// last sent postcard and the bag on the wall; the plank holds four coins from
+// the rotating queue. Every clickable thing is a door into the page that owns
+// the action, except the bag, which is the demo stock tap. No key on this page
+// touches the chain but the bag.
 export default function Home() {
   const { address } = useAccount();
 
@@ -118,161 +119,197 @@ export default function Home() {
     [gifts, recvSet]
   );
 
-  // The shelf: only stocks you actually hold, biggest holding first, each
-  // wearing a size step by rank so the shelf reads as a bag rather than a
-  // grid of clones. Ties share a size. Empty stocks are simply not here.
-  const held = useMemo(() => {
-    if (!viewAddress) return [];
-    const list = STOCKS.map((s) => ({
-      stock: s,
-      raw: balances[s.symbol]?.raw ?? 0n,
-    }))
-      .filter((x) => x.raw > 0n)
-      .sort((a, b) => (a.raw > b.raw ? -1 : a.raw < b.raw ? 1 : 0));
-    let lastRaw = null;
-    let lastRank = 0;
-    return list.map((x, i) => {
-      const rank =
-        lastRaw !== null && x.raw === lastRaw
-          ? lastRank
-          : i < 1
-          ? 1
-          : i < 2
-          ? 2
-          : i < 3
-          ? 3
-          : 4;
-      lastRaw = x.raw;
-      lastRank = rank;
-      return { ...x, rank };
-    });
-  }, [balances, viewAddress]);
+  const firstWaiting = incoming[0] || null;
+  const waitingStock = firstWaiting ? stockByAddress(firstWaiting.stockToken) : null;
+  const waitingArt = waitingStock ? tokenImage(waitingStock.symbol) : null;
+
+  const lastSent = sentGifts[0] || null;
+  const lastSentStock = lastSent ? stockByAddress(lastSent.stockToken) : null;
+  const lastSentArt = lastSentStock ? tokenImage(lastSentStock.symbol) : null;
+  const lastSentReturned = lastSent ? lastSent.status === 3 : false;
+  const lastSentBadge = lastSent
+    ? statusBadge(lastSent.status, lastSent.expiryDate, now)
+    : null;
 
   return (
-    <>
-      <TopBar devView={devView} />
-      <div className="awning" aria-hidden="true" />
+    <div className="home-stage">
+      <HomeHeader devView={devView} />
       <NetworkNote />
 
-      <main className="wrap">
-        <section className="shop-section" aria-labelledby="stocks-h">
-          <div className="sec-head">
-            <div className="sec-kicker">aisle 01</div>
-            <h2 className="sec-title" id="stocks-h">
-              Your stocks
-            </h2>
-          </div>
-          {!viewAddress ? (
-            <p className="shop-note">
-              Connect your wallet to see your shelf.
-            </p>
-          ) : held.length === 0 ? (
-            <>
-              <p className="shop-note">
-                Empty bag. Technically still a bag. Gifts that arrive land here.{" "}
-                <Link href="/inbox" className="door-word">
-                  open your inbox
-                </Link>
-              </p>
-              <GetDemoStocks onDone={balances.refetch} />
-            </>
-          ) : (
-            <div className="shelf">
-              {held.map((h) => (
-                <StockTile
-                  key={h.stock.symbol}
-                  stock={h.stock}
-                  rank={h.rank}
-                  amountLabel={`${formatAmount(
-                    h.raw,
-                    balances[h.stock.symbol]?.multiplier
-                  )} shares`}
-                  canSend
-                />
-              ))}
+      <main className="home-main">
+        {incoming.length > 0 ? (
+          <div className="home-banner" role="status">
+            <div className="home-banner-main">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#33221d"
+                strokeWidth="2.3"
+                aria-hidden="true"
+              >
+                <path d="M3 6h18v12H3z" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              <span className="home-banner-yo">yo you got an incoming gift</span>
+              <span className="home-banner-count">{incoming.length}</span>
             </div>
-          )}
-        </section>
-
-        <section className="shop-section" aria-labelledby="inbox-h">
-          <div className="sec-head">
-            <div className="sec-kicker">aisle 02</div>
-            <h2 className="sec-title" id="inbox-h">
-              Gifts for you
-            </h2>
+            <div className="home-banner-stub">
+              <Link href="/inbox">open your inbox</Link>
+            </div>
           </div>
-          {!viewAddress ? (
-            <p className="shop-note">Connect your wallet to see gifts waiting for you.</p>
-          ) : incoming.length === 0 ? (
-            <p className="shop-note">
-              Nothing is waiting for you. This is not a bug.
-            </p>
-          ) : (
-            incoming.map((g) => {
-              const stock = stockByAddress(g.stockToken);
-              const mult = balances[stock?.symbol]?.multiplier;
-              const badge = statusBadge(g.status, g.expiryDate, now);
-              return (
-                <GiftRow
-                  key={String(g.giftId)}
-                  stock={stock}
-                  addressLine={`from ${shortAddress(g.sender)}`}
-                  message={
-                    g.message
-                      ? `"${g.message}"`
-                      : `${formatAmount(g.amount, mult)} ${stock?.symbol || ""}`
-                  }
-                  meta={`unlocks ${formatDate(g.unlockDate)} · expires ${formatDate(g.expiryDate)}`}
-                >
-                  <span className={`badge ${badge.className}`}>{badge.label}</span>
-                  <Link href="/inbox" className="door-word">
-                    open your inbox
-                  </Link>
-                </GiftRow>
-              );
-            })
-          )}
-        </section>
+        ) : null}
 
-        <section className="shop-section" aria-labelledby="sent-h">
-          <div className="sec-head">
-            <div className="sec-kicker">aisle 03</div>
-            <h2 className="sec-title" id="sent-h">
-              Gifts you sent
-            </h2>
-          </div>
-          {!viewAddress ? (
-            <p className="shop-note">Connect your wallet to see the gifts you have sent.</p>
-          ) : sentGifts.length === 0 ? (
-            <p className="shop-note">
-              You have sent zero gifts. Impressive, in its own way.{" "}
-              <Link href="/send" className="door-word">
-                send a gift
+        <div className="home-grid">
+          <section className="home-counter" aria-labelledby="home-hero">
+            <div className="home-counter-body">
+              <div className="home-kicker">the counter</div>
+              <h1 id="home-hero">Pick a stock. Tuck a note. Send it.</h1>
+              <Link className="home-key" href="/send">
+                Start a gift
               </Link>
-            </p>
-          ) : (
-            sentGifts.map((g) => {
-              const stock = stockByAddress(g.stockToken);
-              const mult = balances[stock?.symbol]?.multiplier;
-              const badge = statusBadge(g.status, g.expiryDate, now);
-              return (
-                <GiftRow
-                  key={String(g.giftId)}
-                  stock={stock}
-                  addressLine={`to ${shortAddress(g.recipient)}`}
-                  message={`${formatAmount(g.amount, mult)} ${stock?.symbol || ""}`}
-                  meta={g.message ? `"${g.message}"` : null}
-                >
-                  <span className={`badge ${badge.className}`}>{badge.label}</span>
-                  <Link href="/sent" className="door-word">
-                    see it in sent
-                  </Link>
-                </GiftRow>
-              );
-            })
-          )}
-        </section>
+            </div>
+            <div className="home-sill" aria-hidden="true">
+              <div className="home-step">
+                <b>01</b>
+                <span>pick a stock</span>
+              </div>
+              <div className="home-step">
+                <b>02</b>
+                <span>tuck a note</span>
+              </div>
+              <div className="home-step">
+                <b>03</b>
+                <span>send it</span>
+              </div>
+            </div>
+          </section>
+
+          <aside className="home-rail">
+            <div className="home-ticket-wrap">
+              <div className="home-ticket">
+                <div className="home-ticket-head">
+                  <span className="home-ticket-title">waiting for you</span>
+                  {incoming.length > 0 ? (
+                    <span className="home-ticket-badge">{incoming.length}</span>
+                  ) : null}
+                </div>
+                {firstWaiting ? (
+                  <>
+                    <div className="home-ticket-row">
+                      <div className="home-mini">
+                        {waitingArt ? (
+                          <img src={waitingArt} alt="" aria-hidden="true" />
+                        ) : (
+                          waitingStock?.letter
+                        )}
+                      </div>
+                      <div className="home-ticket-main">
+                        <div className="home-ticket-line">
+                          {formatAmount(
+                            firstWaiting.amount,
+                            balances[waitingStock?.symbol]?.multiplier
+                          )}{" "}
+                          {waitingStock?.symbol || ""}
+                        </div>
+                        <div className="home-ticket-meta">
+                          from {shortAddress(firstWaiting.sender)}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="home-ticket-stub">
+                      <Link href="/inbox">open it</Link>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="home-ticket-note">
+                      Nothing is waiting for you. This is not a bug.
+                    </p>
+                    <div className="home-ticket-stub">
+                      <Link href="/inbox">open your inbox</Link>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+
+            <article className="home-postcard">
+              {lastSent ? (
+                <>
+                  <div className="home-postcard-stamp">
+                    {String(lastSent.giftId)}
+                  </div>
+                  {lastSentReturned ? (
+                    <div className="home-postmark">
+                      <b>RETURNED</b>
+                      <span>no longer yours</span>
+                    </div>
+                  ) : (
+                    <div className="home-postmark">
+                      <b>{lastSentBadge.label.toUpperCase()}</b>
+                    </div>
+                  )}
+                  <div className="home-ticket-title">last sent</div>
+                  <div className="home-postcard-row">
+                    <div className="home-mini">
+                      {lastSentArt ? (
+                        <img src={lastSentArt} alt="" aria-hidden="true" />
+                      ) : (
+                        lastSentStock?.letter
+                      )}
+                    </div>
+                    <div className="home-ticket-main">
+                      <div className="home-ticket-line">
+                        {formatAmount(
+                          lastSent.amount,
+                          balances[lastSentStock?.symbol]?.multiplier
+                        )}{" "}
+                        {lastSentStock?.symbol || ""}
+                      </div>
+                      <div className="home-ticket-meta">
+                        to {shortAddress(lastSent.recipient)}
+                      </div>
+                      {lastSentReturned ? (
+                        <div className="home-postcard-note">Finders keepers.</div>
+                      ) : null}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="home-ticket-title">last sent</div>
+                  <p className="home-ticket-note">
+                    You have sent zero gifts. Impressive, in its own way.{" "}
+                    <Link href="/send" className="door-word">
+                      send a gift
+                    </Link>
+                  </p>
+                </>
+              )}
+            </article>
+
+            <BagFaucet onDone={balances.refetch} />
+          </aside>
+        </div>
+
+        <HomeShelf balances={balances} connected={Boolean(viewAddress)} />
+
+        {!viewAddress ? (
+          <p className="home-connect-note">Connect your wallet to see your shelf.</p>
+        ) : null}
       </main>
-    </>
+
+      <div className="home-floor">
+        <p className="home-foot">
+          These are demo stocks. They have never been worth anything and never
+          will be.
+        </p>
+        <div className="home-crate" aria-hidden="true">
+          DEMO
+        </div>
+      </div>
+    </div>
   );
 }

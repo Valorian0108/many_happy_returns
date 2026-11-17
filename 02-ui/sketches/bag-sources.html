@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bag sources</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  :root {
+    --field:#fcd9b8;
+    --surface:#fffaf3;
+    --ink:#33221d;
+    --ink-soft:#7a5c4d;
+    --teal:#0a6e68;
+    --amber:#ffb703;
+    --cherry:#e4572e;
+    --orange:#ff6700;
+    --font-heading:"Fredoka", ui-sans-serif, system-ui, sans-serif;
+    --font-body:"Nunito", ui-sans-serif, system-ui, sans-serif;
+  }
+  html, body { margin:0; background:#1b1715; color:var(--surface); font-family:var(--font-body); -webkit-font-smoothing:antialiased; }
+  .stage { display:flex; flex-direction:column; align-items:center; gap:30px; padding:30px 0 60px; }
+  .head { width:1040px; }
+  .head b { display:block; font-family:var(--font-heading); font-size:26px; font-weight:700; line-height:1.05; }
+  .head span { display:block; width:760px; color:#b9a596; font-size:13px; font-weight:700; line-height:1.6; margin-top:8px; }
+  .row { display:flex; gap:20px; align-items:stretch; }
+  .cand { width:245px; background:var(--surface); border:4px solid var(--ink); box-shadow:7px 7px 0 var(--ink); padding:22px 18px 18px; color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:16px; }
+  .iconbox { width:160px; height:160px; display:grid; place-items:center; background:var(--field); border:3px solid var(--ink); }
+  .iconbox img { display:block; max-width:132px; max-height:132px; }
+  .name { font-family:var(--font-heading); font-size:19px; font-weight:700; line-height:1; text-align:center; }
+  .lic { font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); text-align:center; line-height:1.4; }
+  .note { font-size:11px; font-weight:700; color:var(--ink-soft); text-align:center; line-height:1.4; margin-top:-6px; }
+
+  .place { width:880px; display:grid; grid-template-columns:1fr 1fr; gap:24px 24px; }
+  .bagcard { position:relative; height:114px; background:var(--surface); border:4px solid var(--ink); box-shadow:5px 5px 0 var(--ink); color:var(--ink); padding:14px 104px 12px 16px; display:flex; flex-direction:column; justify-content:center; }
+  .kicker { font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--teal); }
+  .bagline { font-size:12px; font-weight:700; line-height:1.35; margin-top:5px; }
+  .bag { position:absolute; right:14px; top:50%; transform:translateY(-50%); width:80px; height:80px; display:grid; place-items:center; }
+  .bag img { display:block; max-width:78px; max-height:78px; }
+  .statelabel { position:absolute; left:0; bottom:-22px; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#b9a596; }
+  .caption { width:880px; font-size:12px; font-weight:700; color:#b9a596; line-height:1.55; }
+  .caption b { color:var(--surface); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="head">
+    <b>Four bags with a body.</b>
+    <span>Every bag comes from an existing source. The licence sits under each name. The card below each one is 428 by 114 at full size.</span>
+  </div>
+
+  <div class="row">
+    <div class="cand">
+      <div class="iconbox"><img src="../../Assets/bags/oc_242722.png" alt="Tan leather handbag, public domain, Openclipart"></div>
+      <div class="name">Tan leather</div>
+      <div class="lic">Public domain<br>Openclipart 242722</div>
+      <div class="note">Shaded leather. Two handles. Wide body.</div>
+    </div>
+
+    <div class="cand">
+      <div class="iconbox"><img src="../../Assets/bags/oc_242480.png" alt="Red shoulder bag with buckle, public domain, Openclipart"></div>
+      <div class="name">Red shoulder bag</div>
+      <div class="lic">Public domain<br>Openclipart 242480</div>
+      <div class="note">Flap, buckle and strap. Shaded red leather.</div>
+    </div>
+
+    <div class="cand">
+      <div class="iconbox"><img src="../../Assets/bags/flaticon_9146487.png" alt="Red handbag with gold clasp, Aranagraphics on Flaticon"></div>
+      <div class="name">Red handbag</div>
+      <div class="lic">Flaticon free<br>credit Aranagraphics</div>
+      <div class="note">Bold ink outline. Flat fill. Gold handle and clasp.</div>
+    </div>
+
+    <div class="cand">
+      <div class="iconbox"><img src="../../Assets/bags/fluent_handbag_3d.png" alt="Tan handbag, Microsoft Fluent Emoji 3D"></div>
+      <div class="name">Tan 3D</div>
+      <div class="lic">MIT<br>Microsoft Fluent Emoji</div>
+      <div class="note">Soft render. Cream body, brown handle. No clasp.</div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div>
+      <div class="bagcard">
+        <div class="kicker">the shopkeeper's pile</div>
+        <div class="bagline">Click this bag once every day. Don't bother again after clicking once.</div>
+        <span class="bag"><img src="../../Assets/bags/oc_242722.png" alt=""></span>
+        <span class="statelabel">tan leather</span>
+      </div>
+    </div>
+    <div>
+      <div class="bagcard">
+        <div class="kicker">the shopkeeper's pile</div>
+        <div class="bagline">Click this bag once every day. Don't bother again after clicking once.</div>
+        <span class="bag"><img src="../../Assets/bags/oc_242480.png" alt=""></span>
+        <span class="statelabel">red shoulder bag</span>
+      </div>
+    </div>
+    <div>
+      <div class="bagcard">
+        <div class="kicker">the shopkeeper's pile</div>
+        <div class="bagline">Click this bag once every day. Don't bother again after clicking once.</div>
+        <span class="bag"><img src="../../Assets/bags/flaticon_9146487.png" alt=""></span>
+        <span class="statelabel">red handbag</span>
+      </div>
+    </div>
+    <div>
+      <div class="bagcard">
+        <div class="kicker">the shopkeeper's pile</div>
+        <div class="bagline">Click this bag once every day. Don't bother again after clicking once.</div>
+        <span class="bag"><img src="../../Assets/bags/fluent_handbag_3d.png" alt=""></span>
+        <span class="statelabel">tan 3D</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="caption">Four existing bags, shown at page size. The text does not change. The bag is the button. <b>Which one should I use?</b></div>
+</div>
+</body>
+</html>

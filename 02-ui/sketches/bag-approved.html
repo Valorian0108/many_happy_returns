@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bag, approved</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  :root {
+    --field:#fcd9b8;
+    --surface:#fffaf3;
+    --ink:#33221d;
+    --ink-soft:#7a5c4d;
+    --teal:#0a6e68;
+    --amber:#ffb703;
+    --cherry:#e4572e;
+    --orange:#ff6700;
+    --font-heading:"Fredoka", ui-sans-serif, system-ui, sans-serif;
+    --font-body:"Nunito", ui-sans-serif, system-ui, sans-serif;
+  }
+  html, body { margin:0; background:#1b1715; color:var(--surface); font-family:var(--font-body); -webkit-font-smoothing:antialiased; }
+  .stage { display:flex; flex-direction:column; align-items:center; gap:30px; padding:30px 0 60px; }
+  .head { width:880px; }
+  .head b { display:block; font-family:var(--font-heading); font-size:26px; font-weight:700; line-height:1.05; }
+  .head span { display:block; width:640px; color:#b9a596; font-size:13px; font-weight:700; line-height:1.6; margin-top:8px; }
+
+  .sizes { display:flex; align-items:flex-end; gap:28px; padding:24px 30px; background:var(--surface); border:4px solid var(--ink); box-shadow:7px 7px 0 var(--ink); }
+  .sizes figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .sizes img { display:block; }
+  .sizes figcaption { font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); }
+
+  .place { width:880px; display:grid; grid-template-columns:1fr 1fr; gap:24px 24px; }
+  .bagcard { position:relative; height:114px; background:var(--surface); border:4px solid var(--ink); box-shadow:5px 5px 0 var(--ink); color:var(--ink); padding:14px 104px 12px 16px; display:flex; flex-direction:column; justify-content:center; }
+  .kicker { font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--teal); }
+  .bagline { font-size:12px; font-weight:700; line-height:1.35; margin-top:5px; }
+  .bag { position:absolute; right:14px; top:50%; transform:translateY(-50%); width:80px; height:80px; display:grid; place-items:center; }
+  .bag img { display:block; width:80px; height:80px; }
+  .statelabel { position:absolute; left:0; bottom:-22px; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#b9a596; }
+  .caption { width:880px; font-size:12px; font-weight:700; color:#b9a596; line-height:1.55; }
+  .caption b { color:var(--surface); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="head">
+    <b>This one.</b>
+    <span>The warm leather, the ink outline and the gold buckle stay exactly as they are.</span>
+  </div>
+
+  <div class="sizes">
+    <figure><img src="../../Assets/bags/picks/9346658.png" width="200" height="200" alt="The handbag"><figcaption>200</figcaption></figure>
+    <figure><img src="../../Assets/bags/picks/9346658.png" width="96" height="96" alt=""><figcaption>96</figcaption></figure>
+    <figure><img src="../../Assets/bags/picks/9346658.png" width="80" height="80" alt=""><figcaption>80</figcaption></figure>
+    <figure><img src="../../Assets/bags/picks/9346658.png" width="56" height="56" alt=""><figcaption>56</figcaption></figure>
+    <figure><img src="../../Assets/bags/picks/9346658.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+  </div>
+
+  <div class="place">
+    <div>
+      <div class="bagcard">
+        <div class="kicker">the shopkeeper's pile</div>
+        <div class="bagline">Click this bag once every day. Don't bother again after clicking once.</div>
+        <span class="bag"><img src="../../Assets/bags/picks/9346658.png" alt=""></span>
+        <span class="statelabel">first click</span>
+      </div>
+    </div>
+    <div>
+      <div class="bagcard">
+        <div class="kicker">the shopkeeper's pile</div>
+        <div class="bagline">Hey! nothing for you</div>
+        <span class="bag"><img src="../../Assets/bags/picks/9346658.png" alt=""></span>
+        <span class="statelabel">second click, same day</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="caption">The card is 428 by 114. Text left, bag right, bag is the button. <b>The bag holds up at 80. It still reads at 32.</b></div>
+</div>
+</body>
+</html>
