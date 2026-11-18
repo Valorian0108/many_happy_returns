@@ -6,6 +6,7 @@ import { useAccount, useReadContract, useReadContracts } from "wagmi";
 
 import HomeHeader from "@/components/HomeHeader";
 import HomeShelf from "@/components/HomeShelf";
+import HeroStill from "@/components/HeroStill";
 import BagFaucet from "@/components/BagFaucet";
 import NetworkNote from "@/components/NetworkNote";
 import { stockByAddress } from "@/lib/tokens";
@@ -166,6 +167,7 @@ export default function Home() {
             <div className="home-counter-body">
               <div className="home-kicker">the counter</div>
               <h1 id="home-hero">Pick a stock. Tuck a note. Send it.</h1>
+              <HeroStill />
               <Link className="home-key" href="/send">
                 Start a gift
               </Link>

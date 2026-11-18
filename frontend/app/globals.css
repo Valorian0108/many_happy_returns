@@ -1484,6 +1484,8 @@
     flex-direction: column;
   }
   .home-counter-body {
+    position: relative;
+    container-type: inline-size;
     flex: 1;
     padding: 46px 40px 26px;
     display: flex;
@@ -1549,6 +1551,117 @@
     font-weight: 800;
     color: var(--surface);
     margin-top: 2px;
+  }
+
+  /* the counter's still life: an envelope with a one-line note tucked in, a
+     stock token with its ticker leaning on the corner, and a stamp with a
+     diamond. It fills the empty right half of the card and rests its bottom
+     edge on the teal counter strip. Hidden when the card narrows enough that
+     the headline would crowd it. */
+  .hero-still {
+    display: none;
+    position: absolute;
+    right: 22px;
+    bottom: 2px;
+    width: 290px;
+    height: 190px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  @container (min-width: 530px) {
+    .hero-still { display: block; }
+  }
+
+  .hero-note {
+    position: absolute;
+    left: 33px;
+    top: 28px;
+    width: 224px;
+    padding: 9px 12px 26px;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: var(--font-hand);
+    font-size: 18px;
+    line-height: 1.2;
+    white-space: nowrap;
+    transform: rotate(-4deg);
+  }
+  .hero-env {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 290px;
+    height: 118px;
+    background: var(--surface);
+    border: 4px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    transform: rotate(-2deg);
+  }
+  .hero-env svg {
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: calc(100% - 6px);
+    height: 46px;
+    display: block;
+  }
+  .hero-env path {
+    fill: var(--surface);
+    stroke: var(--ink);
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+  }
+  .hero-stamp {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    width: 30px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: var(--amber);
+    border: 2px solid var(--ink);
+  }
+  .hero-stamp::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px dashed var(--ink);
+  }
+  .hero-stamp i {
+    width: 10px;
+    height: 10px;
+    background: var(--cherry);
+    transform: rotate(45deg);
+  }
+  .hero-token {
+    position: absolute;
+    left: 4px;
+    bottom: 0;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 4px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    display: grid;
+    place-items: center;
+    transform: rotate(-6deg);
+  }
+  .hero-token::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 2px dashed rgba(51, 34, 29, 0.32);
+  }
+  .hero-token b {
+    position: relative;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--ink);
   }
 
   .home-rail { display: flex; flex-direction: column; gap: 14px; }
