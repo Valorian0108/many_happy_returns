@@ -15,16 +15,15 @@ import { STOCKS } from "@/lib/tokens";
 
 // The bag on the wall is the demo stock tap. One press takes one fixed pile
 // of every stock in a single dripAll; the contract's cooldown then closes the
-// tap for a day. The line beside the bag is an answer to your click, never a
-// resting state of the tap: on load the first message always shows, even when
-// today's bag is already taken; after the first click lands it disappears;
-// clicking again while the tap is closed earns the second line, and only
-// then. The phase lives for this visit only, so a fresh load starts quiet
-// again. No wallet yet means the bag opens the connect dialog, because a
-// pile needs somewhere to land.
-const FIRST =
-  "Click this bag once every day. Don't bother again after clicking once.";
-const TWICE = "Hey! nothing for you";
+// tap for a day. The line beside the bag states what the tap is while it is
+// open, "Click once a day. A free demo stock, on the house.", and turns into
+// its used state, "Come back tomorrow.", the moment today's pile is gone,
+// whether it was taken this visit or before it. Clicking a closed tap repeats
+// the used line in cherry, so a second click still answers. While a drip is
+// in flight the line narrates the wallet and the wait. No wallet yet means
+// the bag opens the connect dialog, because a pile needs somewhere to land.
+const FIRST = "Click once a day. A free demo stock, on the house.";
+const USED = "Come back tomorrow.";
 
 export default function BagFaucet({ onDone }) {
   const { address, isConnected } = useAccount();
@@ -82,11 +81,9 @@ export default function BagFaucet({ onDone }) {
     ? isPending
       ? "Check your wallet"
       : "Stocks on the way"
-    : phase === "shoo"
-      ? TWICE
-      : phase === "done"
-        ? ""
-        : FIRST;
+    : closed
+      ? USED
+      : FIRST;
 
   const dead = busy || loading;
 

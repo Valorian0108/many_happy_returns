@@ -19,13 +19,16 @@ export function formatDate(unixSeconds) {
 }
 
 // Raw units are 8-decimals. The multiplier only changes the display, never the
-// stored amount. Read it live per token; never assume 1e18.
+// stored amount. Read it live per token; never assume 1e18. Display rounds to
+// four decimals: truncating here showed a clean 2 shares as 1.9999 whenever
+// the live multiplier sat a hair off 1e18.
 export function formatAmount(raw, multiplier) {
   if (raw == null) return "0";
   const mult = multiplier == null ? ONE : BigInt(multiplier);
   const adjusted = (BigInt(raw) * mult) / ONE;
-  const whole = adjusted / BASE;
-  const frac = adjusted % BASE;
+  const rounded = ((adjusted + 5000n) / 10000n) * 10000n;
+  const whole = rounded / BASE;
+  const frac = rounded % BASE;
   let fracStr = frac.toString().padStart(8, "0").replace(/0+$/, "");
   fracStr = fracStr.slice(0, 4).replace(/0+$/, "");
   return fracStr ? `${whole}.${fracStr}` : whole.toString();

@@ -48,8 +48,13 @@ export default function Inbox() {
   const [lastAction, setLastAction] = useState(null);
   // The claim modal: which gift's room is open, as a snapshot taken when the
   // door opened, plus a refusal sentence if the chain refused the attempt.
+  // claimResult carries the outcome of the attempt made from this room:
+  // "ok" runs the unwrap show, "refused" and "error" settle the box back to
+  // sealed. The room stays open on success now, because the unwrap is the
+  // feedback.
   const [open, setOpen] = useState(null);
   const [refusal, setRefusal] = useState(null);
+  const [claimResult, setClaimResult] = useState(null);
 
   useEffect(() => {
     if (!toast) return;
@@ -122,6 +127,7 @@ export default function Inbox() {
     if (!actionsEnabled) return;
     try {
       setLastAction({ giftId: String(giftId) });
+      setClaimResult(null);
       const hash = await writeContractAsync({
         address: escrowAddress,
         abi: giftEscrowAbi,
@@ -130,7 +136,9 @@ export default function Inbox() {
       });
       setTxHash(hash);
     } catch {
-      setToast({ type: "error", text: friendlyError() });
+      // Rejected signature or a chain that would not take it: the box in the
+      // room settles back to sealed with its plain line, so no toast here.
+      setClaimResult("error");
     }
   }
 
@@ -154,19 +162,27 @@ export default function Inbox() {
       }
     }
 
-    // Success is silent and closes the room: the envelope opening in the list
-    // behind it is the feedback. A refusal keeps its sentence inside the modal
-    // when the room is still open on that gift, and falls back to the toast
-    // only if the room was already closed.
-    if (lastAction && refused) {
-      const text =
-        "This gift can't be claimed right now. The sender may be able to get the stocks back.";
-      if (open && open.id === lastAction.giftId) setRefusal(text);
-      else setToast({ type: "error", text });
-    }
-    if (lastAction && !refused) {
-      setOpen(null);
-      setRefusal(null);
+    // Success keeps the room open: the unwrap show inside the modal is the
+    // feedback now, and the envelope opening in the list behind it plays at
+    // the same time. A refusal keeps its sentence inside the modal when the
+    // room is still open on that gift, and falls back to the toast only if
+    // the room was already closed.
+    if (lastAction) {
+      const roomOpen = open && open.id === lastAction.giftId;
+      if (receipt.status === "success" && !refused) {
+        setClaimResult("ok");
+        setRefusal(null);
+      } else {
+        const text = refused
+          ? "This gift can't be claimed right now. The sender may be able to get the stocks back."
+          : friendlyError();
+        if (roomOpen) {
+          if (refused) setRefusal(text);
+          setClaimResult("refused");
+        } else {
+          setToast({ type: "error", text });
+        }
+      }
     }
     setTxHash(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -241,6 +257,7 @@ export default function Inbox() {
                     variant={allowed ? "default" : "plain"}
                     onClick={() => {
                       setRefusal(null);
+                      setClaimResult(null);
                       setOpen({ id: String(g.giftId), gift: g, allowed, code });
                     }}
                     disabled={!allowed}
@@ -307,12 +324,21 @@ export default function Inbox() {
           code={openCode}
           userBlocked={userBlocked}
           devView={Boolean(devView)}
-          busy={Boolean(txHash)}
+          claimState={
+            claimResult
+              ? claimResult === "ok"
+                ? "confirmed"
+                : "failed"
+              : txHash
+                ? "pending"
+                : "idle"
+          }
           refusal={refusal}
           onOpenIt={() => claim(open.gift.giftId)}
           onClose={() => {
             setOpen(null);
             setRefusal(null);
+            setClaimResult(null);
           }}
         />
       ) : null}

@@ -1,6 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import EnvelopeCard from "@/components/EnvelopeCard";
+import UnwrapBox from "@/components/UnwrapBox";
 import { Button } from "@/components/ui/button";
 import {
   shortAddress,
@@ -9,12 +10,21 @@ import {
   claimSentence,
 } from "@/lib/format";
 
-// The claim modal: the room where the envelope opens. It shows the same
-// sealed envelope the list shows, says in plain words where the stocks sit
-// until they are opened, and carries exactly one acting key. In preview the
-// room still opens so the story can be seen, but the key stays greyed out.
-// Success closes the room and says nothing: the envelope opening in the list
-// behind it is the feedback. A refusal keeps its sentence in here.
+// The claim modal: the room where the envelope opens. Before the claim it
+// shows the same sealed envelope the list shows, says in plain words where
+// the stocks sit until they are opened, and carries exactly one acting key.
+// In preview the room still opens so the story can be seen, but the key
+// stays greyed out.
+//
+// Once the claim starts the room becomes the unwrap. claimState drives it:
+// pending keeps the box sealed and wobbling for as long as the chain takes,
+// confirmed lifts the lid and reveals with the postmark last, and a rejected
+// or refused claim settles the box back to sealed with a plain line. The
+// whole show after the confirm is under two seconds; a skip key sits in the
+// corner while the lid is lifting for people who have seen it before, and
+// reduced motion jumps straight to the reveal.
+const OPENING_MS = 900;
+
 export default function ClaimModal({
   gift,
   stock,
@@ -23,29 +33,63 @@ export default function ClaimModal({
   code,
   userBlocked,
   devView,
-  busy,
+  claimState = "idle",
   refusal,
   onOpenIt,
   onClose,
 }) {
   const cardRef = useRef(null);
+  const [stage, setStage] = useState("sealed");
+
+  const pending = claimState === "pending";
+  const show = claimState !== "idle";
+  const failed = claimState === "failed";
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === "Escape" && !busy) onClose();
+      if (e.key === "Escape" && !pending) onClose();
     };
     window.addEventListener("keydown", onKey);
     cardRef.current?.focus();
     return () => window.removeEventListener("keydown", onKey);
-  }, [busy, onClose]);
+  }, [pending, onClose]);
 
-  const canAct = allowed && !devView && !busy;
+  // The show: sealed and wobbling while the claim is in flight, then opening
+  // into reveal once it lands. Reduced motion skips straight to the reveal.
+  useEffect(() => {
+    if (claimState === "pending") {
+      setStage("sealed");
+      return undefined;
+    }
+    if (claimState === "failed") {
+      setStage("sealed");
+      return undefined;
+    }
+    if (claimState === "confirmed") {
+      const reduced =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        setStage("reveal");
+        return undefined;
+      }
+      setStage("opening");
+      const t = setTimeout(() => setStage("reveal"), OPENING_MS);
+      return () => clearTimeout(t);
+    }
+    setStage("sealed");
+    return undefined;
+  }, [claimState]);
+
+  const canAct = allowed && !devView && !pending;
+  const amount = formatAmount(gift.amount, multiplier);
+  const today = formatDate(Math.floor(Date.now() / 1000));
 
   return (
     <div
       className="modal-overlay"
       onClick={() => {
-        if (!busy) onClose();
+        if (!pending) onClose();
       }}
     >
       <div
@@ -57,42 +101,98 @@ export default function ClaimModal({
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
       >
+        {stage === "opening" ? (
+          <button type="button" className="modal-skip" onClick={() => setStage("reveal")}>
+            skip
+          </button>
+        ) : null}
+
         <div className="sec-kicker">the moment</div>
         <h2 className="sec-title" id="claim-modal-h">
-          Open this gift
+          {stage === "reveal" ? "It's yours." : "Open this gift"}
         </h2>
 
-        <EnvelopeCard
-          stock={stock}
-          open={false}
-          addressLine={`from ${shortAddress(gift.sender)}`}
-          message={gift.message ? `"${gift.message}"` : null}
-          meta={`unlocks ${formatDate(gift.unlockDate)} · expires ${formatDate(gift.expiryDate)}`}
-        />
+        {show ? (
+          <>
+            <div className="modal-unwrap">
+              <UnwrapBox
+                stage={stage}
+                pending={pending}
+                symbol={stock?.symbol || ""}
+                amount={amount}
+                note={gift.message || "for you."}
+                date={today}
+              />
+            </div>
+            <p
+              className={`modal-status${failed ? " bad" : ""}`}
+              role="status"
+              aria-live="polite"
+            >
+              {pending
+                ? "Opening it on the network. The box waits with you."
+                : failed
+                  ? (refusal || "Not opened yet. Try again.")
+                  : ""}
+            </p>
+          </>
+        ) : (
+          <>
+            <EnvelopeCard
+              stock={stock}
+              open={false}
+              addressLine={`from ${shortAddress(gift.sender)}`}
+              message={gift.message ? `"${gift.message}"` : null}
+              meta={`unlocks ${formatDate(gift.unlockDate)} · expires ${formatDate(gift.expiryDate)}`}
+            />
 
-        <div className="modal-amount">
-          Inside: {formatAmount(gift.amount, multiplier)} {stock?.symbol || ""}
-        </div>
-        <p className="modal-custody">
-          Right now the stocks sit in the shop&apos;s keeping box. Not in your
-          wallet and not in the sender&apos;s. When you open the envelope they
-          move straight to you.
-        </p>
+            <div className="modal-amount">
+              Inside: {amount} {stock?.symbol || ""}
+            </div>
+            <p className="modal-custody">
+              Right now the stocks sit in the shop&apos;s keeping box. Not in your
+              wallet and not in the sender&apos;s. When you open the envelope they
+              move straight to you.
+            </p>
 
-        {!allowed && code != null ? (
-          <p className="modal-reason">
-            {claimSentence(code, gift, Boolean(userBlocked))}
-          </p>
-        ) : null}
-        {refusal ? <p className="modal-reason">{refusal}</p> : null}
+            {!allowed && code != null ? (
+              <p className="modal-reason">
+                {claimSentence(code, gift, Boolean(userBlocked))}
+              </p>
+            ) : null}
+          </>
+        )}
+
+        {refusal && !show ? <p className="modal-reason">{refusal}</p> : null}
 
         <div className="modal-keys">
-          <Button variant="default" onClick={onOpenIt} disabled={!canAct}>
-            {busy ? "Opening" : "Open it"}
-          </Button>
-          <Button variant="plain" onClick={onClose} disabled={busy}>
-            Not now
-          </Button>
+          {!show ? (
+            <>
+              <Button variant="default" onClick={onOpenIt} disabled={!canAct}>
+                Open it
+              </Button>
+              <Button variant="plain" onClick={onClose}>
+                Not now
+              </Button>
+            </>
+          ) : pending ? (
+            <Button variant="default" disabled>
+              Opening it
+            </Button>
+          ) : failed ? (
+            <>
+              <Button variant="default" onClick={onOpenIt} disabled={!allowed || devView}>
+                Try again
+              </Button>
+              <Button variant="plain" onClick={onClose}>
+                Not now
+              </Button>
+            </>
+          ) : stage === "reveal" ? (
+            <Button variant="default" onClick={onClose}>
+              Done
+            </Button>
+          ) : null}
         </div>
       </div>
     </div>
