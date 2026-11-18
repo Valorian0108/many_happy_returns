@@ -1251,9 +1251,9 @@
   .home-nav {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
+    gap: 16px;
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: flex-end;
   }
   .home-nav a {
     position: relative;
@@ -1382,16 +1382,20 @@
   .home-disconnect {
     background: none;
     border: none;
+    border-left: 2px solid var(--ink);
     cursor: pointer;
     font-family: var(--font-sans);
     font-size: 10px;
     font-weight: 800;
-    color: var(--ink-soft);
+    color: var(--ink);
     text-decoration: underline;
     text-decoration-color: var(--cherry);
     text-decoration-thickness: 2px;
     text-underline-offset: 2px;
-    padding: 0 4px;
+    padding: 0 0 0 8px;
+    margin-left: 1px;
+    line-height: 1.1;
+    flex: none;
   }
   .home-disconnect:hover { text-decoration-thickness: 3px; }
   .home-connect {
@@ -1864,6 +1868,27 @@
     .home-right { flex: 0 0 auto; align-items: flex-end; gap: 8px; }
     .home-nav { display: none; }
     .home-wallet-row { align-self: flex-end; align-items: flex-end; }
+    /* one account tag that stays narrow: a two-row grid, address on the
+       first line, disconnect under it inside the same border, so the tag
+       keeps the address width and the sign never gets squeezed */
+    .home-wallet {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: start;
+      align-items: center;
+      column-gap: 7px;
+      row-gap: 1px;
+      padding: 5px 9px;
+    }
+    .home-wallet i { grid-row: 1; }
+    .home-disconnect {
+      grid-column: 1 / -1;
+      border-left: none;
+      padding: 1px 0 0;
+      margin-left: 0;
+      font-size: 9px;
+      text-align: left;
+    }
     .home-tabbar { display: flex; }
     /* the floor grows under the tab bar so the bar always lands on floor
        colour, never on a bare band of field */

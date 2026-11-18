@@ -71,11 +71,9 @@ export default function HomeHeader({ devView }) {
 
         <div className="home-wallet-row">
           {shown ? (
-            <>
-              <div className="home-wallet">
-                <i aria-hidden="true" />
-                {shortAddress(shown)}
-              </div>
+            <div className="home-wallet">
+              <i aria-hidden="true" />
+              {shortAddress(shown)}
               {isConnected ? (
                 <button
                   type="button"
@@ -85,7 +83,7 @@ export default function HomeHeader({ devView }) {
                   disconnect
                 </button>
               ) : null}
-            </>
+            </div>
           ) : (
             <button
               type="button"
