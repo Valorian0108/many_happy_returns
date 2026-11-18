@@ -1866,13 +1866,15 @@
     border: 2px dashed rgba(51, 34, 29, 0.32);
   }
   .home-coin img { position: relative; width: 100%; height: 100%; display: block; }
-  .home-letter {
+  .home-ticker {
     position: relative;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 35px;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 14px;
     line-height: 1;
-    transform: translateY(-3px);
+    letter-spacing: 0.02em;
+    transform: translateY(-1px);
+    color: var(--ink);
   }
   .home-plank {
     position: absolute;

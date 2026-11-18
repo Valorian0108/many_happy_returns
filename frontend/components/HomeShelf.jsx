@@ -86,7 +86,6 @@ export default function HomeShelf({ balances, connected }) {
     <section className="home-shelf" aria-label="On the shelf today">
       <div className="home-coins">
         {shown.map((sym) => {
-          const stock = STOCKS.find((s) => s.symbol === sym);
           const art = tokenImage(sym);
           const b = balances?.[sym];
           return (
@@ -95,7 +94,9 @@ export default function HomeShelf({ balances, connected }) {
                 {art ? (
                   <img src={art} alt="" aria-hidden="true" />
                 ) : (
-                  <span className="home-letter">{stock?.letter}</span>
+                  <span className="home-ticker" aria-hidden="true">
+                    {sym}
+                  </span>
                 )}
               </div>
               <div className="home-board" aria-hidden="true" />
