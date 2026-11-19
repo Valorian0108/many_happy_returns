@@ -29,3 +29,13 @@ contracts/.sepolia.json
 02-ui/shots/
 02-ui/sketch/*.png
 02-ui/markme/
+
+# local source material and parked experiments, never shipped
+Assets/
+_parked/
+02-ui/research/
+02-ui/sketches/out/
+
+# only the bag illustration ships; the rest is working art on disk
+frontend/public/art/*
+!frontend/public/art/bag.png
