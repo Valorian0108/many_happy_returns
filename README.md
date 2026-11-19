@@ -1,14 +1,14 @@
 # Many Happy Returns
 
-A gift shop for demo stocks on the Base Sepolia testnet. You wrap stock tokens as gifts, send them to another wallet, and the person opens them when you allow. If they never open the gift, the stocks go back on your shelf. Built for the Base Stocks Maxxing Season hackathon, Meme and Community Economies track, idea 1.4: giftable stock collectibles.
+A gift shop for demo stocks on the Base Sepolia testnet. You wrap stock tokens as gifts, send them to another wallet, and the person opens them when you allow. If they never open the gift, the stocks go back on your shelf. Built for the Base Stocks Maxxing Season hackathon, Meme and Community Economies track.
 
 Demo stocks. Not real shares.
 
 ## What this is
 
-Five demo stock tokens live on Base Sepolia. They are ERC-20 tokens with cartoon characters in the interface and the same policy surface as real permissioned stock tokens. You can send one to a friend as a gift, with a message, an open date and an offer end date. The friend claims it or refuses it. Every step checks both wallets against the token's real policy before anything moves, and every refusal has a plain sentence explaining it.
+Five demo stock tokens live on Base Sepolia. They are ERC-20 tokens in the interface and the same policy surface as real permissioned stock tokens. You can send one to a friend as a gift, with a message, an open date and an offer end date. The friend claims it or refuses it. Every step checks both wallets against the token's real policy before anything moves, and every refusal has a plain sentence explaining it.
 
-The shop is the joke and the joke never bends a fact. The interface talks like a small gift shop: your shelf, the counter, the pickup counter, receipts. Dates, custody and refunds stay literal.
+The shop is the meme and the meme never bends a fact. The interface talks like a small gift shop: your shelf, the counter, the pickup counter, receipts. Dates, custody and refunds stay literal.
 
 ## What you can do
 
@@ -74,13 +74,6 @@ Frontend:
 3. Optionally add a WalletConnect project id in `.env.local`. Local development works without it; phone wallets need it.
 4. `npm run dev` and open http://localhost:3000.
 
-## Honest status, 17 Nov 2026
-
-- Contracts deployed and verified on Base Sepolia. The full gift lifecycle was proven live with real wallets: created, claimed, refused, cancelled, refunded, expired, and a policy-blocked refusal with the tokens returned.
-- The faucet is live and proven, including the cooldown and the blocked-wallet refusal.
-- The brutalist v6 restyle just landed. The pages all load, but the design QA scans and contrast tables from v5 do not carry over and a re-run is pending.
-- Public deployment is pending.
-- The demo video and submission are pending. The hackathon runs to Dec 5 2026.
 
 ## Where the memory lives
 
