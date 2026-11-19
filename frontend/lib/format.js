@@ -19,18 +19,22 @@ export function formatDate(unixSeconds) {
 }
 
 // Raw units are 8-decimals. The multiplier only changes the display, never the
-// stored amount. Read it live per token; never assume 1e18. Display rounds to
-// four decimals: truncating here showed a clean 2 shares as 1.9999 whenever
-// the live multiplier sat a hair off 1e18.
+// stored amount. Read it live per token; never assume 1e18. The one balance
+// format everywhere (18 Nov ruling): round to two decimals, trim trailing
+// zeros, so 2 shares reads 2 and 15.0065 reads 15.01. Rounding, not
+// truncating: truncating showed a clean 2 shares as 1.99 whenever the live
+// multiplier sat a hair off 1e18.
 export function formatAmount(raw, multiplier) {
   if (raw == null) return "0";
   const mult = multiplier == null ? ONE : BigInt(multiplier);
   const adjusted = (BigInt(raw) * mult) / ONE;
-  const rounded = ((adjusted + 5000n) / 10000n) * 10000n;
+  const rounded = ((adjusted + 500000n) / 1000000n) * 1000000n;
+  // a held balance never reads as zero: dust that rounds away wears a floor
+  // marker instead, so a shelf tile of 0 with a live send link never happens
+  if (rounded === 0n) return BigInt(raw) > 0n ? "<0.01" : "0";
   const whole = rounded / BASE;
   const frac = rounded % BASE;
-  let fracStr = frac.toString().padStart(8, "0").replace(/0+$/, "");
-  fracStr = fracStr.slice(0, 4).replace(/0+$/, "");
+  const fracStr = frac.toString().padStart(8, "0").slice(0, 2).replace(/0+$/, "");
   return fracStr ? `${whole}.${fracStr}` : whole.toString();
 }
 
@@ -40,13 +44,14 @@ export function hasBalance(raw) {
 
 // Contract status to display label and badge style. 0 Pending, 1 Claimed,
 // 2 Refused, 3 Refunded, 4 Cancelled. Expired is derived from the date, never a
-// contract status.
+// contract status. Status 4 wears "taken back" (18 Nov ruling): the sender
+// pulled the gift home, and "cancelled" read like the app had failed.
 const STATUS = {
   0: { label: "wrapped", className: "badge-waiting" },
   1: { label: "unboxed", className: "badge-claimed" },
   2: { label: "refused", className: "badge-refused" },
   3: { label: "returned", className: "badge-returned" },
-  4: { label: "cancelled", className: "badge-muted" },
+  4: { label: "taken back", className: "badge-muted" },
 };
 
 export function statusBadge(status, expiryDate, now) {

@@ -38,10 +38,22 @@ export default function HomeHeader({ devView }) {
         <span className="home-wire r" aria-hidden="true" />
         <div className="home-plate">
           <div className="home-brand">
-            <span className="home-star" aria-hidden="true" />
-            STOCKS MAXXING
+            <span className="home-brand-top">MANY HAPPY</span>
+            <span className="home-brand-big">RETURNS</span>
+            <svg
+              className="home-brand-arrow"
+              viewBox="0 0 100 16"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M96 4 C 74 15, 32 15, 9 8" />
+              <path d="M9 8 L18 3.5 M9 8 L18 12.5" />
+            </svg>
+            <span className="home-brand-sub">
+              <i className="home-star" aria-hidden="true" />
+              THE GIFT SHOP
+            </span>
           </div>
-          <div className="home-brand-sub">the gift shop</div>
         </div>
       </div>
 

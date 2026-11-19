@@ -24,7 +24,7 @@ export default function GiftReceipt({
   return (
     <div className="receipt" role="status">
       <div className="receipt-tear" aria-hidden="true" />
-      <div className="receipt-head">STOCKS MAXXING</div>
+      <div className="receipt-head">MANY HAPPY RETURNS</div>
       <p className="receipt-thanks">thank you for shopping</p>
       <div className="receipt-line">
         <span>

@@ -36,7 +36,7 @@ Hackathon entry for Base Stocks Maxxing Season, Nov 5 to Dec 5 2026. Testnet onl
 
 ## Brand Commitments
 
-Name: Stocks Maxxing. Voice: plain human speech, short complete sentences, no hype, no crypto jargon. The visual direction is locked separately as v5 "gift shop" and is recorded in `00-plan/decision-log.md` and section 6 of `00-plan/COMPLETE-BUILD-GUIDE.md`; it is deliberately not restated here.
+Name: Many Happy Returns. Voice: plain human speech, short complete sentences, no hype, no crypto jargon. The visual direction is locked separately as v5 "gift shop" and is recorded in `00-plan/decision-log.md` and section 6 of `00-plan/COMPLETE-BUILD-GUIDE.md`; it is deliberately not restated here.
 
 ## Evidence on Hand
 

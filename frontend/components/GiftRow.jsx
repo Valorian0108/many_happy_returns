@@ -1,13 +1,13 @@
-// One gift as a row: round medallion, the main block (who, message, dates or
-// amount), and a side block the caller fills with a badge and actions.
-import { tokenImage } from "@/lib/tokenImages";
+// One gift as a row: the stock's drawn coin (the same one everywhere in the
+// shop, 19 Nov ruling), the main block (who, message, dates or amount), and
+// a side block the caller fills with a badge and actions.
+import CoinArt from "@/components/CoinArt";
 
 export default function GiftRow({ stock, addressLine, message, meta, children }) {
-  const art = stock ? tokenImage(stock.symbol) : null;
   return (
     <div className="gift">
-      <div className={`medal ${stock?.medal || ""}`}>
-        {art ? <img src={art} alt="" aria-hidden="true" /> : stock?.letter || "?"}
+      <div className="medal medal-coin" aria-hidden="true">
+        <CoinArt symbol={stock?.symbol} />
       </div>
       <div className="gift-main">
         <div className="addr">{addressLine}</div>

@@ -9,7 +9,7 @@ export default function DisclosureFooter() {
   const pathname = usePathname();
   if (pathname === "/") return null;
   return (
-    <footer className="mt-16 pb-8 text-center text-[13px] font-bold text-[var(--ink-soft)]">
+    <footer className="site-foot mt-16 pb-8 text-center text-[13px] font-bold text-[var(--ink-soft)]">
       <p>
         These are demo stocks. They have never been worth anything and never
         will be.

@@ -67,7 +67,7 @@ KEEP means the line stays exactly as it is. Each PROPOSED line needs your yes or
 Shown after createGift confirms, instead of the silent redirect home.
 
 - Shape: monospace body, dashed tear line across the top, hard ink border, flat paper white, no rounding on the inner block. One loud element: a fake barcode drawn in CSS bars.
-- Header: STOCKS MAXXING, then "thank you for shopping".
+- Header: MANY HAPPY RETURNS, then "thank you for shopping".
 - Itemised line: {amount} x {symbol} ....... gifted
 - Wrapped on {send date}.
 - Pickup for {short recipient address}.

@@ -1,4 +1,4 @@
-# Stocks Maxxing
+# Many Happy Returns
 
 A gift shop for demo stocks on the Base Sepolia testnet. You wrap stock tokens as gifts, send them to another wallet, and the person opens them when you allow. If they never open the gift, the stocks go back on your shelf. Built for the Base Stocks Maxxing Season hackathon, Meme and Community Economies track, idea 1.4: giftable stock collectibles.
 

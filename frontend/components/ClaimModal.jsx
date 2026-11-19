@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 
-import EnvelopeCard from "@/components/EnvelopeCard";
 import UnwrapBox from "@/components/UnwrapBox";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,11 +9,11 @@ import {
   claimSentence,
 } from "@/lib/format";
 
-// The claim modal: the room where the envelope opens. Before the claim it
-// shows the same sealed envelope the list shows, says in plain words where
-// the stocks sit until they are opened, and carries exactly one acting key.
-// In preview the room still opens so the story can be seen, but the key
-// stays greyed out.
+// The claim modal: the room where the gift opens. Before the claim it shows
+// the sealed box and nothing else about what is in it: no ticker, no amount.
+// One line says where the stocks sit until they are opened, and the room
+// carries exactly one acting key. In preview the room still opens so the
+// story can be seen, but the key stays greyed out.
 //
 // Once the claim starts the room becomes the unwrap. claimState drives it:
 // pending keeps the box sealed and wobbling for as long as the chain takes,
@@ -138,22 +137,31 @@ export default function ClaimModal({
           </>
         ) : (
           <>
-            <EnvelopeCard
-              stock={stock}
-              open={false}
-              addressLine={`from ${shortAddress(gift.sender)}`}
-              message={gift.message ? `"${gift.message}"` : null}
-              meta={`unlocks ${formatDate(gift.unlockDate)} · expires ${formatDate(gift.expiryDate)}`}
-            />
-
-            <div className="modal-amount">
-              Inside: {amount} {stock?.symbol || ""}
+            <div className="modal-unwrap">
+              <UnwrapBox
+                stage="sealed"
+                symbol={stock?.symbol || ""}
+                amount={amount}
+                note={gift.message || "for you."}
+                date={today}
+              />
             </div>
-            <p className="modal-custody">
-              Right now the stocks sit in the shop&apos;s keeping box. Not in your
-              wallet and not in the sender&apos;s. When you open the envelope they
-              move straight to you.
-            </p>
+
+            <div className="modal-gift-text">
+              <p className="modal-amount">Something&apos;s inside.</p>
+              <p className="modal-custody">
+                Not in either wallet yet. The shop keeps the stocks until you
+                open it.
+              </p>
+              <p className="modal-gift-meta">
+                from {shortAddress(gift.sender)} · unlocks{" "}
+                {formatDate(gift.unlockDate)} · expires{" "}
+                {formatDate(gift.expiryDate)}
+              </p>
+              {gift.message ? (
+                <p className="modal-note">&ldquo;{gift.message}&rdquo;</p>
+              ) : null}
+            </div>
 
             {!allowed && code != null ? (
               <p className="modal-reason">

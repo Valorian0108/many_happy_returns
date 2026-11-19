@@ -10,7 +10,7 @@ import {
   useWaitForTransactionReceipt,
 } from "wagmi";
 
-import TopBar from "@/components/TopBar";
+import HomeHeader from "@/components/HomeHeader";
 import NetworkNote from "@/components/NetworkNote";
 import GiftRow from "@/components/GiftRow";
 import { Button } from "@/components/ui/button";
@@ -141,25 +141,20 @@ export default function Sent() {
 
   return (
     <>
-      <TopBar devView={devView} />
-      <div className="awning" aria-hidden="true" />
+      <HomeHeader devView={devView} />
       <NetworkNote />
 
-      <main className="wrap">
+      <main className="wrap page-main">
+        {/* one big title per page (19 Nov ruling, same as the inbox): the
+            receipt pile needs no second heading of its own */}
         <div className="sec-head">
           <div className="sec-kicker">the other side of the counter</div>
           <h1 className="sec-title" id="sent-h">
-            Gifts you sent
+            Sent
           </h1>
         </div>
 
-        <section className="shop-section" aria-labelledby="sent-list-h">
-          <div className="sec-head">
-            <div className="sec-kicker">receipts</div>
-            <h2 className="sec-title" id="sent-list-h">
-              Everything you sent
-            </h2>
-          </div>
+        <section className="shop-section" aria-labelledby="sent-h">
           {!viewAddress ? (
             <p className="shop-note">
               Connect your wallet to see the gifts you have sent.

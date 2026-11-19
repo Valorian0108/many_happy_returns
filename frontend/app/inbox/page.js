@@ -10,7 +10,7 @@ import {
 } from "wagmi";
 import { decodeEventLog } from "viem";
 
-import TopBar from "@/components/TopBar";
+import HomeHeader from "@/components/HomeHeader";
 import GetDemoStocks from "@/components/GetDemoStocks";
 import NetworkNote from "@/components/NetworkNote";
 import EnvelopeCard from "@/components/EnvelopeCard";
@@ -55,6 +55,10 @@ export default function Inbox() {
   const [open, setOpen] = useState(null);
   const [refusal, setRefusal] = useState(null);
   const [claimResult, setClaimResult] = useState(null);
+  // The settled pile reads like a test database when it prints every gift the
+  // wallet ever touched. Show the three most recent by default and let a link
+  // open the rest; the waiting pile stays whole because it is actionable.
+  const [settledAll, setSettledAll] = useState(false);
 
   useEffect(() => {
     if (!toast) return;
@@ -205,11 +209,10 @@ export default function Inbox() {
 
   return (
     <>
-      <TopBar devView={devView} />
-      <div className="awning" aria-hidden="true" />
+      <HomeHeader devView={devView} />
       <NetworkNote />
 
-      <main className="wrap">
+      <main className="wrap page-main">
         <div className="sec-head">
           <div className="sec-kicker">the pickup counter</div>
           <h1 className="sec-title" id="inbox-h">
@@ -217,22 +220,21 @@ export default function Inbox() {
           </h1>
         </div>
 
+        {/* one big title per page (18 Nov ruling): the piles wear small
+            labels, never second headings */}
         <section className="shop-section" aria-labelledby="waiting-h">
-          <div className="sec-head">
-            <div className="sec-kicker">on the counter</div>
-            <h2 className="sec-title" id="waiting-h">
-              Waiting for you
-            </h2>
-          </div>
+          <h2 className="list-label" id="waiting-h">
+            Waiting
+          </h2>
           {!viewAddress ? (
             <p className="shop-note">Connect your wallet to see gifts waiting for you.</p>
           ) : loading ? (
             <p className="shop-note">Opening your mailbox.</p>
           ) : incoming.length === 0 ? (
-            <>
-              <p className="shop-note">Nothing is waiting for you. This is not a bug.</p>
-              <GetDemoStocks onDone={balances.refetch} />
-            </>
+            <GetDemoStocks
+              note="Nothing is waiting for you in the bag right now."
+              onDone={balances.refetch}
+            />
           ) : (
             incoming.map((g, i) => {
               const stock = stockByAddress(g.stockToken);
@@ -277,13 +279,10 @@ export default function Inbox() {
 
         {viewAddress && settled.length > 0 ? (
           <section className="shop-section" aria-labelledby="settled-h">
-            <div className="sec-head">
-              <div className="sec-kicker">settled</div>
-              <h2 className="sec-title" id="settled-h">
-                Settled
-              </h2>
-            </div>
-            {settled.map((g) => {
+            <h2 className="list-label" id="settled-h">
+              Settled
+            </h2>
+            {(settledAll ? settled : settled.slice(0, 3)).map((g) => {
               const stock = stockByAddress(g.stockToken);
               const mult = balances[stock?.symbol]?.multiplier;
               const badge = statusBadge(g.status, g.expiryDate, 0);
@@ -311,6 +310,17 @@ export default function Inbox() {
                 </EnvelopeCard>
               );
             })}
+            {settled.length > 3 ? (
+              <button
+                type="button"
+                className="list-more"
+                onClick={() => setSettledAll((v) => !v)}
+              >
+                {settledAll
+                  ? "show fewer"
+                  : `show all ${settled.length} settled gifts`}
+              </button>
+            ) : null}
           </section>
         ) : null}
       </main>

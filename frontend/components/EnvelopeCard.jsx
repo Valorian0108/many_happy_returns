@@ -1,11 +1,13 @@
 // One gift as a toy envelope. Sealed while it waits: a flat flap across the
-// top with the stock's medallion sitting on the flap tip as the seal, and the
+// top with the stock's coin sitting on the flap tip as the seal, and the
 // note tucked under the seal in plain sight, because a note you can never
 // read in preview is a note nobody reads. Open once it settles: the flap
 // lifts above the card and the state is worn as a tilted postmark. The page
 // sets `opening` for a moment when the state flips live, and the flap lifts
 // once; reduced motion zeroes it like every other motion in the shop.
-import { tokenImage } from "@/lib/tokenImages";
+// The seal is the same drawn coin everywhere in the shop (19 Nov ruling):
+// shelf, envelope, receipt, unwrap. No letter squares left.
+import CoinArt from "@/components/CoinArt";
 
 export default function EnvelopeCard({
   stock,
@@ -14,6 +16,7 @@ export default function EnvelopeCard({
   meta,
   open = false,
   opening = false,
+  noteHint = null,
   children,
 }) {
   const cls = [
@@ -23,7 +26,6 @@ export default function EnvelopeCard({
   ]
     .filter(Boolean)
     .join(" ");
-  const art = stock ? tokenImage(stock.symbol) : null;
 
   return (
     <div className={cls}>
@@ -38,12 +40,16 @@ export default function EnvelopeCard({
           />
         </svg>
       </span>
-      <span className={`medal env-seal ${stock?.medal || ""}`} aria-hidden="true">
-        {art ? <img src={art} alt="" /> : stock?.letter || "?"}
+      <span className="medal env-seal env-coin" aria-hidden="true">
+        <CoinArt symbol={stock?.symbol} />
       </span>
       <div className="env-main">
         <div className="addr">{addressLine}</div>
-        {message ? <div className="msg">{message}</div> : null}
+        {message ? (
+          <div className="msg">{message}</div>
+        ) : noteHint ? (
+          <div className="msg msg-hint">{noteHint}</div>
+        ) : null}
         {meta ? <div className="meta">{meta}</div> : null}
       </div>
       <div className="env-side">{children}</div>

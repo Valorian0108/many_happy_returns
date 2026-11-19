@@ -3,7 +3,7 @@ import Providers from "@/components/Providers";
 import DisclosureFooter from "@/components/DisclosureFooter";
 
 export const metadata = {
-  title: "Stocks Maxxing",
+  title: "Many Happy Returns",
   description: "Gift stocks to people you care about.",
 };
 

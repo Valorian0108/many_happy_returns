@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { STOCKS } from "@/lib/tokens";
-import { tokenImage } from "@/lib/tokenImages";
+import CoinArt from "@/components/CoinArt";
 import { formatAmount } from "@/lib/format";
 
 // The shelf is one plank with exactly four slots. The pool is every stock the
@@ -12,10 +12,12 @@ import { formatAmount } from "@/lib/format";
 // in storage, and each visit walks four places further along it, so the four
 // on show are always different from each other and rotate through the whole
 // pool instead of rerolling at random. A pool change rebuilds the queue, so a
-// newly listed stock joins the rotation and its art shows up on the plank.
-// Each slot carries its coin, its own short board and its label stack, so the
-// phone can set the four slots two by two while the desktop plank stays one
-// long board laid across the row.
+// newly listed stock joins the rotation and its coin shows up on the plank.
+// The coin is the same drawn one the envelopes and receipts wear (19 Nov
+// ruling), so a stock looks like itself on every surface. Each slot carries
+// its coin, its own short board and its label stack, so the phone can set the
+// four slots two by two while the desktop plank stays one long board laid
+// across the row.
 const SLOTS = 4;
 const KEY_QUEUE = "smx.shelf.queue";
 const KEY_CURSOR = "smx.shelf.cursor";
@@ -86,18 +88,11 @@ export default function HomeShelf({ balances, connected }) {
     <section className="home-shelf" aria-label="On the shelf today">
       <div className="home-coins">
         {shown.map((sym) => {
-          const art = tokenImage(sym);
           const b = balances?.[sym];
           return (
             <div className="home-slot" key={sym}>
               <div className="home-coin">
-                {art ? (
-                  <img src={art} alt="" aria-hidden="true" />
-                ) : (
-                  <span className="home-ticker" aria-hidden="true">
-                    {sym}
-                  </span>
-                )}
+                <CoinArt symbol={sym} />
               </div>
               <div className="home-board" aria-hidden="true" />
               <div className="home-meta">

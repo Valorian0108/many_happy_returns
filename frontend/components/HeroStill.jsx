@@ -1,6 +1,9 @@
-// The counter's still life: an envelope with a note tucked in, a stock token
+// The counter's still life: an envelope with a note tucked in, a stock coin
 // leaning against it, and a stamp. It fills the empty right half of the card
-// and rests its bottom edge on the teal counter strip.
+// and rests its bottom edge on the teal counter strip. The leaning coin is
+// the same drawn one every other surface wears (19 Nov ruling).
+import CoinArt from "@/components/CoinArt";
+
 export default function HeroStill() {
   return (
     <div className="hero-still" aria-hidden="true">
@@ -14,7 +17,7 @@ export default function HeroStill() {
         </span>
       </div>
       <span className="hero-token">
-        <b>NVDAc</b>
+        <CoinArt symbol="NVDAc" />
       </span>
     </div>
   );

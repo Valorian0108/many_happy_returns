@@ -1,4 +1,4 @@
-Project: Stocks Maxxing Season entry
+Project: Many Happy Returns (Base Stocks Maxxing Season entry)
 Track: Meme and Community Economies, Track 1, idea 1.4 Giftable stock collectibles
 Core idea: Gift stock tokens with cartoon characters in the UI, with a real eligibility check and a clean refund
 

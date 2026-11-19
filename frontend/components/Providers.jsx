@@ -19,7 +19,7 @@ const chains = isSepolia ? [baseSepolia] : [hardhat, baseSepolia];
 const sepoliaRpcUrl = process.env.NEXT_PUBLIC_BASE_RPC_URL;
 
 const config = getDefaultConfig({
-  appName: "Stocks Maxxing",
+  appName: "Many Happy Returns",
   projectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || "local-dev-only",
   chains,
   ...(sepoliaRpcUrl

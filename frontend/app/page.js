@@ -9,8 +9,8 @@ import HomeShelf from "@/components/HomeShelf";
 import HeroStill from "@/components/HeroStill";
 import BagFaucet from "@/components/BagFaucet";
 import NetworkNote from "@/components/NetworkNote";
+import CoinArt from "@/components/CoinArt";
 import { stockByAddress } from "@/lib/tokens";
-import { tokenImage } from "@/lib/tokenImages";
 import { giftEscrowAbi } from "@/lib/abi";
 import { escrowAddress } from "@/lib/chain";
 import useDevView from "@/lib/useDevView";
@@ -122,11 +122,9 @@ export default function Home() {
 
   const firstWaiting = incoming[0] || null;
   const waitingStock = firstWaiting ? stockByAddress(firstWaiting.stockToken) : null;
-  const waitingArt = waitingStock ? tokenImage(waitingStock.symbol) : null;
 
   const lastSent = sentGifts[0] || null;
   const lastSentStock = lastSent ? stockByAddress(lastSent.stockToken) : null;
-  const lastSentArt = lastSentStock ? tokenImage(lastSentStock.symbol) : null;
   const lastSentReturned = lastSent ? lastSent.status === 3 : false;
   const lastSentBadge = lastSent
     ? statusBadge(lastSent.status, lastSent.expiryDate, now)
@@ -201,11 +199,7 @@ export default function Home() {
                   <>
                     <div className="home-ticket-row">
                       <div className="home-mini">
-                        {waitingArt ? (
-                          <img src={waitingArt} alt="" aria-hidden="true" />
-                        ) : (
-                          waitingStock?.letter
-                        )}
+                        <CoinArt symbol={waitingStock?.symbol} />
                       </div>
                       <div className="home-ticket-main">
                         <div className="home-ticket-line">
@@ -227,7 +221,7 @@ export default function Home() {
                 ) : (
                   <>
                     <p className="home-ticket-note">
-                      Nothing is waiting for you. This is not a bug.
+                      Nothing is waiting for you.
                     </p>
                     <div className="home-ticket-stub">
                       <Link href="/inbox">open your inbox</Link>
@@ -241,7 +235,7 @@ export default function Home() {
               {lastSent ? (
                 <>
                   <div className="home-postcard-stamp">
-                    {String(lastSent.giftId)}
+                    No. {String(lastSent.giftId)}
                   </div>
                   {lastSentReturned ? (
                     <div className="home-postmark">
@@ -256,11 +250,7 @@ export default function Home() {
                   <div className="home-ticket-title">last sent</div>
                   <div className="home-postcard-row">
                     <div className="home-mini">
-                      {lastSentArt ? (
-                        <img src={lastSentArt} alt="" aria-hidden="true" />
-                      ) : (
-                        lastSentStock?.letter
-                      )}
+                      <CoinArt symbol={lastSentStock?.symbol} />
                     </div>
                     <div className="home-ticket-main">
                       <div className="home-ticket-line">
@@ -308,9 +298,6 @@ export default function Home() {
           These are demo stocks. They have never been worth anything and never
           will be.
         </p>
-        <div className="home-crate" aria-hidden="true">
-          DEMO
-        </div>
       </div>
     </div>
   );

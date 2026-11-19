@@ -11,12 +11,14 @@ import {
 } from "wagmi";
 import { decodeErrorResult } from "viem";
 
-import TopBar from "@/components/TopBar";
+import HomeHeader from "@/components/HomeHeader";
 import NetworkNote from "@/components/NetworkNote";
 import GiftReceipt from "@/components/GiftReceipt";
+import EnvelopeCard from "@/components/EnvelopeCard";
+import CoinArt from "@/components/CoinArt";
+import ShopSelect from "@/components/ShopSelect";
 import { Button } from "@/components/ui/button";
 import { STOCKS } from "@/lib/tokens";
-import { tokenImage } from "@/lib/tokenImages";
 import {
   giftEscrowAbi,
   eligibilityGateAbi,
@@ -34,10 +36,27 @@ import {
   hasBalance,
   sendSentence,
   formatDate,
+  shortAddress,
 } from "@/lib/format";
 
 const ADDRESS_RE = /^0x[0-9a-fA-F]{40}$/;
 const MESSAGE_LIMIT = 280;
+const MONTH_NAMES = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+const THIS_YEAR = new Date().getFullYear();
+const YEARS = [THIS_YEAR, THIS_YEAR + 1, THIS_YEAR + 2, THIS_YEAR + 3];
 
 function friendlyError() {
   return "That didn't go through. Please try again.";
@@ -58,6 +77,97 @@ function isoDayIn(days) {
 function dayStart(day) {
   const t = new Date(`${day}T00:00:00`).getTime();
   return Number.isNaN(t) ? null : Math.floor(t / 1000);
+}
+
+function splitDay(iso) {
+  if (!iso) return { m: "", d: "", y: "" };
+  const [y, m, d] = iso.split("-");
+  return { m, d, y };
+}
+
+function daysInMonth(m, y) {
+  return new Date(Number(y), Number(m), 0).getDate();
+}
+
+// A styled date field, 18 Nov ruling: three plain selects in one ink box,
+// never the browser's own date widget. An empty month means no date at all,
+// which for the open day is the straight-away case; the other two cells then
+// rest as quiet dashes instead of disabled gray selects. Picking a month
+// fills in the first day and this year so the field is never half-set.
+function DateGroup({ id, label, value, onChange, monthEmptyLabel, onBlur }) {
+  const { m, d, y } = splitDay(value);
+  const maxDay = m && y ? daysInMonth(m, y) : 31;
+
+  function setPart(part, v) {
+    if (part === "m" && !v) {
+      onChange("");
+      return;
+    }
+    let nm = part === "m" ? v : m;
+    let nd = part === "d" ? v : d;
+    let ny = part === "y" ? v : y;
+    if (!ny) ny = String(THIS_YEAR);
+    if (!nd) nd = "01";
+    const cap = daysInMonth(nm, ny);
+    if (Number(nd) > cap) nd = String(cap).padStart(2, "0");
+    onChange(`${ny}-${nm}-${nd}`);
+  }
+
+  const monthOptions = [
+    { value: "", label: monthEmptyLabel },
+    ...MONTH_NAMES.map((name, i) => ({
+      value: String(i + 1).padStart(2, "0"),
+      label: name,
+    })),
+  ];
+  const dayOptions = Array.from({ length: maxDay }, (_, i) => ({
+    value: String(i + 1).padStart(2, "0"),
+    label: String(i + 1),
+  }));
+  const yearOptions = YEARS.map((yy) => ({
+    value: String(yy),
+    label: String(yy),
+  }));
+
+  return (
+    <div className="date-group" role="group" aria-label={label} onBlur={onBlur}>
+      <span className="date-cell date-m">
+        <ShopSelect
+          id={`${id}-m`}
+          ariaLabel={`${label}, month`}
+          value={m}
+          options={monthOptions}
+          onChange={(v) => setPart("m", v)}
+        />
+      </span>
+      {m ? (
+        <>
+          <span className="date-cell date-d">
+            <ShopSelect
+              id={`${id}-d`}
+              ariaLabel={`${label}, day`}
+              value={d}
+              options={dayOptions}
+              onChange={(v) => setPart("d", v)}
+            />
+          </span>
+          <span className="date-cell date-y">
+            <ShopSelect
+              id={`${id}-y`}
+              ariaLabel={`${label}, year`}
+              value={y}
+              options={yearOptions}
+              onChange={(v) => setPart("y", v)}
+            />
+          </span>
+        </>
+      ) : (
+        <span className="date-cell date-rest" aria-hidden="true">
+          dd / yyyy
+        </span>
+      )}
+    </div>
+  );
 }
 
 // Walks a wagmi or viem error for revert data and decodes TransferNotAllowed.
@@ -157,11 +267,11 @@ function SendScreen() {
       ? `Notes can be up to ${MESSAGE_LIMIT} characters.`
       : null;
   const expiryErr = !expiryDay
-    ? "Pick the day the offer ends."
+    ? "Pick a claim-by day."
     : expiryTs <= now
-      ? "The end day must be in the future."
+      ? "The claim-by day must be in the future."
       : expiryTs <= unlockTs
-        ? "The offer must end after it unlocks."
+        ? "The claim-by day must come after the open day."
         : null;
 
   const formValid =
@@ -266,11 +376,18 @@ function SendScreen() {
     }
   }
 
-  const unlockHint = !unlockDay
-    ? "Leave empty for straight away."
-    : unlockTs === 0
+  const unlockHint =
+    !unlockDay || unlockTs === 0
       ? "They can open it straight away."
       : `They can open it on ${formatDate(unlockTs)}.`;
+
+  // The right third of the counter: the gift as it will arrive, drawn live
+  // while the form fills. Same words the inbox envelope wears, lowercase.
+  const previewMeta = `${
+    !unlockDay || unlockTs === 0
+      ? "opens straight away"
+      : `opens ${formatDate(unlockTs)}`
+  } · claim by ${expiryDay ? formatDate(expiryTs) : "no day yet"}`;
 
   // The receipt replaces the counter once a send confirms. One key goes home;
   // there is nothing else to do on this screen, on purpose. Every hook has
@@ -278,9 +395,8 @@ function SendScreen() {
   if (receipt) {
     return (
       <>
-        <TopBar devView={devView} />
-        <div className="awning" aria-hidden="true" />
-        <main className="wrap">
+        <HomeHeader devView={devView} />
+        <main className="wrap page-main">
           <GiftReceipt
             amount={receipt.amount}
             symbol={receipt.symbol}
@@ -296,11 +412,10 @@ function SendScreen() {
 
   return (
     <>
-      <TopBar devView={devView} />
-      <div className="awning" aria-hidden="true" />
+      <HomeHeader devView={devView} />
       <NetworkNote />
 
-      <main className="wrap">
+      <main className="wrap page-main">
         <div className="sec-head">
           <div className="sec-kicker">the counter</div>
           <h1 className="sec-title" id="send-h">
@@ -309,7 +424,9 @@ function SendScreen() {
         </div>
 
         {!viewAddress ? (
-          <p className="shop-note">Connect your wallet to send a gift.</p>
+          <p className="shop-note send-connect">
+            Connect your wallet to send a gift.
+          </p>
         ) : null}
 
         <form className="counter" onSubmit={submit} noValidate>
@@ -323,38 +440,32 @@ function SendScreen() {
                 What are you gifting
               </span>
               <div className="picker" role="group" aria-labelledby="which-label">
-                {STOCKS.map((s) => {
-                  const held = hasBalance(balances[s.symbol]?.raw);
-                  return (
-                    <button
-                      key={s.symbol}
-                      type="button"
-                      className="pick"
-                      aria-pressed={symbol === s.symbol}
-                      disabled={!held}
-                      onClick={() => {
-                        setSymbol(s.symbol);
-                        setRefusal(null);
-                      }}
-                    >
-                      <span className={`medal pick-medal ${s.medal}`}>
-                        {tokenImage(s.symbol) ? (
-                          <img src={tokenImage(s.symbol)} alt="" aria-hidden="true" />
-                        ) : (
-                          s.letter
-                        )}
-                      </span>
-                      <span className="pick-sym">{s.symbol}</span>
-                    </button>
-                  );
-                })}
+                {STOCKS.map((s) => (
+                  <button
+                    key={s.symbol}
+                    type="button"
+                    className="pick"
+                    aria-pressed={symbol === s.symbol}
+                    onClick={() => {
+                      setSymbol(s.symbol);
+                      setRefusal(null);
+                    }}
+                  >
+                    <span className="pick-coin">
+                      <CoinArt symbol={s.symbol} />
+                    </span>
+                    <span className="pick-sym">{s.symbol}</span>
+                  </button>
+                ))}
               </div>
               {pickerErr ? <p className="field-error">{pickerErr}</p> : null}
             </div>
 
-            {/* Option B trio: the three short answers share one line, each
-                box only as wide as its answer needs. The amount field keeps
-                its hint and All of it link, the dates keep theirs. */}
+            {/* The short answers in two lines since the date fields became
+                three-cell groups: amount and open day share the first, the
+                claim-by day takes the second at the group's own width. The
+                amount field keeps its hint and All of it link, the dates keep
+                theirs. */}
             <div className="counter-row">
               <div className="field field-amount">
                 <label className="label" htmlFor="f-amount">
@@ -394,36 +505,39 @@ function SendScreen() {
                   <p className="field-error">{amountErr}</p>
                 ) : null}
               </div>
-              <div className="field">
-                <label className="label" htmlFor="f-unlock">
+              <div className="field field-unlock">
+                <label className="label" htmlFor="f-unlock-m">
                   When can they open it
                 </label>
-                <input
+                <DateGroup
                   id="f-unlock"
-                  type="date"
-                  className="input"
+                  label="Open day"
                   value={unlockDay}
-                  onChange={(e) => setUnlockDay(e.target.value)}
+                  onChange={setUnlockDay}
+                  monthEmptyLabel="Anytime"
                 />
                 <p className="hint">{unlockHint}</p>
               </div>
-              <div className="field">
-                <label className="label" htmlFor="f-expiry">
-                  When does the offer end
+            </div>
+            <div className="counter-row">
+              <div className="field field-expiry">
+                <label className="label" htmlFor="f-expiry-m">
+                  Claim by
                 </label>
-                <input
+                <DateGroup
                   id="f-expiry"
-                  type="date"
-                  className="input"
+                  label="Claim-by day"
                   value={expiryDay}
-                  onChange={(e) => {
-                    setExpiryDay(e.target.value);
+                  onChange={(v) => {
+                    setExpiryDay(v);
                     setRefusal(null);
                   }}
+                  monthEmptyLabel="Month"
                   onBlur={() => setTouched((t) => ({ ...t, expiry: true }))}
                 />
                 <p className="hint">
-                  If they don&apos;t grab it, it goes back on the shelf.
+                  If they don&apos;t grab it before the claim time reaches, it
+                  returns back to you.
                 </p>
                 {show("expiry") && expiryErr ? (
                   <p className="field-error">{expiryErr}</p>
@@ -485,6 +599,24 @@ function SendScreen() {
               </Button>
             </div>
           </fieldset>
+
+          <aside className="counter-preview" aria-label="Gift preview">
+            <div className="sec-kicker preview-kicker">the gift, so far</div>
+            <EnvelopeCard
+              stock={stock}
+              noteHint="your note, written here"
+              addressLine={
+                ADDRESS_RE.test(recipient.trim())
+                  ? `to ${shortAddress(recipient.trim())}`
+                  : "to their wallet"
+              }
+              message={message}
+              meta={previewMeta}
+            />
+            <p className="hint preview-note">
+              This is what lands in their inbox.
+            </p>
+          </aside>
         </form>
       </main>
 

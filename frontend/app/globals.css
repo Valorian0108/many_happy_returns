@@ -82,6 +82,9 @@
   }
   body {
     background: var(--background);
+    /* the same dotted wall on every page, not just Home */
+    background-image: radial-gradient(rgba(51, 34, 29, 0.13) 1.7px, transparent 1.8px);
+    background-size: 20px 20px;
     color: var(--foreground);
     line-height: 1.55;
   }
@@ -115,103 +118,25 @@
   }
 
   /* ---- shop chrome, ported from the locked v5 mockup ---- */
+  /* the content column wears the header's own outer edge (18 Nov ruling):
+     1280 wide with 44 of breathing room, so the sign's left edge, the nav
+     tags' right edge and the page column all line up. The phone paddings
+     mirror the header's in the media blocks at the bottom of this file. */
   .wrap {
-    max-width: 1000px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 44px;
+  }
+  /* inner pages: the shared hanging-sign header needs the same breathing room
+     Home gives its banner row, now that the awning band is gone */
+  .page-main {
+    padding-top: 44px;
   }
 
-  /* header and wallet chip */
-  .shop-header {
-    position: relative;
-    padding: 32px 0 24px;
-  }
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 38px;
-    line-height: 1.1;
-    overflow-wrap: anywhere;
-    min-width: 0;
-  }
-  .logo-star {
-    display: inline-block;
-    width: 18px;
-    height: 18px;
-    flex: none;
-    background: var(--cherry);
-    border-radius: 0;
-    transform: rotate(45deg) translateY(2px);
-  }
-  .wallet-chip {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--surface);
-    border: 3px solid var(--ink);
-    box-shadow: var(--edge-xs);
-    border-radius: 0;
-    padding: 8px 16px;
-    font-size: 14px;
-    font-weight: 800;
-  }
-  .disconnect {
-    color: var(--ink);
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-family: var(--font-body);
-    font-weight: 800;
-    font-size: 13px;
-    text-decoration: underline;
-    text-decoration-color: var(--cherry);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 2px;
-  }
-  .disconnect:hover {
-    text-decoration-thickness: 3px;
-  }
-  .disconnect:active {
-    transform: translateY(1px);
-  }
-  .disconnect:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
+  /* The header is one shared component: Home's hanging sign, its pinned tags
+     and account tag, on every page (18 Nov ruling, replaces the old wordmark
+     bar). Its styles live in the .home-* block further down. */
 
-  /* page links in the shop voice: lowercase, quiet until marked or touched */
-  .shop-nav {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    flex-wrap: wrap;
-  }
-  .shop-nav a {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--ink-soft);
-    text-decoration: none;
-  }
-  .shop-nav a:hover {
-    color: var(--ink);
-  }
-  .shop-nav a[aria-current="page"] {
-    color: var(--teal);
-    font-weight: 800;
-  }
   /* door words: teal words that lead into the page that owns the thing */
   .door-word {
     color: var(--teal);
@@ -221,22 +146,23 @@
   .door-word:hover {
     text-decoration: underline;
   }
-  .count-sticker {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    flex: none;
-    background: var(--amber);
-    color: var(--ink);
-    border: 2px solid var(--ink);
-    border-radius: 0;
-    font-size: 11px;
+  /* the settled pile's "show all": a teal word, but a real key, because it
+     changes what the page shows rather than leading somewhere */
+  .list-more {
+    display: inline-block;
+    margin: 2px 0 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
     font-weight: 800;
-    transform: rotate(8deg);
+    color: var(--teal);
+    cursor: pointer;
   }
-
+  .list-more:hover {
+    text-decoration: underline;
+  }
   /* the doorbell: an arriving gift rings once just under the shop sign and
      links to the inbox. It hangs from the header itself, so it follows the
      sign's height on any width and never lands on the wallet chip. One-shot
@@ -275,85 +201,6 @@
     }
   }
 
-  /* fixed confetti in the sign area, never animated */
-  .confetti {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .confetti i {
-    position: absolute;
-    display: block;
-  }
-  .c1 {
-    width: 14px;
-    height: 14px;
-    border-radius: 0;
-    background: var(--amber);
-    right: 30%;
-    top: 18px;
-  }
-  .c2 {
-    width: 16px;
-    height: 16px;
-    border-radius: 0;
-    border: 3px solid var(--teal);
-    left: 41%;
-    top: 10px;
-  }
-  .c3 {
-    width: 16px;
-    height: 16px;
-    background: var(--cherry);
-    left: 47%;
-    top: 14px;
-    border-radius: 0;
-    transform: rotate(45deg);
-  }
-  .c4 {
-    width: 10px;
-    height: 10px;
-    border-radius: 0;
-    background: var(--teal);
-    left: 57%;
-    top: 26px;
-  }
-
-  /* shop awning: solid teal bar with a scalloped bottom edge. The scallops are
-     an inline SVG repeat, not a CSS gradient, so the motif reads as drawn
-     shapes rather than a gradient wash. */
-  .awning {
-    position: relative;
-    height: 26px;
-    margin-bottom: 48px;
-  }
-  .awning::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 10px;
-    background: var(--teal);
-  }
-  .awning::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 10px;
-    height: 16px;
-    background-color: var(--teal);
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Ccircle cx='16' cy='0' r='15.6' fill='%23000'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Ccircle cx='16' cy='0' r='15.6' fill='%23000'/%3E%3C/svg%3E");
-    -webkit-mask-repeat: repeat-x;
-    mask-repeat: repeat-x;
-    -webkit-mask-size: 32px 16px;
-    mask-size: 32px 16px;
-    -webkit-mask-position: left top;
-    mask-position: left top;
-  }
-
   /* section heads */
   .shop-section {
     margin-bottom: 48px;
@@ -373,6 +220,15 @@
     line-height: 1.15;
     overflow-wrap: anywhere;
     min-width: 0;
+  }
+  /* list labels, 18 Nov ruling: the page owns one big title; the piles under
+     it wear small teal labels in the kicker's voice, never second headings,
+     so the inbox no longer says its own name three times in three sizes */
+  .list-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--teal);
+    margin: 0 0 16px;
   }
 
   /* stock shelf: one board under each stock, and the tile size follows the
@@ -478,17 +334,74 @@
     background: var(--ink);
     color: var(--surface);
   }
-  /* The demo stock tap, decision 36: one sentence and one key under the
-     empty-state note, left aligned like the note, never a full-width bar. */
-  .demo-drip {
-    margin: 10px 0 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+  /* the drawn coin wears its own rim and milled edge, so where it lands the
+     medallion chrome steps off: no border, no fill, the svg is the object
+     (19 Nov ruling, one coin everywhere) */
+  .medal-coin {
+    border: 0;
+    background: none;
   }
-  .demo-drip .shop-note {
+  .medal-coin svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  /* The demo stock tap, decision 36, redrawn 18 Nov: the empty waiting list
+     and the bag are one ticket card. The bag art is the object, the
+     empty-state line rides inside the card through `note`, and the stub at
+     the right, past a dashed perforation, carries either the one loud key or
+     the tilted "Back on" chip once today's pile is gone. The first screen is
+     never a row of empty boxes. */
+  .bag-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--surface);
+    border: 4px solid var(--ink);
+    box-shadow: var(--edge);
+    padding: 18px 20px;
+    margin: 10px 0 0;
+  }
+  .bag-card-art {
+    flex: none;
+    width: 80px;
+    height: 80px;
+  }
+  .bag-card-main {
+    flex: 1;
+    min-width: 0;
+  }
+  .bag-card-note {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .bag-card-line {
     margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .bag-card-side {
+    flex: none;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    min-height: 80px;
+    padding-left: 20px;
+    border-left: 3px dashed var(--ink-soft);
+  }
+  /* the reopen day is a label, not a key (19 Nov ruling): a highlighter swipe
+     of amber with no border and no shadow, so nobody tries to press it */
+  .bag-chip {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--ink);
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    transform: rotate(-2deg);
   }
 
   /* Phase 5 character art fills the medallion edge to edge. The svg carries
@@ -629,6 +542,10 @@
   }
   .envelope.is-open {
     --flap-fill: var(--surface);
+    /* the lifted flap stands 40px proud of the card top; give each opened
+       envelope real headroom (18 Nov ruling) so the flap never lands on the
+       label or card above it */
+    margin-top: 56px;
   }
   .envelope.is-open .env-flap {
     transform: scaleY(-1);
@@ -727,21 +644,36 @@
       opacity: 1;
     }
   }
-  .modal-card .envelope {
-    transform: none;
-    margin-bottom: 16px;
-  }
+  /* the claim card's idle face: the sealed box, then three short lines of
+     plain truth under it. Nothing on this face names the stock or the amount. */
   .modal-amount {
     font-family: var(--font-heading);
     font-size: 24px;
     font-weight: 600;
-    margin: 4px 0 8px;
+    margin: 2px 0 8px;
+    text-align: center;
   }
   .modal-custody {
     font-size: 14px;
     font-weight: 700;
     color: var(--ink-soft);
+    margin: 0 0 10px;
+    text-align: center;
+  }
+  .modal-gift-meta {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: 0 0 6px;
+    text-align: center;
+  }
+  .modal-note {
+    font-family: var(--font-hand);
+    font-size: 17px;
+    line-height: 1.25;
     margin: 0 0 12px;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
   .modal-reason {
     font-size: 14px;
@@ -844,6 +776,11 @@
     font-weight: 700;
     color: var(--ink-soft);
   }
+  /* the connect notice on the counter page keeps its distance from the card
+     below it, 18 Nov ruling */
+  .send-connect {
+    margin: 0 0 20px;
+  }
 
   /* toast */
   .shop-toast {
@@ -894,16 +831,22 @@
   }
 
   /* the counter: Send Gift form card. Stands straight since the tilt
-     retirement; its short fields share one line at natural widths. */
+     retirement; its short fields share one line at natural widths. The right
+     third is the live preview, so the card is wider than it used to be. It
+     fills the content column like every other card on every other page
+     (19 Nov ruling): one content width shop-wide, no dead strip. */
   .counter {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
     background: var(--surface);
     border: 4px solid var(--ink);
     box-shadow: var(--edge);
     border-radius: 0;
     padding: 24px;
-    max-width: 640px;
   }
   .counter-set {
+    flex: 1 1 auto;
     border: none;
     margin: 0;
     padding: 0;
@@ -1005,17 +948,26 @@
     cursor: pointer;
     border-radius: 0;
   }
-  .pick-medal {
+  /* drawn coins on the picker, 18 Nov ruling: round, rimmed, ticker on the
+     face. Never a letter square and never grayed out; a stock with nothing on
+     the shelf is answered by the error line under the picker, not by a coin
+     that looks disabled. The hard shadow follows the round coin. */
+  .pick-coin {
     width: 56px;
     height: 56px;
-    font-size: 24px;
-    margin: 0;
+    border-radius: 50%;
+    display: block;
   }
-  .pick[aria-pressed="true"] .pick-medal {
+  .pick-coin svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .pick[aria-pressed="true"] .pick-coin {
     box-shadow: var(--edge-sm);
     transform: translateY(-2px);
   }
-  .pick:not(:disabled):active .pick-medal {
+  .pick:not(:disabled):active .pick-coin {
     transform: translateY(1px);
     box-shadow: none;
   }
@@ -1025,8 +977,8 @@
     font-size: 13px;
     color: var(--ink);
   }
-  /* the trio line: three short answers side by side, each box only as wide
-     as its answer needs; the share count is the narrowest of the three */
+  /* the short-answer lines: amount and open day share the first, the
+     claim-by day sits on the second at the date group's own width */
   .counter-row {
     display: flex;
     align-items: flex-start;
@@ -1040,9 +992,131 @@
     flex: 0 0 150px;
     width: 150px;
   }
+  .counter-row .field-expiry {
+    flex: 0 1 340px;
+    max-width: 340px;
+  }
   .counter-row .field-side {
     flex-wrap: wrap;
     gap: 4px 12px;
+  }
+  /* styled date fields, 18 Nov ruling: three plain selects in one ink box,
+     never the browser's own date widget. The month cell carries the empty
+     case (Anytime for the open day); with no month the day and year cells
+     rest as quiet dashes instead of disabled gray selects. Carets are drawn,
+     like everything else here. */
+  .date-group {
+    display: flex;
+    align-items: stretch;
+    border: 3px solid var(--ink);
+    background: var(--surface);
+    max-width: 340px;
+  }
+  .date-cell {
+    position: relative;
+    display: flex;
+    min-width: 0;
+  }
+  .date-m {
+    flex: 1.5 1 0;
+  }
+  .date-d {
+    flex: 0.75 1 0;
+  }
+  .date-y {
+    flex: 1 1 0;
+  }
+  .date-cell + .date-cell {
+    border-left: 2px solid var(--ink);
+  }
+  /* the drawn dropdown (ShopSelect.jsx), 18 Nov ruling: the closed cell is a
+     button in the shop's own dress and the open list is a shop panel — square
+     corners, ink border, hard shadow, amber on the chosen row — never the
+     browser's white popup. It fills its date cell but is a component of its
+     own, so it carries its own block. */
+  .shop-select {
+    position: relative;
+    display: flex;
+    width: 100%;
+  }
+  .shop-select-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 10px 22px 10px 8px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+  .shop-select-val {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .shop-select-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: -3px;
+    right: -3px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    max-height: 244px;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    box-shadow: var(--edge-xs);
+    padding: 4px;
+  }
+  .shop-select-opt {
+    border: 0;
+    background: transparent;
+    padding: 8px 10px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+  .shop-select-opt:hover {
+    background: var(--field);
+  }
+  .shop-select-opt.is-on {
+    background: var(--amber);
+  }
+  .date-caret {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2.5px solid var(--ink);
+    border-bottom: 2.5px solid var(--ink);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  .date-caret.is-up {
+    transform: translateY(-30%) rotate(225deg);
+  }
+  .date-rest {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    opacity: 0.55;
   }
   /* an address is long but it is not the page: the who field stops early */
   .field-who {
@@ -1054,6 +1128,52 @@
   .counter .code-note {
     text-align: left;
     margin: 0 0 16px;
+  }
+
+  /* the right third: the gift as it will arrive, drawn live while the form
+     fills. It is the inbox's own sealed envelope, so nothing here is new to
+     the shop: the picked coin sits on the flap tip a size up so the ticker
+     reads, and the note is written on in the hand face as it is typed. It
+     sticks while the form scrolls on tall windows. */
+  .counter-preview {
+    flex: 0 0 280px;
+    width: 280px;
+    position: sticky;
+    top: 24px;
+  }
+  .preview-kicker {
+    margin: 0 0 14px;
+  }
+  .counter-preview .envelope {
+    margin-bottom: 0;
+    padding-top: 84px;
+  }
+  .counter-preview .env-seal {
+    width: 64px;
+    height: 64px;
+    top: 16px;
+  }
+  .env-seal.env-coin {
+    border: 0;
+    background: none;
+    border-radius: 50%;
+  }
+  .env-seal.env-coin svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .counter-preview .msg {
+    font-family: var(--font-hand);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  .counter-preview .msg-hint {
+    opacity: 0.45;
+  }
+  .preview-note {
+    margin-top: 14px;
   }
 
   /* The send receipt (decisions 42, 44): the one screenshot moment. A deadpan
@@ -1144,6 +1264,22 @@
     margin-top: 20px;
   }
 
+  /* below this the preview can no longer sit beside the form: it goes on top,
+     full width, so the gift is in view before the first field is touched */
+  @media (max-width: 980px) {
+    .counter {
+      flex-direction: column;
+    }
+    .counter-preview {
+      position: static;
+      order: -1;
+      flex: none;
+      width: 100%;
+    }
+    .counter-preview .envelope {
+      max-width: 440px;
+    }
+  }
   @media (max-width: 900px) {
     .tile.r1 {
       width: 168px;
@@ -1168,9 +1304,11 @@
       align-items: stretch;
       gap: 0;
     }
-    .counter-row .field-amount {
+    .counter-row .field-amount,
+    .counter-row .field-expiry {
       flex: none;
       width: auto;
+      max-width: none;
     }
     .field-who {
       max-width: none;
@@ -1190,17 +1328,23 @@
     .env-side {
       align-items: flex-start;
     }
+    /* the bag ticket stacks: art and words, then the stub under a dashed
+       tear line instead of beside one */
+    .bag-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .bag-card-side {
+      align-self: stretch;
+      min-height: 0;
+      padding-left: 0;
+      padding-top: 14px;
+      border-left: 0;
+      border-top: 3px dashed var(--ink-soft);
+    }
     .code-note {
       text-align: left;
-    }
-    .topbar {
-      justify-content: center;
-    }
-    .confetti {
-      display: none;
-    }
-    .logo {
-      font-size: 30px;
     }
   }
 
@@ -1248,34 +1392,62 @@
     background: var(--surface);
     border: 4px solid var(--ink);
     box-shadow: 6px 6px 0 var(--ink);
-    padding: 10px 16px 12px;
+    padding: 10px 18px 12px;
     text-align: center;
+    min-width: 300px;
   }
   .home-brand {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 9px;
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 25px;
     line-height: 1;
-    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+  .home-brand-top {
+    font-size: 12px;
+    letter-spacing: 0.32em;
+    padding-left: 0.32em;
+    line-height: 1;
+  }
+  .home-brand-big {
+    font-size: 40px;
+    letter-spacing: 0.005em;
+    line-height: 0.98;
+    margin-top: 3px;
+  }
+  .home-brand-arrow {
+    width: 120px;
+    max-width: 72%;
+    height: 14px;
+    margin: 3px 0 2px;
+    overflow: visible;
+  }
+  .home-brand-arrow path {
+    fill: none;
+    stroke: var(--cherry);
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .home-star {
-    width: 11px;
-    height: 11px;
+    width: 9px;
+    height: 9px;
     background: var(--cherry);
     transform: rotate(45deg);
     flex: none;
   }
   .home-brand-sub {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-body);
     font-size: 8px;
     font-weight: 800;
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--ink-soft);
-    margin-top: 5px;
   }
   .home-right {
     flex: 1;
@@ -1678,27 +1850,16 @@
     bottom: 0;
     width: 74px;
     height: 74px;
-    border-radius: 50%;
-    background: var(--surface);
-    border: 4px solid var(--ink);
-    box-shadow: 4px 4px 0 var(--ink);
     display: grid;
     place-items: center;
     transform: rotate(-6deg);
   }
-  .hero-token::after {
-    content: "";
-    position: absolute;
-    inset: 6px;
-    border-radius: 50%;
-    border: 2px dashed rgba(51, 34, 29, 0.32);
-  }
-  .hero-token b {
-    position: relative;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    color: var(--ink);
+  .hero-token svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    /* keeps the still life's hard shadow now that the circle chrome is gone */
+    filter: drop-shadow(4px 4px 0 var(--ink));
   }
 
   /* the recipient's unwrap box: same wood, cherry ribbon and hard shadows as
@@ -1816,10 +1977,6 @@
     bottom: 176px;
     width: 84px;
     height: 84px;
-    border-radius: 50%;
-    background: var(--surface);
-    border: 4px solid var(--ink);
-    box-shadow: 4px 4px 0 var(--ink);
     display: grid;
     place-items: center;
     z-index: 2;
@@ -1827,18 +1984,12 @@
     transform: translateY(46px);
     transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease;
   }
-  .uw-coin::after {
-    content: "";
-    position: absolute;
-    inset: 7px;
-    border-radius: 50%;
-    border: 2px dashed rgba(51, 34, 29, 0.32);
-  }
-  .uw-coin b {
-    position: relative;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
+  .uw-coin svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    /* the coin keeps the box's hard shadow so it still sits in the still life */
+    filter: drop-shadow(4px 4px 0 var(--ink));
   }
   .uw-amt {
     position: absolute;
@@ -2022,7 +2173,7 @@
     position: absolute;
     top: 9px;
     right: 11px;
-    width: 44px;
+    width: 52px;
     height: 36px;
     border: 2px dashed var(--ink-soft);
     background: #fdf1e0;
@@ -2030,7 +2181,7 @@
     display: grid;
     place-items: center;
     font-family: var(--font-heading);
-    font-size: 15px;
+    font-size: 11px;
     font-weight: 700;
     line-height: 1;
   }
@@ -2058,12 +2209,30 @@
   .home-postmark::before {
     content: "";
     position: absolute;
-    inset: 5px;
+    inset: 3px;
     border: 1.5px solid var(--ink);
     border-radius: 50%;
   }
-  .home-postmark b { font-size: 8px; font-weight: 800; letter-spacing: 0.06em; line-height: 1; }
-  .home-postmark span { font-size: 6px; font-weight: 800; letter-spacing: 0.14em; color: var(--ink-soft); }
+  .home-postmark b {
+    display: block;
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  /* the returned postmark carries two words under RETURNED; they wrap inside
+     the ring instead of touching it (19 Nov fix: the ring was 48px across and
+     the word 48.4px, so the glyph corners crossed the line) */
+  .home-postmark span {
+    display: block;
+    font-size: 6px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    max-width: 44px;
+    text-align: center;
+    line-height: 1.3;
+  }
   .home-postcard-row { display: flex; align-items: flex-start; gap: 9px; margin-top: 7px; }
   .home-postcard-note { font-size: 10px; font-weight: 700; color: var(--ink-soft); line-height: 1.35; margin-top: 3px; }
 
@@ -2071,18 +2240,10 @@
     width: 34px;
     height: 34px;
     flex: none;
-    border-radius: 50%;
-    background: var(--surface);
-    border: 3px solid var(--ink);
     display: grid;
     place-items: center;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 15px;
-    line-height: 1;
-    overflow: hidden;
   }
-  .home-mini img { width: 100%; height: 100%; display: block; }
+  .home-mini svg { width: 100%; height: 100%; display: block; }
 
   /* 3. the bag, bare on the wall: no card, no border, no shadow */
   .home-bag {
@@ -2127,31 +2288,14 @@
     position: relative;
     width: 84px;
     height: 84px;
-    border-radius: 50%;
-    background: var(--surface);
-    border: 4px solid var(--ink);
     display: grid;
     place-items: center;
-    box-shadow: inset 0 -4px 0 rgba(51, 34, 29, 0.1);
-    overflow: hidden;
   }
-  .home-coin::after {
-    content: "";
-    position: absolute;
-    inset: 7px;
-    border-radius: 50%;
-    border: 2px dashed rgba(51, 34, 29, 0.32);
-  }
-  .home-coin img { position: relative; width: 100%; height: 100%; display: block; }
-  .home-ticker {
+  .home-coin svg {
     position: relative;
-    font-family: var(--font-body);
-    font-weight: 800;
-    font-size: 14px;
-    line-height: 1;
-    letter-spacing: 0.02em;
-    transform: translateY(-1px);
-    color: var(--ink);
+    width: 100%;
+    height: 100%;
+    display: block;
   }
   .home-plank {
     position: absolute;
@@ -2223,20 +2367,6 @@
     background: rgba(51, 34, 29, 0.1);
   }
   .home-foot { margin: 0; font-size: 10px; font-weight: 800; color: #5f4335; line-height: 1.7; }
-  .home-crate {
-    width: 96px;
-    height: 58px;
-    flex: none;
-    background: var(--surface);
-    border: 3px solid var(--ink);
-    box-shadow: 5px 5px 0 var(--ink);
-    display: grid;
-    place-items: center;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.22em;
-    transform: rotate(-2deg);
-  }
 
   @media (max-width: 1080px) {
     .home-grid { grid-template-columns: 1fr; }
@@ -2252,11 +2382,19 @@
       gap: 12px;
       padding: 24px 16px 0;
     }
+    /* the content column keeps mirroring the header's edge */
+    .wrap { padding: 0 16px; }
     .home-wire { top: -24px; height: 24px; }
-    .home-plate { padding: 8px 12px 9px; box-shadow: 4px 4px 0 var(--ink); }
-    .home-brand { font-size: 17px; gap: 7px; }
-    .home-star { width: 8px; height: 8px; }
-    .home-brand-sub { font-size: 7px; margin-top: 3px; }
+    .home-plate {
+      padding: 8px 12px 9px;
+      box-shadow: 4px 4px 0 var(--ink);
+      min-width: 196px;
+    }
+    .home-brand-top { font-size: 8px; letter-spacing: 0.26em; padding-left: 0.26em; }
+    .home-brand-big { font-size: 26px; margin-top: 2px; }
+    .home-brand-arrow { width: 84px; height: 10px; margin: 2px 0 1px; }
+    .home-star { width: 7px; height: 7px; }
+    .home-brand-sub { font-size: 7px; gap: 5px; }
     .home-right { flex: 0 0 auto; align-items: flex-end; gap: 8px; }
     .home-nav { display: none; }
     .home-wallet-row { align-self: flex-end; align-items: flex-end; }
@@ -2282,12 +2420,16 @@
       text-align: left;
     }
     .home-tabbar { display: flex; }
+    .page-main { padding-top: 30px; }
+    /* keep the shared disclosure line clear of the fixed tab bar */
+    .site-foot { margin-bottom: calc(88px + env(safe-area-inset-bottom)); }
     /* the floor grows under the tab bar so the bar always lands on floor
        colour, never on a bare band of field */
     .home-floor { padding-bottom: 96px; }
   }
   @media (max-width: 640px) {
     .home-header { padding: 22px 14px 0; }
+    .wrap { padding: 0 14px; }
     .home-main { width: calc(100% - 28px); }
     .home-counter h1 { font-size: 30px; max-width: none; }
     .home-counter-body { padding: 30px 22px 20px; }

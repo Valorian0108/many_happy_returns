@@ -356,8 +356,10 @@ const INIT = `
     await connect.first().click();
     await page.getByRole("button", { name: /Shop Key/i }).first().click();
   }
-  await page.waitForSelector(".wallet-chip", { timeout: 20000 });
-  console.log("connected as", await page.locator(".wallet-chip span").first().textContent());
+  // one shared header now: the hanging sign and its .home-wallet tag on every
+  // page, TopBar's .wallet-chip retired with the wordmark bar
+  await page.waitForSelector(".home-wallet", { timeout: 20000 });
+  console.log("connected as", await page.locator(".home-wallet").textContent());
 
   await page.waitForTimeout(3500); // let the mailbox and canClaim land
   await page.getByRole("button", { name: "Claim", exact: true }).first().click();
@@ -400,7 +402,9 @@ const INIT = `
         return cs.animationName + " " + cs.animationIterationCount;
       });
       console.log("pending at", Date.now() - t0, "ms, wobble:", anim);
-      await page.waitForTimeout(600);
+      // short settle only: the screenshot itself takes a few hundred ms, and
+      // waiting longer lets a fast confirm turn the shot into the opening
+      await page.waitForTimeout(250);
       await page.locator(".modal-card").screenshot({ path: path.join(OUT, "unwrap-live-pending.png") });
     }
     if (HOLD && seen.pending && !slowShot && Date.now() - t0 > 9000) {
@@ -411,7 +415,7 @@ const INIT = `
     if (!seen.opening && cls.includes("unwrap-opening")) {
       seen.opening = true;
       console.log("opening at", Date.now() - t0, "ms");
-      await page.waitForTimeout(450);
+      // no settle: the lid lift is 900ms and the shot is a few hundred ms
       await page.locator(".modal-card").screenshot({ path: path.join(OUT, "unwrap-live-opening.png") });
     }
     if (!seen.reveal && cls.includes("unwrap-reveal")) {
