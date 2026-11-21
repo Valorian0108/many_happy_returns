@@ -22,19 +22,13 @@ frontend/build/
 coverage/
 contracts/.sepolia.json
 
-# impeccable engine binary (re-downloads via npx impeccable install)
-.opencode/skills/impeccable/scripts/bin/
-
-# QA screenshots, regenerable with Playwright, not history
-02-ui/shots/
-02-ui/sketch/*.png
-02-ui/markme/
+# agent tooling and UI working material, kept on disk, not shipped
+.opencode/
+02-ui/
 
 # local source material and parked experiments, never shipped
 Assets/
 _parked/
-02-ui/research/
-02-ui/sketches/out/
 
 # only the bag illustration ships; the rest is working art on disk
 frontend/public/art/*
